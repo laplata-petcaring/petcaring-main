@@ -1,0 +1,368 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+/* noto-sans-kr-300 - korean */
+@font-face {
+    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-family: 'Noto Sans KR';
+    font-style: normal;
+    font-weight: 300;
+    src: url('../fonts/noto-sans-kr-v36-korean-300.woff2') format('woff2'), /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+         url('../fonts/noto-sans-kr-v36-korean-300.woff') format('woff'), /* Chrome 5+, Firefox 3.6+, IE 9+, Safari 5.1+, iOS 5+ */
+  }
+  /* noto-sans-kr-regular - korean */
+  @font-face {
+    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-family: 'Noto Sans KR';
+    font-style: normal;
+    font-weight: 400;
+    
+    src: url('../fonts/noto-sans-kr-v36-korean-regular.woff2') format('woff2'), /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+         url('../fonts/noto-sans-kr-v36-korean-regular.woff') format('woff'), /* Chrome 5+, Firefox 3.6+, IE 9+, Safari 5.1+, iOS 5+ */
+        
+  }
+  /* noto-sans-kr-500 - korean */
+  @font-face {
+    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-family: 'Noto Sans KR';
+    font-style: normal;
+    font-weight: 500;
+    src: url('../fonts/noto-sans-kr-v36-korean-500.woff2') format('woff2'), /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+         url('../fonts/noto-sans-kr-v36-korean-500.woff') format('woff'), /* Chrome 5+, Firefox 3.6+, IE 9+, Safari 5.1+, iOS 5+ */
+  }
+  /* noto-sans-kr-700 - korean */
+  @font-face {
+    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-family: 'Noto Sans KR';
+    font-style: normal;
+    font-weight: 700;
+    src: url('../fonts/noto-sans-kr-v36-korean-700.woff2') format('woff2'), /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+         url('../fonts/noto-sans-kr-v36-korean-700.woff') format('woff'), /* Chrome 5+, Firefox 3.6+, IE 9+, Safari 5.1+, iOS 5+ */
+  }
+
+a {
+    text-decoration: none;
+}
+
+#wrap {
+    font-family: "Noto Sans KR";
+    width: 1200px;
+    margin: 0px auto;
+}
+
+.first_wrapper{
+    background-color: white;
+    margin-top: 270px;
+    height: 300px;
+}
+
+.title{
+    color: #0D0E3F;
+    font-weight: 900;
+    text-align: center;
+}
+.header__form{
+    display: flex;
+    margin-top: 50px;
+}
+.header__input--text{
+    border: 3px solid #0D0E3F;
+    border-radius: 122px 0px 0px 122px;
+    width: 505px;
+    height: 33px;
+    margin-left: 310px;
+    text-indent: 30px;
+    border-right: none;
+}
+
+.header__input--button{
+    border: 3px solid #0D0E3F;
+    border-radius: 0px 122px 122px 0px;
+    background-color: transparent;
+    border-left: none;
+    width:70px;
+    
+}
+
+.second_wrapper{
+    background: linear-gradient(#F2F2F7, white);
+    height: 700px;
+}
+
+.second_wrapper .copy1{
+    color:#0D0E3F;
+    text-align: center;
+    text-shadow: #0D0E3F;
+    padding-top: 120px;
+}
+.third_wrapper{
+    background-color: rgb(255, 255, 255);
+    height: 900px;
+}
+.square{
+    background-color: #fff;
+    width: 380px;
+    height: 320px;
+    border-radius: 20px;
+    box-shadow: 0 0 3px rgb(184, 183, 183);
+    padding-left: 40px;
+    padding-top: 30px;
+    display: inline-block;
+    margin-left: 50px;
+    margin-bottom: 20px;
+}
+.square img{
+    width: 100px;
+    margin-top: 10px;
+}
+.square h4{
+    background-color: #F2F2F7;
+    width: 60px;
+    height: 30px;
+    text-align: center;
+    padding-top: 5px;
+    border-radius: 122px;
+    font-weight: 400;
+    margin-bottom: 8px;
+    margin-top: 5px;
+}
+.square h1{
+    color: #0D0E3F;
+    font-weight: 600;
+    line-height:20px;
+}
+.square h3{
+    color: #0D0E3F;
+    font-weight: 500;
+    line-height:25px;
+}
+
+.first_square{
+    align-items: center;
+    margin-left: 95px;
+}
+.second_square{
+    align-items: center;
+}
+.square:hover{
+    box-shadow: 0 0 3px rgb(33, 33, 90);
+}
+/*요즘 뜨고 있는 질문이에요*/
+
+.fourth_wrapper{
+    background-color: #F2F2F7;
+    height: 600px;
+    padding-top: 100px;
+}
+.fourth_wrapper .fourth_text{
+    font-weight: 600;
+    color:#0D0E3F;
+    padding-left: 200px;
+}
+
+.fourth_wrapper .fourth_text strong{
+    font-weight: 900;
+    color:#0D0E3F;
+}
+.imgwrap{
+    margin-top: 30px;
+    width: 790px;
+    height: 300px;
+    background-color: white;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 0 5px rgb(208, 208, 208);
+    margin-left: 200px;
+}
+.fourth_wrapper button{
+    border: none;
+    background-color: #F2F2F7;
+    color: #0D0E3F;
+    margin-top: 17px;
+    margin-left: 930px;
+}
+.fourth_wrapper button:hover{
+    text-shadow: 0 0 1px rgb(33, 33, 90);
+}
+.imgwrap img{
+    object-fit: cover;
+}
+.fourth_wrapper img{
+    overflow: hidden;
+}
+/*아무 사료나 먹이시나요?*/
+.fifth_wrapper{
+    background-color: rgb(255, 255, 255);
+    margin-left: 10vw;
+    margin-top: 100px;
+    height: 750px;
+}
+.fifth_wrapper .big_title{
+    color: #0D0E3F;
+    font-weight: 600;
+}
+.fifth_wrapper .big_title strong{
+    color: #0D0E3F;
+    font-weight: 800;
+}
+.fifth_wrapper .small_title{
+    color: #0D0E3F;
+    font-weight: 500;
+}
+/*견주, 집사들의 커뮤니티가 궁금해요*/
+.six_wrapper{
+    background-color: #F2F2F7;
+    padding-top: 100px;
+    height: 1000px;
+}
+.six_wrapper .community{
+    padding-left: 200px;
+    padding-bottom: 10px;
+    color: #0D0E3F;
+    padding-bottom: 10px;
+}
+.six_wrapper .community strong{
+    color: #0D0E3F;
+    font-weight: 800;
+}
+.six_wrapper .commu__box{
+    width: 815px;
+    height: 575px;
+    background-color: white;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 0 5px rgb(208, 208, 208);
+
+}
+.six_wrapper button{
+    align-items: center;
+    border: none;
+    background-color: #0D0E3F;
+    border-radius: 100px;
+    color: #fff;
+    width: 200px;
+    height: 35px;
+    margin-top: 50px;
+    margin-left: 505px;
+}
+.sven_wrapper{
+    background-color: #ffffff;
+    padding-top: 100px;
+    height: 1300px;
+}
+.sven_wrapper .seven__first{
+    color: #0D0E3F;
+    font-weight: 700;
+    margin-left: 200px;
+}
+.sven_wrapper .seven__second{
+    color: #0D0E3F;
+    font-weight: 500;
+    margin-left: 200px;
+    padding-bottom: 30px;
+}
+.map__box{
+    width: 850px;
+    height: 1000px;
+    background-color: white;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 0 5px rgb(208, 208, 208);
+    padding-left: 20px;
+}
+.eight_wrapper{
+    height: 800px;
+    background: linear-gradient(white,#F2F2F7);
+    height: 700px;
+}
+.eight__first{
+    text-align: center;
+    color: #0D0E3F;
+    margin-top: 300px;
+    font-size: 4em;
+}
+.eight__first strong{
+    text-align: center;
+    color: #0D0E3F;
+    font-size: 1.2em;
+}
+
+.eight__second{
+    text-align: center;
+    color: #0D0E3F;
+    font-size: 5em;
+    font-weight: 700;
+}
+.eight__third{
+    text-align: center;
+    color: #0D0E3F;
+    font-size: 6.2em;
+}
+img {
+    display: inline-block;
+    /*width: 128px;
+    height: auto;*/
+}
+
+
+/*
+
+
+
+.card {
+    text-align: center;
+}
+
+
+
+.info {
+    display: inline-block;
+    width: fit-content;
+    height: auto;
+}
+
+.intro {
+    display: inline-block;
+    width: 100%;
+    height: auto;
+    margin: 4px;
+}
+
+.title {
+    font-size: 1.5em;
+    display: block;
+    width: fit-content;
+}
+
+.description {
+    font-size: 1em;
+    display: block;
+    width: fit-content;
+}
+
+.detailed-info {
+    display: inline-block;
+    width: fit-content;
+    height: auto;
+}
+
+.info-block {
+    display: inline-block;
+    width: fit-content;
+    height: auto;
+    text-align: center;
+    margin-right: 4px;
+    margin-left: 4px;
+}
+
+.count-value {
+    width: 100%;
+}
+
+.count-label {
+    width: fit-content;
+}
+
+*/

@@ -1,0 +1,130 @@
+/*공통되고 겹치는 css를 모아두는 파일입니다*/
+/* noto-sans-kr-300 - korean */
+@font-face {
+    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-family: 'Noto Sans KR';
+    font-style: normal;
+    font-weight: 300;
+    src: url('../fonts/noto-sans-kr-v36-korean-300.woff2') format('woff2'), /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+         url('../fonts/noto-sans-kr-v36-korean-300.woff') format('woff'), /* Chrome 5+, Firefox 3.6+, IE 9+, Safari 5.1+, iOS 5+ */
+  }
+  /* noto-sans-kr-regular - korean */
+  @font-face {
+    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-family: 'Noto Sans KR';
+    font-style: normal;
+    font-weight: 400;
+    
+    src: url('../fonts/noto-sans-kr-v36-korean-regular.woff2') format('woff2'), /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+         url('../fonts/noto-sans-kr-v36-korean-regular.woff') format('woff'), /* Chrome 5+, Firefox 3.6+, IE 9+, Safari 5.1+, iOS 5+ */
+        
+  }
+  /* noto-sans-kr-500 - korean */
+  @font-face {
+    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-family: 'Noto Sans KR';
+    font-style: normal;
+    font-weight: 500;
+    src: url('../fonts/noto-sans-kr-v36-korean-500.woff2') format('woff2'), /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+         url('../fonts/noto-sans-kr-v36-korean-500.woff') format('woff'), /* Chrome 5+, Firefox 3.6+, IE 9+, Safari 5.1+, iOS 5+ */
+  }
+  /* noto-sans-kr-700 - korean */
+  @font-face {
+    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-family: 'Noto Sans KR';
+    font-style: normal;
+    font-weight: 700;
+    src: url('../fonts/noto-sans-kr-v36-korean-700.woff2') format('woff2'), /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+         url('../fonts/noto-sans-kr-v36-korean-700.woff') format('woff'), /* Chrome 5+, Firefox 3.6+, IE 9+, Safari 5.1+, iOS 5+ */
+  }
+
+
+a {
+    text-decoration: none;
+}
+.header{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #fff;;
+    box-shadow: 0 0 3px rgb(202, 202, 202);
+    align-items: center;
+    justify-content: space-between;
+    padding-left: 16px;
+    padding-right: 16px;
+    margin-left: auto;
+    margin-right: auto;
+    min-width: 1172px;
+    height: 70px;
+}
+.click{
+    display: flex;
+    margin-top: 25px;
+}
+.menus{
+    width: 400px;
+}
+.nav{
+    display: inline-block;
+    text-shadow: #eaeaea;
+}
+.nav__wrapper{
+    background-color: #f8f8f8;
+    list-style: none;
+}
+.menu{
+    display: flex;
+    margin-left: 18vw;
+}
+.menus{
+    margin-left: 35vw;
+    color: #0D0E3F;
+}
+.click li{
+    display: inline-block;
+    margin-left: 10px;
+    font-size: 100%;
+}
+.click li :hover{
+    color : #2e2e49;
+   text-shadow: rgb(227, 227, 227) 1px 0 10px;
+}
+
+
+@media screen and (max-width:480px){
+    .click .menus{
+        font-display: none;
+    }   
+}
+
+/*여기부터 FOOTER입니다 */
+/*Footer*/
+.footer{
+    width: 100%;
+    margin: 0 auto;
+    font-size: 1rem;
+    display: block;
+    unicode-bidi: isolate;
+    height: 100px;
+    background-color:#F2F2F7;
+     /*#f5f5ff 요 색도 이쁜편*/
+    box-shadow: 0 -1 3px rgb(33, 33, 90);
+    padding-top: 50px;
+    padding-bottom: 20px;
+}
+
+.footer .left{
+    float: left;
+    padding-left: 15vw;
+}
+
+.footer .Rights{
+    padding-right: 15vw;
+    float: right;
+    text-align: right;
+}
+
+.footer h4{
+    font-weight: 100;
+}
