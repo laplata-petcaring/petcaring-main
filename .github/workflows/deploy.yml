@@ -59,7 +59,9 @@ jobs:
           mysql password: ${{ secrets.DATABASE_PASSWORD }}
 
       - name: Build With Test
-        run: ./gradlew test
+        run: |
+          chmod +x ./gradlew
+          ./gradlew test
 
       - name: Gradle Caching
         uses: actions/cache@v3
