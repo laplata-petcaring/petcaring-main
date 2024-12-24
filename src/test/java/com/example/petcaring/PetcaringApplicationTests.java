@@ -10,6 +10,7 @@ class PetcaringApplicationTests {
 
     @Test
     void contextLoads() {
+        throw new RuntimeException("fail!!");
     }
 
 }
