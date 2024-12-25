@@ -55,7 +55,7 @@ jobs:
           container port: 3306
           character set server: 'utf8'
           mysql database: 'petcaring_db'
-          mysql user: 'root'
+          mysql user: ${{ secrets.DATABASE_USERNAME }}
           mysql password: ${{ secrets.DATABASE_PASSWORD }}
 
       - name: Build With Test
