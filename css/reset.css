@@ -322,6 +322,71 @@ img {
     height: auto;*/
 }
 
+/* 여기부터 커뮤니티 게시판입니다 */
+
+.search-bar {
+    padding: 20px;
+    background-color: #f9f9f9;
+    
+}
+.search_commu{
+    margin-top: 150px;
+    margin-bottom: 100px;
+}
+.search-bar input {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.section {
+    padding: 20px;
+    border-bottom: 1px solid #ddd;
+}
+
+.section h2 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.section ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.section ul li {
+    margin-bottom: 10px;
+    color: #1D1D1F;
+}
+.write-div{
+    margin-top: 50px;
+    margin-bottom: 200px;
+    position: relative;
+
+}
+.write-button {
+    position: absolute;
+    right: 0;
+    margin-bottom: 230px;
+    background-color: #0D0E3F;
+    color: #fff;
+    border: none;
+    border-radius: 30px;
+    width: 90px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+
+
+
 
 /*
 
