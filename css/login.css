@@ -14,13 +14,14 @@ body {
     justify-content: center;
     align-items: center;
     margin-bottom: 30px;
-    margin-top: 450px;
+    margin-top: 300px;
+    margin-bottom: 100px;
     width: 100%; /* 부모 요소가 컨테이너 너비를 채우도록 설정 */
 }
 .logo img {
     display: block;
     margin: 0 auto;
-    max-width: 900px; /* 필요 시 크기를 조정 */
+    max-width: 500px; /* 필요 시 크기를 조정 */
     height: auto;
 }
 

@@ -38,10 +38,19 @@
          url('../fonts/noto-sans-kr-v36-korean-700.woff') format('woff'), /* Chrome 5+, Firefox 3.6+, IE 9+, Safari 5.1+, iOS 5+ */
   }
 
-
 a {
-    text-decoration: none;
+    text-decoration: none; /* 밑줄 제거 */
+    color: inherit; /* 부모 요소의 색상 상속 */
 }
+
+a:visited {
+    color: inherit; /* 방문한 링크 색상도 상속 */
+}
+
+a:hover, a:focus {
+    text-decoration: none; /* 호버 및 포커스 시 밑줄 제거 */
+}
+
 .header{
     position: fixed;
     top: 0;
@@ -87,7 +96,7 @@ a {
     font-size: 100%;
 }
 .click li :hover{
-    color : #2e2e49;
+    color : #6DA9DF;
    text-shadow: rgb(227, 227, 227) 1px 0 10px;
 }
 
@@ -101,12 +110,14 @@ a {
 /*여기부터 FOOTER입니다 */
 /*Footer*/
 .footer{
+
+    position: absolute;
     width: 100%;
     margin: 0 auto;
     font-size: 1rem;
     display: block;
     unicode-bidi: isolate;
-    height: 100px;
+    height: 120px;
     background-color:#F2F2F7;
      /*#f5f5ff 요 색도 이쁜편*/
     box-shadow: 0 -1 3px rgb(33, 33, 90);
