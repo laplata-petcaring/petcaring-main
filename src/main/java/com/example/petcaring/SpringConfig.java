@@ -2,7 +2,7 @@ package com.example.petcaring;
 
 import com.example.petcaring.user.repository.MemoryUserRepository;
 import com.example.petcaring.user.repository.UserRepository;
-import com.example.petcaring.user.service.UserService;
+import com.example.petcaring.user.service.SignUpService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -10,8 +10,8 @@ import org.springframework.context.annotation.Configuration;
 public class SpringConfig {
 
     @Bean
-    public UserService userService(){
-        return new UserService(userRepository());
+    public SignUpService userService(){
+        return new SignUpService(userRepository());
     }
 
     @Bean

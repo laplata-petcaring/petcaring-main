@@ -24,6 +24,13 @@ public class MemoryUserRepository implements UserRepository{
     }
 
     @Override
+    public Optional<User> findByUserId(String user_id){
+        return store.values().stream()
+                .filter(user -> user.getUser_id().equals(user_id))
+                .findAny();
+    }
+
+    @Override
     public Optional<User> findByName(String user_name) {
         return store.values().stream()
                 .filter(user -> user.getUser_name().equals(user_name))
