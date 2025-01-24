@@ -139,6 +139,65 @@
     // 카카오 SDK 초기화
     Kakao.init('a0343271f4c90b89d240daa597f3f2ed');  // 여기에 실제 카카오 앱 키를 입력하세요.
 
+    //아이디 실시간 검사
+
+          function searchid() {
+        const userid = document.getElementById('userid').value;
+        const useridTooltip = document.getElementById('useridTooltip');
+
+        if (!userid) {
+          useridTooltip.textContent = '아이디를 입력해주세요.';
+          useridTooltip.style.display = 'inline';
+          return;
+        }
+
+        // 서버로 요청 보내기 (AJAX)
+        fetch('/api/check-username', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ userid }),
+        })
+          .then((response) => response.json())
+          .then((data) => {
+            if (data.available) {
+              useridTooltip.style.display = 'none';
+              alert('사용 가능한 아이디입니다.');
+            } else {
+              useridTooltip.textContent = '이미 사용 중인 아이디입니다.';
+              useridTooltip.style.display = 'inline';
+            }
+          })
+          .catch((error) => {
+            console.error('아이디 중복 확인 에러:', error);
+            alert('서버 오류가 발생했습니다. 다시 시도해주세요.');
+          });
+      }
+
+      function validateUserId() {
+      const userid = document.getElementById('userid');
+      const useridTooltip = document.getElementById('useridTooltip');
+
+      // id를 입력할 때, 영문자만 허용하는 정규식
+      const useridPattern = /^[a-zA-Z]+$/;
+
+      userid.addEventListener('input', () => {
+        if (!useridPattern.test(userid.value)) {
+          useridTooltip.textContent = '아이디는 영어만 입력할 수 있습니다.';
+          useridTooltip.style.display = 'inline';
+          userid.classList.add('error');
+        } else {
+          useridTooltip.style.display = 'none';
+          userid.classList.remove('error');
+        }
+      });
+    }
+
+    window.addEventListener('load', () => {
+      validateUserId();
+    });
+
     // 입력 필드 즉시 유효성 검사 함수
     function addRealTimeValidation() {
       // 이메일 실시간 유효성 검사
@@ -326,6 +385,12 @@
       <img src="/img/logo.png" alt="PetCaring">
     </div>
     <form id="userForm">
+      <label for="userid">아이디:</label>
+      <input type="text" id="userid" name="userid">
+      <span class="tooltip" id="useridTooltip">이미 사용중인 아이디입니다다.</span>
+      <button type="button" onclick="searchid()">중복 확인</button>
+      <span class="tooltip" id="useridTooltip">아이디는 영어만 입력할 수 있습니다.</span>
+
       <label for="email">이메일:</label>
       <input type="text" id="email" name="email">
       <span class="tooltip" id="emailTooltip">올바르지 않은 이메일 주소입니다.</span>
