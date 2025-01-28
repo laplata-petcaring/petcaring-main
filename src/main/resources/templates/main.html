@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>pet caring</title>
-  <link href="css/reset.css" rel="stylesheet">
-  <link href="css/header.css" rel="stylesheet">
+  <link href="/css/reset.css" rel="stylesheet">
+  <link href="/css/header.css" rel="stylesheet">
   <style>
     * {
       font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun gothic', 'Helvetica', 'Dotum', sans-serif;
@@ -18,7 +18,7 @@
   <div class="header">
     <div class="menu">
       <div class="click">
-        <div class="logo"><a href="/main.html"><img src="img/logo.png"></a></div>
+        <div class="logo"><a href="/templates/main.html"><img src="/img/logo.png"></a></div>
         <div class="menus">
           <li>
             <a href="/inform.html" title="정보" class="inform">
@@ -50,6 +50,7 @@
     </div>
 
   </div>
+</div>
 
   <body>
     <div class="first_wrapper">
@@ -60,7 +61,7 @@
         <div class="search">
           <form class="header__form" onsubmit="return false;">
             <input class="header__input--text" placeholder="밥을 잘 안먹어요">
-            <button class="header__input--button" onclick="alert('클릭!')"><img src="img/search.jpg"></button>
+            <button class="header__input--button" onclick="alert('클릭!')"><img src="/img/search.jpg"></button>
           </form>
         </div>
       </div>
@@ -74,7 +75,7 @@
       <div class="first_square">
         <div class="square">
           <div class="square1">
-            <img src="img/icon_msg.png">
+            <img src="/img/icon_msg.png">
             <h4 class="small_title">질문</h4>
             <h1 class="service_name">펫케어링</h1>
             <h3 class="service_inform">수의사가 직접 답변하는<br>안전한 반려동물 정보</h3>
@@ -82,7 +83,7 @@
         </div>
         <div class="square">
           <div class="square2">
-            <img src="img/icon_shop.png">
+            <img src="/img/icon_shop.png">
             <h4 class="small_title">쇼핑</h4>
             <h1 class="service_name">케어링샵</h1>
             <h3 class="service_inform">믿을만한 제품만 엄선한<br>
@@ -92,7 +93,7 @@
         <div class="second_square">
           <div class="square">
             <div class="square3">
-              <img src="img/icon_commu.png">
+              <img src="/img/icon_commu.png">
               <h4 class="small_title">소통</h4>
               <h1 class="service_name">커뮤니티</h1>
               <h3 class="service_inform">안전한 중고물품 거래부터<br>
@@ -102,7 +103,7 @@
           </div>
           <div class="square">
             <div class="square4">
-              <img src="img/icon_map.png">
+              <img src="/img/icon_map.png">
               <h4 class="small_title">여행</h4>
               <h1 class="service_name">펫트래블</h1>
               <h3 class="service_inform">반려동물 출입 가능 음식점부터 카페까지,<br>
@@ -119,7 +120,7 @@
       <h2 class="fourth_sub">놓치면 아쉬울 반려동물 상식부터 <br>검색 한 번으로 건강 상태까지 알아가요<br><br></h2>
         
       <div class="imgwrap">
-        <img src="img/question.png" alt="question">
+        <img src="/img/question.png" alt="question">
       </div>
     </div>
     <div class="fifth_wrapper">
@@ -129,7 +130,7 @@
       <h2 class="fifth_sub">인증 여부와 성분을 꼼꼼히 따져보고<br>엄선한 제품만 모아뒀어요<br><br></h2>
        
       <div class="imgwrap">
-      <img src="img/shop.png" alt="shop">
+      <img src="/img/shop.png" alt="shop">
     </div>
     </div>
     <div class="six_wrapper">
@@ -137,7 +138,7 @@
       <h1 class="six_text">✓ 반려동물에 관한 주제라면<strong> 무엇이든</strong> 나눠요</h1>
       <h2 class="six_sub">커뮤니티에서는 안쓰는 용품을 정리하고<br>일상을 공유할 수 있어요<br></h2>
        
-      <div class="commu__box"><img src="img/commu.png" alt="commu"></div>
+      <div class="commu__box"><img src="/img/commu.png" alt="commu"></div>
       
     </div>
 
@@ -147,39 +148,39 @@
       <h2 class="seven_sub">우리집 반려동물과 어디로 떠나고 싶으세요?</h2>
       
       <div class="imgwrap">
-        <img src="img/map.png">
+        <img src="/img/map.png">
       </div>
     </div>
 
     
 
     
-</div>
-    <footer>
-      
-      <div class="eight_wrapper">
-        <h1 class="eight__first">
-          반려동물과 함께하는 매일매일
-        </h1>
-        <div class="eight__second"><strong>유익한 정보로</strong> 알차게 채우세요</div>
-        <div class="eight__third">
-          <button onclick="window.location.href='/login.html'">시작하기</button>
+  <div>
+      <footer>
+
+        <div class="eight_wrapper">
+          <h1 class="eight__first">
+            반려동물과 함께하는 매일매일
+          </h1>
+          <div class="eight__second"><strong>유익한 정보로</strong> 알차게 채우세요</div>
+          <div class="eight__third">
+            <button onclick="window.location.href='/login.html'">시작하기</button>
+          </div>
+
         </div>
 
-      </div>
-
-      <div class="footer">
-        <h4 class="left">
-          La plata<br>
-          서울시 동작구 상도로 369(상도동, 숭실대학교)<br>
-          Copyright by La plata. All Rights Reserved.
-        </h4>
-        <h4 class="Rights">
-          <br>제안하기<br>
-          개인정보 취급방침
-        </h4>
-      </div>
-    </footer>
-</div>
+        <div class="footer">
+          <h4 class="left">
+            La plata<br>
+            서울시 동작구 상도로 369(상도동, 숭실대학교)<br>
+            Copyright by La plata. All Rights Reserved.
+          </h4>
+          <h4 class="Rights">
+            <br>제안하기<br>
+            개인정보 취급방침
+          </h4>
+        </div>
+      </footer>
+  </div>
 </body>
 </html>
