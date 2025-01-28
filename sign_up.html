@@ -9,7 +9,7 @@
     @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
 
     body {
-      
+
       font-family: 'Noto Sans KR';
       margin: 0;
       padding: 0;
@@ -138,62 +138,71 @@
   <script>
     // 카카오 SDK 초기화
     Kakao.init('a0343271f4c90b89d240daa597f3f2ed');  // 여기에 실제 카카오 앱 키를 입력하세요.
-      //수정된 아이디 중복 검사
 
-        function searchid() {
-        const userid = document.getElementById('userid').value;
-        const useridTooltip = document.getElementById('useridTooltip');
+    //아이디 실시간 검사
 
-        if (!userid) {
-          useridTooltip.textContent = '아이디를 입력해주세요.';
-          useridTooltip.style.display = 'inline';
-          return;
-        }
-
-        fetch('/api/check-username', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({ userid }),
-        })
-          .then((response) => response.json())
-          .then((data) => {
-            if (data.available) {
-              useridTooltip.style.display = 'none';
-              alert('사용 가능한 아이디입니다.');
-            } else {
-              useridTooltip.textContent = '이미 사용 중인 아이디입니다.';
-              useridTooltip.style.display = 'inline';
-            }
-          })
-          .catch((error) => {
-            console.error('아이디 중복 확인 에러:', error);
-            alert('서버 오류가 발생했습니다. 다시 시도해주세요.');
-          });
+    function searchid() {
+      const userid = document.getElementById('userid').value;
+      const useridTooltip = document.getElementsByClassName('useridTooltip');
+      if (useridTooltip.length === 0) {
+        console.error('useridTooltip 요소를 찾을 수 없습니다.');
+        return;
       }
 
+      if (!userid) {
+        useridTooltip[0].textContent = '아이디를 입력해주세요.';
+        useridTooltip[0].style.display = 'inline';
+        return;
+      }
 
-      function validateUserId() {
-      const userid = document.getElementById('userid'); // 올바르게 id 요소 가져오기
-      const useridTooltip = document.getElementById('useridTooltip');
+      // 서버로 요청 보내기 (AJAX)
+      fetch('/api/check-username', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ userid }),
+      })
+              .then((response) => response.json())
+              .then((data) => {
+                if (data === true) {
+                  //useridTooltip.style.display = 'none';
+                  //document.querySelector('button[type="submit"]').disabled = false;
+                  alert('사용 가능한 아이디입니다.');
+                } else {
+                  useridTooltip[0].textContent = '이미 사용 중인 아이디입니다.';
+                  useridTooltip[0].style.display = 'inline';
+                }
+              })
+              .catch((error) => {
+                console.error('아이디 중복 확인 에러', error);
+                alert('서버 오류가 발생했습니다. 다시 시도해주세요.');
+              });
+    }
 
-      // 아이디를 영문자만 허용하는 정규식
+    function validateUserId() {
+      const userid = document.getElementById('userid');
+      const useridTooltip = document.getElementsByClassName('useridTooltip');
+
+      if (useridTooltip.length === 0) {
+        console.error('useridTooltip 요소를 찾을 수 없습니다.');
+        return;
+      }
+
+      // id를 입력할 때, 영문자만 허용하는 정규식
       const useridPattern = /^[a-zA-Z]+$/;
 
-      // 입력 값이 변경될 때마다 검사
       userid.addEventListener('input', () => {
         if (!useridPattern.test(userid.value)) {
-          useridTooltip.textContent = '아이디는 영어만 입력할 수 있습니다.';
-          useridTooltip.style.display = 'inline';
+          useridTooltip[0].textContent = '아이디는 영어만 입력할 수 있습니다.';
+          useridTooltip[0].style.display = 'inline';
           userid.classList.add('error');
         } else {
-          useridTooltip.style.display = 'none';
+          //useridTooltip.style.display = 'none';
           userid.classList.remove('error');
         }
       });
     }
-
 
     window.addEventListener('load', () => {
       validateUserId();
@@ -349,29 +358,13 @@
       return isValid;
     }
 
-    /*
-    // 주소 검색 함수
-    function searchAddress() {
-      if (typeof daum !== 'undefined' && daum.Postcode) {
-        new daum.Postcode({
-          oncomplete: function(data) {
-            const address = data.roadAddress ? data.roadAddress : data.jibunAddress;
-            document.getElementById('address').value = address;
-          }
-        }).open();
-      } else {
-        console.error('주소 API 로딩 실패');
-      }
-    }
-    */
-   
     // 폼 제출 이벤트
     window.addEventListener('load', () => {
       addRealTimeValidation();
 
       const form = document.getElementById('userForm');
       form.addEventListener('submit', (e) => {
-        e.preventDefault(); // 기본 제출 동작 막기
+        //e.preventDefault(); // 기본 제출 동작 막기
         if (validateForm()) {
           alert('폼이 성공적으로 제출되었습니다.');
         } else {
@@ -383,82 +376,84 @@
     //데이터 보냄
 
     document.getElementById("submitBtn").addEventListener("click", function () {
-    const formData = {
-      username: document.getElementById("userid").value,
-      email: document.getElementById("email").value,
-      password: document.getElementById("password").value,
-      confirm_password: document.getElementById("confirmPassword").value,
-    };
+      const formData = {
+        username: document.getElementById("userid").value,
+        email: document.getElementById("email").value,
+        password: document.getElementById("password").value,
+        confirm_password: document.getElementById("confirmPassword").value,
+      };
 
-    fetch('/api/register', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(formData),
-    })
-      .then((response) => response.json())
-      .then((data) => {
-        if (data.message === "User registered successfully") {
-          alert("회원가입 성공!");
-        } else {
-          alert("오류 발생: " + data.message);
-        }
+      fetch('/api/register', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
       })
-      .catch((error) => {
-        console.error("Error:", error);
-        alert("서버와의 통신 오류입니다.");
-      });
-  });
+              .then((response) => response.json())
+              .then((data) => {
+                if (data.message === "User registered successfully") {
+                  alert("회원가입 성공!");
+                } else {
+                  alert("오류 발생: " + data.message);
+                }
+              })
+              .catch((error) => {
+                console.error("Error:", error);
+                alert("서버와의 통신 오류입니다.");
+              });
+    });
+
 
   </script>
 
 </head>
 <body>
-  <div class="signup-container">
-    <div class="signup-header">
-      <img src="/img/logo.png" alt="PetCaring">
-    </div>
-    <form id="userForm">
-      <label for="userid">아이디:</label>
-      <input type="text" id="userid" name="userid">
-      <span class="tooltip" id="useridTooltip">아이디는 영어만 입력할 수 있습니다.</span>
-      
-      <button type="button" onclick="searchid()">중복 확인</button>
-
-      <label for="email">이메일:</label>
-      <input type="text" id="email" name="email">
-      <span class="tooltip" id="emailTooltip">올바르지 않은 이메일 주소입니다.</span>
-
-      <label for="name">이름:</label>
-      <input type="text" id="name" name="name">
-      <span class="tooltip" id="nameTooltip">이름은 한글/영어만 입력할 수 있습니다.</span>
-
-      <label for="nickname">닉네임:</label>
-      <input type="text" id="nickname" name="nickname">
-      <span class="tooltip" id="nicknameTooltip">닉네임은 한글/영어만 입력할 수 있습니다.</span>
-      <!--
-      <label for="address">주소:</label>
-      <input type="text" id="address" name="address">
-      <button type="button" onclick="searchAddress()">주소 검색</button>
-      -->
-      <label for="phone">휴대폰 번호:</label>
-      <input type="text" id="phone" name="phone">
-      <span class="tooltip" id="phoneTooltip">휴대폰 번호는 숫자 11자리로 입력해주세요.</span>
-
-      <label for="password">비밀번호:</label>
-      <input type="password" id="password" name="password">
-      <span class="tooltip" id="passwordTooltip">비밀번호는 영문과 숫자를 포함하여 8자리 이상이어야 합니다.</span>
-
-      <label for="confirmPassword">비밀번호 확인:</label>
-      <input type="password" id="confirmPassword" name="confirmPassword">
-      <span class="tooltip" id="confirmPasswordTooltip">비밀번호가 일치하지 않습니다.</span>
-
-      <div class="signup-footer">
-        <button type="submit">회원가입</button>
-        <a href="#">로그인</a>
-      </div>
-    </form>
+<div class="signup-container">
+  <div class="signup-header">
+    <img src="/img/logo.png" alt="PetCaring">
   </div>
+  <form id="userForm" action="/users/sign_up" method="POST">
+    <label for="userid">아이디:</label>
+    <input type="text" id="userid" name="userid">
+    <span class="tooltip useridTooltip">이미 사용중인 아이디입니다.</span>
+    <button type="button"  onclick="searchid()">중복 확인</button>
+    <span class="tooltip useridTooltip">아이디는 영어만 입력할 수 있습니다.</span>
+
+    <label for="email">이메일:</label>
+    <input type="text" id="email" name="email">
+    <span class="tooltip" id="emailTooltip">올바르지 않은 이메일 주소입니다.</span>
+
+    <label for="name">이름:</label>
+
+    <input type="text" id="name" name="name">
+    <span class="tooltip" id="nameTooltip">이름은 한글/영어만 입력할 수 있습니다.</span>
+
+    <label for="nickname">닉네임:</label>
+    <input type="text" id="nickname" name="nickname">
+    <span class="tooltip" id="nicknameTooltip">닉네임은 한글/영어만 입력할 수 있습니다.</span>
+
+    <!--    <label for="address">주소:</label>-->
+    <!--    <input type="text" id="address" name="address">-->
+    <!--    <button type="button" onclick="searchAddress()">주소 검색</button>-->
+
+    <label for="phone">휴대폰 번호:</label>
+    <input type="text" id="phone" name="phone">
+    <span class="tooltip" id="phoneTooltip">휴대폰 번호는 숫자 11자리로 입력해주세요.</span>
+
+    <label for="password">비밀번호:</label>
+    <input type="password" id="password" name="password">
+    <span class="tooltip" id="passwordTooltip">비밀번호는 영문과 숫자를 포함하여 8자리 이상이어야 합니다.</span>
+
+    <label for="confirmPassword">비밀번호 확인:</label>
+    <input type="password" id="confirmPassword" name="confirmPassword">
+    <span class="tooltip" id="confirmPasswordTooltip">비밀번호가 일치하지 않습니다.</span>
+
+    <div class="signup-footer">
+      <button id="submitBtn" type="submit" name="action" value="save">회원가입</button>
+      <a href="#">로그인</a>
+    </div>
+  </form>
+</div>
 </body>
 </html>
