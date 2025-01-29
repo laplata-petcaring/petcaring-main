@@ -15,13 +15,11 @@ public class SignUpService {
     private final UserRepository userRepository;
 
     public void save(SignupForm userDTO) {
-        System.out.println("User{id=" + userDTO.getUserid() + ", name='" + userDTO.getName() +
-                "', email='" + userDTO.getEmail() + "'}");
         // 1. dto -> entity 변환
         // 2. repository의 save 메서드 호출
         User userEntity = User.toUserEntity(userDTO);
-        System.out.println("User{id=" + userEntity.getUserId() + ", name='" + userEntity.getUser_name() +
-                "', email='" + userEntity.getUser_email() + "'}");
+        System.out.println("User{id=" + userEntity.getUserId() + ", name='" + userEntity.getUserName() +
+                "', email='" + userEntity.getUserEmail() + "'}");
         userRepository.save(userEntity);
         // repository의 save메서드 호출 (조건. entity객체를 넘겨줘야 함)
     }
@@ -35,7 +33,7 @@ public class SignUpService {
         if (byUserId.isPresent()) {
             // 조회 결과가 있다(해당 이메일을 가진 회원 정보가 있다)
             User memberEntity = byUserId.get();
-            if (memberEntity.getUser_pw().equals(userDTO.getPassword())) {
+            if (memberEntity.getUserPw().equals(userDTO.getPassword())) {
                 // 비밀번호 일치
                 // entity -> dto 변환 후 리턴
                 SignupForm dto = SignupForm.toUserDTO(memberEntity);
@@ -101,4 +99,41 @@ public class SignUpService {
             return "ok";
         }
     }
+
+    public boolean phoneCheck(String phone) {
+        Optional<User> byUserTel = userRepository.findByuserTel(phone);
+        if (byUserTel.isPresent()) {
+            // 조회결과가 있다 -> 사용할 수 없다.
+            System.out.println("can't use");
+            return true;
+        } else {
+            // 조회결과가 없다 -> 사용할 수 있다.
+            return false;
+        }
+    }
+
+    public boolean nicknameCheck(String nickname) {
+        Optional<User> bynickName = userRepository.findBynickName(nickname);
+        if (bynickName.isPresent()) {
+            // 조회결과가 있다 -> 사용할 수 없다.
+            System.out.println("can't use");
+            return true;
+        } else {
+            // 조회결과가 없다 -> 사용할 수 있다.
+            return false;
+        }
+    }
+
+    public boolean emailCheck(String email) {
+        Optional<User> byUserEmail = userRepository.findByuserEmail(email);
+        if (byUserEmail.isPresent()) {
+            // 조회결과가 있다 -> 사용할 수 없다.
+            System.out.println("can't use");
+            return true;
+        } else {
+            // 조회결과가 없다 -> 사용할 수 있다.
+            return false;
+        }
+    }
+
 }

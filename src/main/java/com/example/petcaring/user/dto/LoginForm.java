@@ -24,7 +24,7 @@ public class LoginForm {
     public static LoginForm toUserDTO(User user){
         LoginForm userDTO = new LoginForm();
         userDTO.setUserid(user.getUserId());
-        userDTO.setPassword(user.getUser_pw());
+        userDTO.setPassword(user.getUserPw());
 
         return userDTO;
     }

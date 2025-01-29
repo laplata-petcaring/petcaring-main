@@ -20,15 +20,15 @@ public class User {
     @Column(name = "user_id")
     private  String userId;
     @Column(name = "user_name")
-    private  String user_name;
+    private  String userName;
     @Column(name = "user_email")
-    private  String user_email;
+    private  String userEmail;
     @Column(name = "user_pw")
-    private  String user_pw;
+    private  String userPw;
     @Column(name = "user_tel")
-    private  String user_tel;
+    private  String userTel;
     @Column(name = "nickname")
-    private  String nickname;
+    private  String nickName;
 
     @CreationTimestamp
     @Column(name = "created_date")
@@ -39,22 +39,22 @@ public class User {
     public static User toUserEntity(SignupForm userDTO) {
         User userEntity = new User();
         userEntity.setUserId(userDTO.getUserid());
-        userEntity.setUser_email(userDTO.getEmail());
-        userEntity.setUser_pw(userDTO.getPassword());
-        userEntity.setUser_tel(userDTO.getPhone());
-        userEntity.setNickname(userDTO.getUserid());
-        userEntity.setUser_name(userDTO.getName());
+        userEntity.setUserEmail(userDTO.getEmail());
+        userEntity.setUserPw(userDTO.getPassword());
+        userEntity.setUserTel(userDTO.getPhone());
+        userEntity.setUserId(userDTO.getUserid());
+        userEntity.setUserName(userDTO.getName());
         return userEntity;
     }
 
     public static User toUpdateUserEntity(SignupForm userDTO) {
         User userEntity = new User();
         userEntity.setUserId(userDTO.getUserid());
-        userEntity.setUser_email(userDTO.getEmail());
-        userEntity.setUser_pw(userDTO.getPassword());
-        userEntity.setUser_tel(userDTO.getPhone());
-        userEntity.setNickname(userDTO.getUserid());
-        userEntity.setUser_name(userDTO.getName());
+        userEntity.setUserEmail(userDTO.getEmail());
+        userEntity.setUserPw(userDTO.getPassword());
+        userEntity.setUserTel(userDTO.getPhone());
+        userEntity.setUserId(userDTO.getUserid());
+        userEntity.setUserName(userDTO.getName());
         return userEntity;
     }
 }

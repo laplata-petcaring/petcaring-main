@@ -11,4 +11,7 @@ public interface UserRepository extends JpaRepository<User, Integer> {
 
     // 아이디로 회원 정보 조회 (select * from member_table where member_email=?)
     Optional<User> findByuserId(String userId);
+    Optional<User> findByuserTel(String userTel);
+    Optional<User> findByuserEmail(String userEmail);
+    Optional<User> findBynickName(String nickName);
 }

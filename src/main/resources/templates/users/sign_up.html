@@ -198,7 +198,7 @@
           useridTooltip[0].style.display = 'inline';
           userid.classList.add('error');
         } else {
-          //useridTooltip.style.display = 'none';
+          useridTooltip[0].style.display = 'none';
           userid.classList.remove('error');
         }
       });
@@ -293,21 +293,6 @@
       });
     }
 
-    // 폼 제출 이벤트
-    window.addEventListener('load', () => {
-      addRealTimeValidation();
-
-      const form = document.getElementById('userForm');
-      form.addEventListener('submit', (e) => {
-        //e.preventDefault(); // 기본 제출 동작 막기
-        if (validateForm()) {
-          alert('폼이 성공적으로 제출되었습니다.');
-        } else {
-          alert('입력 정보를 확인해주세요.');
-        }
-      });
-    });
-
     // 유효성 검사 함수
     function validateForm() {
       let isValid = true;
@@ -374,18 +359,64 @@
     }
 
     // 주소 검색 함수
-    function searchAddress() {
-      if (typeof daum !== 'undefined' && daum.Postcode) {
-        new daum.Postcode({
-          oncomplete: function(data) {
-            const address = data.roadAddress ? data.roadAddress : data.jibunAddress;
-            document.getElementById('address').value = address;
-          }
-        }).open();
-      } else {
-        console.error('주소 API 로딩 실패');
-      }
-    }
+    // function searchAddress() {
+    //   if (typeof daum !== 'undefined' && daum.Postcode) {
+    //     new daum.Postcode({
+    //       oncomplete: function(data) {
+    //         const address = data.roadAddress ? data.roadAddress : data.jibunAddress;
+    //         document.getElementById('address').value = address;
+    //       }
+    //     }).open();
+    //   } else {
+    //     console.error('주소 API 로딩 실패');
+    //   }
+    // }
+
+    // 폼 제출 이벤트
+    window.addEventListener('load', () => {
+      addRealTimeValidation();
+
+      const form = document.getElementById('userForm');
+      form.addEventListener('submit', (e) => {
+        //e.preventDefault(); // 기본 제출 동작 막기
+        if (validateForm()) {
+          alert('폼이 성공적으로 제출되었습니다.');
+        } else {
+          alert('입력 정보를 확인해주세요.');
+        }
+      });
+    });
+
+    //데이터 보냄
+
+    document.getElementById("submitBtn").addEventListener("click", function () {
+      const formData = {
+        userid: document.getElementById("userid").value,
+        email: document.getElementById("email").value,
+        password: document.getElementById("password").value,
+        confirm_password: document.getElementById("confirmPassword").value,
+      };
+
+      fetch('/api/register', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      })
+              .then((response) => response.json())
+              .then((data) => {
+                if (data.message === "User registered successfully") {
+                  alert("회원가입 성공!");
+                } else {
+                  alert("오류 발생: " + data.message);
+                }
+              })
+              .catch((error) => {
+                console.error("Error:", error);
+                alert("서버와의 통신 오류입니다.");
+              });
+    });
   </script>
 
 </head>
@@ -431,7 +462,7 @@
     <span class="tooltip" id="confirmPasswordTooltip">비밀번호가 일치하지 않습니다.</span>
 
     <div class="signup-footer">
-      <button type="submit" name="action" value="save">회원가입</button>
+      <button id="submitBtn" type="submit" name="action" value="save">회원가입</button>
       <a href="#">로그인</a>
     </div>
   </form>
