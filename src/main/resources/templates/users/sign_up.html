@@ -198,11 +198,8 @@
           useridTooltip[0].style.display = 'inline';
           userid.classList.add('error');
         } else {
-<<<<<<< HEAD:src/main/resources/templates/users/sign_up.html
-          useridTooltip[0].style.display = 'none';
-=======
-          //useridTooltip.style.display = 'none';
->>>>>>> main:sign_up.html
+          useridTooltip.style.display = 'none';
+          //useridTooltip[0].style.display = 'none';
           userid.classList.remove('error');
         }
       });
@@ -362,7 +359,6 @@
       return isValid;
     }
 
-<<<<<<< HEAD:src/main/resources/templates/users/sign_up.html
     // 주소 검색 함수
     // function searchAddress() {
     //   if (typeof daum !== 'undefined' && daum.Postcode) {
@@ -377,8 +373,6 @@
     //   }
     // }
 
-=======
->>>>>>> main:sign_up.html
     // 폼 제출 이벤트
     window.addEventListener('load', () => {
       addRealTimeValidation();
@@ -398,11 +392,7 @@
 
     document.getElementById("submitBtn").addEventListener("click", function () {
       const formData = {
-<<<<<<< HEAD:src/main/resources/templates/users/sign_up.html
         userid: document.getElementById("userid").value,
-=======
-        username: document.getElementById("userid").value,
->>>>>>> main:sign_up.html
         email: document.getElementById("email").value,
         password: document.getElementById("password").value,
         confirm_password: document.getElementById("confirmPassword").value,
@@ -428,11 +418,6 @@
                 alert("서버와의 통신 오류입니다.");
               });
     });
-<<<<<<< HEAD:src/main/resources/templates/users/sign_up.html
-=======
-
-
->>>>>>> main:sign_up.html
   </script>
 
 </head>
@@ -461,15 +446,9 @@
     <input type="text" id="nickname" name="nickname">
     <span class="tooltip" id="nicknameTooltip">닉네임은 한글/영어만 입력할 수 있습니다.</span>
 
-<<<<<<< HEAD:src/main/resources/templates/users/sign_up.html
 <!--    <label for="address">주소:</label>-->
 <!--    <input type="text" id="address" name="address">-->
 <!--    <button type="button" onclick="searchAddress()">주소 검색</button>-->
-=======
-    <!--    <label for="address">주소:</label>-->
-    <!--    <input type="text" id="address" name="address">-->
-    <!--    <button type="button" onclick="searchAddress()">주소 검색</button>-->
->>>>>>> main:sign_up.html
 
     <label for="phone">휴대폰 번호:</label>
     <input type="text" id="phone" name="phone">
