@@ -17,6 +17,11 @@ jobs:
   Deploy:
 
     runs-on: ubuntu-latest
+    env:
+      DATABASE_USERNAME: ${{secrets.DATABASE_USERNAME}}
+      DATABASE_PASSWORD: ${{secrets.DATABASE_PASSWORD}}
+      OPENAI_API_KEY: ${{secrets.OPENAI_API_KEY}}
+
     permissions:
       contents: read
 

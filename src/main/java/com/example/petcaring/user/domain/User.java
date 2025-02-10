@@ -14,7 +14,7 @@ import java.time.LocalDateTime;
 public class User {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
     @Column(name = "user_id")
@@ -33,6 +33,7 @@ public class User {
     @CreationTimestamp
     @Column(name = "created_date")
     private LocalDateTime created_date;
+
     @Column(name = "profile_url")
     private  String profile_url;
 

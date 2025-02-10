@@ -1,16 +1,18 @@
 spring:
   datasource:
-      url: jdbc:mysql://localhost:3306/petcaring_db?useSSL=false&serverTimezone=UTC
+      url: jdbc:mysql://localhost:3306/petcaring_db?useSSL=false&serverTimezone=Asia/Seoul&useLegacyDatetimeCode=false
       driver-class-name: com.mysql.cj.jdbc.Driver
-      username: yeeun
+      username: ${DATABASE_USERNAME}
       password: coco1118!!
-
   jpa:
     open-in-view: false
     show-sql: true
     hibernate:
+      dialect: org.hibernate.dialect.MySQL8Dialect
       format_sql: true
       ddl-auto: update
+      jdbc:
+        time_zone: UTC
   logging:
     level:
       root: DEBUG
@@ -22,3 +24,10 @@ spring:
     prefix: classpath:/templates/
     suffix: .html
     enabled: true
+openai:
+  api:
+    key: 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
+
+google:
+  gemini:
+    api-url: https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=AIzaSyDcAfKLu7Fv8imfkekkuampi3M828f8kH4
