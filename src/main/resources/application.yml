@@ -37,4 +37,4 @@ openai:
 google:
   gemini:
     api-url: https://generativelanguage.googleapis.com/v1/models/gemini-pro:generateContent
-    api-key: ##
+    api-key: ###

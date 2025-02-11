@@ -3,6 +3,7 @@ package com.example.petcaring.chat.controller;
 import com.example.petcaring.chat.service.ChatService;
 import com.example.petcaring.chat.service.GeminiService;
 import com.example.petcaring.nutrient.domain.Nutrient;
+import com.example.petcaring.nutrient.dto.NutrientDto;
 import com.example.petcaring.nutrient.service.NutrientService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -43,12 +44,15 @@ public class ChatController {
         //System.out.println("검색된 데이터 개수: " + nutrients.size());
         if (nutrients.isEmpty()) {
             // 2. MySQL DB에서 데이터가 없으면 Google Gemini API에 요청
-            String geminiResponse = geminiService.getGeminiResponse(keyword +
+            String geminiResponse1 = geminiService.getGeminiResponse(keyword +
                     "이 재료가 강아지와 고양이가 먹을 수 있는지 알려줘. 그리고 영양성분과 어디에 좋은지도 알려줘.");
-            return ResponseEntity.ok(geminiResponse);
+            return ResponseEntity.ok(geminiResponse1);
         }
         else {
-            return ResponseEntity.ok(nutrients);
+            String geminiResponse2 = geminiService.getGeminiResponse(nutrients + "이 영양성분표를 참고해서 " + keyword +
+                    "가 강아지와 고양이가 먹을 수 있는지 알려줘. 그리고 어디에 좋은지 알려줘");
+            NutrientDto responseDto = new NutrientDto(nutrients, geminiResponse2);
+            return ResponseEntity.ok(responseDto);
         }
     }
 }

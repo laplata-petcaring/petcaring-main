@@ -11,7 +11,6 @@ import java.util.List;
 public class ChatResponse {
     private List<Candidate> candidates;
     private PromptFeedback promptFeedback;
-
     @Getter
     @Setter
     public static class Candidate {
