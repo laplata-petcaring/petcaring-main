@@ -1,34 +1,49 @@
 package com.example.petcaring.chat.dto;
 
+import lombok.*;
+
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
 public class ChatRequest {
-    private List<Map<String, List<Map<String, String>>>> contents;
+    private List<Content> contents;
+    private GenerationConfig generationConfig;
 
-    public ChatRequest(String userMessage) {
-        this.contents = List.of(
-                Map.of("parts", List.of(
-                        Map.of("text", userMessage)
-                ))
-        );
+    @Getter
+    @Setter
+    public static class Content {
+        private Parts parts;
     }
 
-    public List<Map<String, List<Map<String, String>>>> getContents() {
-        return contents;
+    @Getter @Setter
+    public static class Parts {
+        private String text;
+
     }
 
-    public void setContents(List<Map<String, List<Map<String, String>>>> contents) {
-        this.contents = contents;
+    @Getter @Setter
+    public static class GenerationConfig {
+        private int candidate_count;
+        private int max_output_tokens;
+        private double temperature;
+
+    }
+
+    public ChatRequest(String prompt) {
+        this.contents = new ArrayList<>();
+        Content content = new Content();
+        Parts parts = new Parts();
+
+        parts.setText(prompt);
+        content.setParts(parts);
+
+        this.contents.add(content);
+        this.generationConfig = new GenerationConfig();
+        this.generationConfig.setCandidate_count(1);
+        this.generationConfig.setMax_output_tokens(1000);
+        this.generationConfig.setTemperature(0.7);
     }
 }
-
-//    private String userMessage;
-//
-//    public String getUserMessage() {
-//        return userMessage;
-//    }
-//
-//    public void setUserMessage(String userMessage) {
-//        this.userMessage = userMessage;
-//    }
-//}

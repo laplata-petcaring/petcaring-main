@@ -6,28 +6,35 @@ spring:
       password: coco1118!!
   jpa:
     open-in-view: false
-    show-sql: true
     hibernate:
       dialect: org.hibernate.dialect.MySQL8Dialect
-      format_sql: true
       ddl-auto: update
       jdbc:
         time_zone: UTC
-  logging:
-    level:
-      root: DEBUG
-      org.hibernate.SQL: debug
-      com.zaxxer.hikari: DEBUG
+    properties:
+      hibernate:
+        format_sql: true
+    show-sql: true
+logging:
   thymeleaf:
     cache: false
     check-template-location: true
     prefix: classpath:/templates/
     suffix: .html
     enabled: true
+  level:
+    org:
+      hibernate:
+        orm:
+          jdbc:
+            bind: trace
+        SQL:  DEBUG
+      springframework:
+        jdbc: DEBUG
 openai:
   api:
-    key: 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
-
+    key: ##
 google:
   gemini:
-    api-url: https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=AIzaSyDcAfKLu7Fv8imfkekkuampi3M828f8kH4
+    api-url: https://generativelanguage.googleapis.com/v1/models/gemini-pro:generateContent
+    api-key: ##
