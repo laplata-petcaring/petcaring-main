@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>반려동물 장소 추천</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      /* 스타일을 남색과 흰색으로 변경 */
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #ffffff; /* 배경을 흰색으로 */
+        margin: 0;
+        padding: 0;
+        color: #0d0e3f; /* 남색 */
+      }
+
+      .container {
+        width: 70%;
+        margin: 0 auto;
+        padding: 40px;
+        background-color: #f9f9f9; /* 흰색 배경 */
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        border-radius: 10px;
+        margin-top: 200px;
+      }
+
+      h1 {
+        text-align: center;
+        margin-bottom: 30px;
+        font-size: 2rem;
+        color: #0d0e3f;
+      }
+
+      .question {
+        margin-bottom: 20px;
+        display: none; /* 기본적으로 질문 숨김 */
+      }
+
+      .question.active {
+        display: block; /* active 클래스를 추가한 질문만 표시 */
+      }
+
+      button {
+        background-color: #0d0e3f; /* 남색 배경 */
+        color: white;
+        padding: 15px 30px;
+        border: none;
+        cursor: pointer;
+        width: 100%;
+        margin-top: 10px;
+        border-radius: 5px; /* 직사각형 디자인 */
+        font-size: 1.1rem;
+        text-align: center;
+      }
+
+      button:hover {
+        background-color: #0d0e3f; /* hover 효과: 밝은 남색 */
+      }
+
+      #recommendationResult {
+        margin-top: 20px;
+        padding: 20px;
+        background-color: #d6d4f5; /* 추천 결과 배경색 */
+        display: none; /* 기본적으로 숨김 */
+        border-radius: 10px;
+        font-size: 1.2rem;
+        text-align: center;
+      }
+
+      .button-container {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .button-container button {
+        width: 48%; /* 버튼 크기 조정 */
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>반려동물과 어디로 가고 싶으세요?</h1>
+
+      <!-- 질문 1-2 -->
+      <div id="question1" class="question active">
+        <h2>1. 아늑한 실내 VS 시원한 실외</h2>
+        <div class="button-container">
+          <button onclick="nextQuestion('q1', 'q2', '실내')">실내</button>
+          <button onclick="nextQuestion('q1', 'q2', '실외')">실외</button>
+        </div>
+      </div>
+      <div id="question2" class="question">
+        <h2>2. 운전이 귀찮은 날이라면 대중교통 vs 차 타고 어디든!</h2>
+        <div class="button-container">
+          <button onclick="nextQuestion('q2', 'q3', '대중교통')">
+            대중교통
+          </button>
+          <button onclick="nextQuestion('q2', 'q3', '차')">차</button>
+        </div>
+      </div>
+
+      <!-- 질문 3-4 -->
+      <div id="question3" class="question">
+        <h2>3. 힐링하기 좋은 조용한 공간 vs 사람이 많은 활기찬 공간</h2>
+        <div class="button-container">
+          <button onclick="nextQuestion('q3', 'q4', '조용한 곳')">
+            조용한 곳
+          </button>
+          <button onclick="nextQuestion('q3', 'q4', '활기찬 곳')">
+            활기찬 곳
+          </button>
+        </div>
+      </div>
+      <!--4번째 질문[3]은 굳이 없어도 될듯
+      <div id="question4" class="question">
+        <h2>4. 정적인 차분한 활동 vs 액티브한 활동</h2>
+        <div class="button-container">
+          <button onclick="nextQuestion('q4', 'q5', '차분한 활동')">
+            차분한 활동
+          </button>
+          <button onclick="nextQuestion('q4', 'q5', '액티브한 활동')">
+            액티브한 활동
+          </button>
+        </div>
+      </div>
+      !-->
+      <!-- 질문 5 -->
+      <div id="question4" class="question">
+        <h2>4. 쇼핑 vs 산책</h2>
+        <div class="button-container">
+          <button onclick="showRecommendation('쇼핑')">쇼핑</button>
+          <button onclick="showRecommendation('산책')">산책</button>
+        </div>
+      </div>
+
+      <!-- 추천 결과 -->
+      <div id="recommendationResult">
+        <h2>추천 장소:</h2>
+        <p id="result"></p>
+      </div>
+    </div>
+
+    <script>
+      let userChoices = []; // 사용자가 선택한 답을 저장
+
+      // 사용자가 선택한 값 저장하고, 다음 질문으로 넘어가는 함수
+      function nextQuestion(current, next, choice) {
+        userChoices.push(choice); // 선택한 값 저장
+        // 현재 질문 숨기기
+        document
+          .getElementById("question" + current.charAt(1))
+          .classList.remove("active");
+        // 다음 질문 보이기
+        document
+          .getElementById("question" + next.charAt(1))
+          .classList.add("active");
+      }
+
+      // 추천 장소를 보여주는 함수
+      function showRecommendation(finalChoice) {
+        // 모든 질문 숨기기
+        let questions = document.querySelectorAll(".question");
+        questions.forEach(function (question) {
+          question.style.display = "none"; // 모든 질문 숨김
+        });
+
+        // 추천 결과 표시
+        document.getElementById("recommendationResult").style.display = "block";
+
+        // 추천 장소 내용
+        let recommendationText = getRecommendation(userChoices, finalChoice);
+        document.getElementById("result").innerText = recommendationText;
+      }
+
+      // 사용자 선택에 따른 추천 장소를 결정하는 함수
+      function getRecommendation(choices, finalChoice) {
+        let location = "";
+
+        // 선택에 따라 추천 장소 결정 - 알고리즘의 개선이 더욱 필요합니다.
+        if (
+          choices[0] === "실내" &&
+          choices[1] === "대중교통" &&
+          choices[2] === "조용한 곳" &&
+          finalChoice === "쇼핑"
+        ) {
+          location =
+            "실내 쇼핑몰: 여의도 IFC몰은 대중교통으로 접근이 편하고 반려동물과 함께 실내 쇼핑몰을 즐길 수 있어요!";
+        } else if (
+          choices[0] === "실내" &&
+          choices[1] === "대중교통" &&
+          choices[2] === "조용한 곳" &&
+          finalChoice === "산책"
+        ) {
+          location =
+            "카페: 강남 펫타리움 등 도심에 위치한 실내 카페는 비가와도 반려동물과 즐길 수 있어요!";
+        } else if (
+          choices[0] === "실내" &&
+          choices[1] === "대중교통" &&
+          choices[2] === "조용한 곳" &&
+          finalChoice === "산책"
+        ) {
+          location =
+            "카페: 강남 펫타리움 등 도심에 위치한 실내 카페는 비가와도 반려동물과 즐길 수 있어요! ";
+        } else if (
+          choices[0] === "실외" &&
+          choices[1] === "대중교통" &&
+          finalChoice === "절약"
+        ) {
+          location = "대중교통을 이용해 갈 수 있는 산책로로 가세요!";
+        } else {
+          location =
+            "그 밖의 다양한 장소들이 있으니, 특별한 장소를 찾아보세요!";
+        }
+
+        return location;
+      }
+    </script>
+  </body>
+</html>
