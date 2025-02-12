@@ -1,2 +1,8 @@
+<<<<<<< HEAD
+/gradlew text eol=lf
+*.bat text eol=crlf
+*.jar binary
+
 # Auto detect text files and perform LF normalization
 * text=auto
+>>>>>>> 2b11f3738aa9d7eae240c5623fa2cd01f6825bfa
