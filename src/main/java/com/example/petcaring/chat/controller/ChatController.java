@@ -18,8 +18,6 @@ import java.util.List;
 @RequestMapping("/api/chat")
 public class ChatController {
 
-    //@Autowired
-    //private NutrientRepository nutrientRepository;
     private final ChatService chatService;
     private final GeminiService geminiService;
     private final NutrientService nutrientService;

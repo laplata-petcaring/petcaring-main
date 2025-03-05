@@ -8,13 +8,19 @@ spring:
     open-in-view: false
     hibernate:
       dialect: org.hibernate.dialect.MySQL8Dialect
-      ddl-auto: update
+      ddl-auto: none
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
       jdbc:
         time_zone: UTC
     properties:
       hibernate:
         format_sql: true
     show-sql: true
+  security:
+    user:
+      name: yeeun
+      password: coco1118!!
 logging:
   thymeleaf:
     cache: false
@@ -25,16 +31,23 @@ logging:
   level:
     org:
       hibernate:
-        orm:
-          jdbc:
-            bind: trace
-        SQL:  DEBUG
+#        orm:
+#          jdbc:
+#            bind: trace
+        #SQL:  DEBUG
       springframework:
+        security: DEBUG
         jdbc: DEBUG
+server:
+  servlet:
+    session:
+      timeout: 60m
+  tomcat:
+    keep-alive-timeout: 60m
 openai:
   api:
     key: ##
 google:
   gemini:
     api-url: https://generativelanguage.googleapis.com/v1/models/gemini-pro:generateContent
-    api-key: ###
+    api-key: AIzaSyDcAfKLu7Fv8imfkekkuampi3M828f8kH4

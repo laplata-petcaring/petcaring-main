@@ -1,0 +1,37 @@
+package com.example.petcaring.QA.dto;
+
+import com.example.petcaring.QA.domain.Question;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+
+import java.time.LocalDateTime;
+import java.util.List;
+
+@Getter
+@NoArgsConstructor
+public class QuestionResponseDto {
+    private Integer questionKey;
+    private Integer categoryKey;
+    private String title;
+    private String content;
+
+    private String name;
+    private LocalDateTime date;
+    private LocalDateTime modifiedAt;
+
+    private List<AnswerResponseDto> answerList;
+
+    public QuestionResponseDto(Question entity){
+        this.questionKey=entity.getQuestionKey();
+        this.categoryKey =entity.getCategoryKey();
+        this.title = entity.getTitle();
+        this.content=entity.getContent();
+        this.name = entity.getName();
+        this.date=entity.getDate();
+        this.modifiedAt=entity.getModifiedAt();
+
+//        this.answerList = entity.getAnswers().stream()
+//                .map(answer -> new AnswerResponseDto(answer)) // answerList의 데이터를 DTO로 변환
+//                .collect(Collectors.toList());
+    }
+}

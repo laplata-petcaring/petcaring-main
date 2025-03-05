@@ -19,10 +19,10 @@ public class LoginService {
 //        //Optional<User> byUserId = userRepository.findByUserId(loginForm.getUserid());
 //
 //        if(userRepository.findByUserId(loginForm.getUserid())==true) {
-//            User user = byUserId.get();
+//            User name = byUserId.get();
 //
-//            if (user.getUser_pw().equals(loginForm.getPassword())){
-//                LoginForm dto = LoginForm.toUserDTO(user);
+//            if (name.getUser_pw().equals(loginForm.getPassword())){
+//                LoginForm dto = LoginForm.toUserDTO(name);
 //                return dto;
 //            }else {
 //                return null;

@@ -2,7 +2,8 @@ package com.example.petcaring.user.domain;
 
 import com.example.petcaring.user.dto.SignupForm;
 import jakarta.persistence.*;
-import lombok.*;
+import lombok.Getter;
+import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
@@ -10,7 +11,7 @@ import java.time.LocalDateTime;
 @Entity
 @Setter
 @Getter
-@SequenceGenerator(name = "user_generator", sequenceName = "user")
+@SequenceGenerator(name = "user_generator", sequenceName = "name")
 public class User {
 
     @Id
@@ -36,6 +37,7 @@ public class User {
 
     @Column(name = "profile_url")
     private  String profile_url;
+
 
     public static User toUserEntity(SignupForm userDTO) {
         User userEntity = new User();
