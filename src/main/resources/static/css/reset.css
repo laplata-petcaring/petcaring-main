@@ -4,6 +4,7 @@
 
 /* noto-sans-kr-300 - korean */
 @font-face {
+<<<<<<<< HEAD:src/main/resources/static/css/reset.css
     font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
     font-family: 'Noto Sans KR';
     font-style: normal;
@@ -39,43 +40,84 @@
     font-weight: 700;
     src: url('../fonts/noto-sans-kr-v36-korean-700.woff2') format('woff2'), /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
     url('../fonts/noto-sans-kr-v36-korean-700.woff') format('woff'), /* Chrome 5+, Firefox 3.6+, IE 9+, Safari 5.1+, iOS 5+ */
+========
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: "Noto Sans KR";
+  font-style: normal;
+  font-weight: 300;
+  src: url("../fonts/noto-sans-kr-v36-korean-300.woff2") format("woff2"),
+    /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+      url("../fonts/noto-sans-kr-v36-korean-300.woff") format("woff"); /* Chrome 5+, Firefox 3.6+, IE 9+, Safari 5.1+, iOS 5+ */
+}
+/* noto-sans-kr-regular - korean */
+@font-face {
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: "Noto Sans KR";
+  font-style: normal;
+  font-weight: 400;
+
+  src: url("../fonts/noto-sans-kr-v36-korean-regular.woff2") format("woff2"),
+    /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+      url("../fonts/noto-sans-kr-v36-korean-regular.woff") format("woff"); /* Chrome 5+, Firefox 3.6+, IE 9+, Safari 5.1+, iOS 5+ */
+}
+/* noto-sans-kr-500 - korean */
+@font-face {
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: "Noto Sans KR";
+  font-style: normal;
+  font-weight: 500;
+  src: url("../fonts/noto-sans-kr-v36-korean-500.woff2") format("woff2"),
+    /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+      url("../fonts/noto-sans-kr-v36-korean-500.woff") format("woff"); /* Chrome 5+, Firefox 3.6+, IE 9+, Safari 5.1+, iOS 5+ */
+}
+/* noto-sans-kr-700 - korean */
+@font-face {
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: "Noto Sans KR";
+  font-style: normal;
+  font-weight: 700;
+  src: url("../fonts/noto-sans-kr-v36-korean-700.woff2") format("woff2"),
+    /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+      url("../fonts/noto-sans-kr-v36-korean-700.woff") format("woff"); /* Chrome 5+, Firefox 3.6+, IE 9+, Safari 5.1+, iOS 5+ */
+>>>>>>>> 241223:css/reset.css
 }
 
 a {
-    text-decoration: none;
+  text-decoration: none;
 }
 
 #wrap {
-    font-family: "Noto Sans KR";
-    width: 1200px;
-    margin: 0px auto;
+  font-family: "Noto Sans KR";
+  width: 1200px;
+  margin: 0px auto;
 }
 
-.first_wrapper{
-    background-color: white;
-    margin-top: 270px;
-    height: 300px;
+.first_wrapper {
+  background-color: white;
+  margin-top: 270px;
+  height: 300px;
 }
 
-.title{
-    color: #0D0E3F;
-    font-weight: 900;
-    text-align: center;
+.title {
+  color: #0d0e3f;
+  font-weight: 900;
+  text-align: center;
 }
-.header__form{
-    display: flex;
-    margin-top: 50px;
+.header__form {
+  display: flex;
+  margin-top: 50px;
 }
-.header__input--text{
-    border: 3px solid #0D0E3F;
-    border-radius: 122px 0px 0px 122px;
-    width: 505px;
-    height: 33px;
-    margin-left: 310px;
-    text-indent: 30px;
-    border-right: none;
+.header__input--text {
+  border: 3px solid #0d0e3f;
+  border-radius: 122px 0px 0px 122px;
+  width: 505px;
+  height: 33px;
+  margin-left: 310px;
+  text-indent: 30px;
+  border-right: none;
 }
 
+<<<<<<<< HEAD:src/main/resources/static/css/reset.css
 .header__input--button{
     border: 3px solid #0D0E3F;
     border-radius: 0px 122px 122px 0px;
@@ -83,161 +125,170 @@ a {
     border-left: none;
     width:70px;
 
+========
+.header__input--button {
+  border: 3px solid #0d0e3f;
+  border-radius: 0px 122px 122px 0px;
+  background-color: transparent;
+  border-left: none;
+  width: 70px;
+>>>>>>>> 241223:css/reset.css
 }
 
-.second_wrapper{
-    background: linear-gradient(#F2F2F7, white);
-    height: 700px;
+.second_wrapper {
+  background: linear-gradient(#f2f2f7, white);
+  height: 700px;
 }
 
-.second_wrapper .copy1{
-    color:#0D0E3F;
-    text-align: center;
-    text-shadow: #0D0E3F;
-    padding-top: 120px;
+.second_wrapper .copy1 {
+  color: #0d0e3f;
+  text-align: center;
+  text-shadow: #0d0e3f;
+  padding-top: 120px;
 }
-.third_wrapper{
-    background-color: rgb(255, 255, 255);
-    height: 900px;
+.third_wrapper {
+  background-color: rgb(255, 255, 255);
+  height: 900px;
 }
-.square{
-    background-color: #fff;
-    width: 380px;
-    height: 320px;
-    border-radius: 20px;
-    box-shadow: 0 0 3px rgb(184, 183, 183);
-    padding-left: 40px;
-    padding-top: 30px;
-    display: inline-block;
-    margin-left: 50px;
-    margin-bottom: 20px;
+.square {
+  background-color: #fff;
+  width: 380px;
+  height: 320px;
+  border-radius: 20px;
+  box-shadow: 0 0 3px rgb(184, 183, 183);
+  padding-left: 40px;
+  padding-top: 30px;
+  display: inline-block;
+  margin-left: 50px;
+  margin-bottom: 20px;
 }
-.square img{
-    width: 100px;
-    margin-top: 10px;
+.square img {
+  width: 100px;
+  margin-top: 10px;
 }
-.square h4{
-    background-color: #F2F2F7;
-    width: 60px;
-    height: 30px;
-    text-align: center;
-    padding-top: 5px;
-    border-radius: 122px;
-    font-weight: 400;
-    margin-bottom: 8px;
-    margin-top: 5px;
+.square h4 {
+  background-color: #f2f2f7;
+  width: 60px;
+  height: 30px;
+  text-align: center;
+  padding-top: 5px;
+  border-radius: 122px;
+  font-weight: 400;
+  margin-bottom: 8px;
+  margin-top: 5px;
 }
-.square h1{
-    color: #0D0E3F;
-    font-weight: 600;
-    line-height:20px;
+.square h1 {
+  color: #0d0e3f;
+  font-weight: 600;
+  line-height: 20px;
 }
-.square h3{
-    color: #0D0E3F;
-    font-weight: 500;
-    line-height:25px;
+.square h3 {
+  color: #0d0e3f;
+  font-weight: 500;
+  line-height: 25px;
 }
 
-.first_square{
-    align-items: center;
-    margin-left: 95px;
+.first_square {
+  align-items: center;
+  margin-left: 95px;
 }
-.second_square{
-    align-items: center;
+.second_square {
+  align-items: center;
 }
-.square:hover{
-    box-shadow: 0 0 3px rgb(33, 33, 90);
+.square:hover {
+  box-shadow: 0 0 3px rgb(33, 33, 90);
 }
 /* 펫커어링 전담 수의사가 알려드려요요*/
 
-.fourth_wrapper{
-    background: #f7f7fd; /* 새로운 배경 색 */
-    height: 730px;
-    padding-top: 80px;
-    margin-top: 80px;
+.fourth_wrapper {
+  background: #f7f7fd; /* 새로운 배경 색 */
+  height: 730px;
+  padding-top: 80px;
+  margin-top: 80px;
 }
-.fourth_wrapper .fourth_text{
-    font-weight: 400;
-    color:#0D0E3F;
-    padding-left: 200px;
+.fourth_wrapper .fourth_text {
+  font-weight: 400;
+  color: #0d0e3f;
+  padding-left: 200px;
 }
-.fourth_sub{
-    font-weight: 300;
-    color:#2c2c2e;
-    padding-left: 200px;
-}
-
-.fourth_mini{
-    font-weight: 400;
-    color:#0D0E3F;
-    margin-left: 200px;
-    /*추가 코드입니다*/
-    background-color: #ffffff;
-    border-radius: 20px;
-    box-shadow: 0 0 2px rgb(184, 183, 183);
-    display: inline-block;
-    padding: 10px 20px;
-    margin-right: 200px;
+.fourth_sub {
+  font-weight: 300;
+  color: #2c2c2e;
+  padding-left: 200px;
 }
 
-.fourth_wrapper .fourth_text strong{
-    font-weight: 900;
-    color:#0D0E3F;
-}
-.imgwrap{
-    margin-top: 30px;
-    width: 790px;
-    height: 300px;
-    background-color: white;
-    overflow: hidden;
-    border-radius: 10px;
-    box-shadow: 0 0 5px rgb(208, 208, 208);
-    margin-left: 200px;
+.fourth_mini {
+  font-weight: 400;
+  color: #0d0e3f;
+  margin-left: 200px;
+  /*추가 코드입니다*/
+  background-color: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 0 2px rgb(184, 183, 183);
+  display: inline-block;
+  padding: 10px 20px;
+  margin-right: 200px;
 }
 
-.imgwrap img{
-    object-fit: cover;
+.fourth_wrapper .fourth_text strong {
+  font-weight: 900;
+  color: #0d0e3f;
 }
-.fourth_wrapper img{
-    overflow: hidden;
+.imgwrap {
+  margin-top: 30px;
+  width: 790px;
+  height: 300px;
+  background-color: white;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 0 5px rgb(208, 208, 208);
+  margin-left: 200px;
+}
+
+.imgwrap img {
+  object-fit: cover;
+}
+.fourth_wrapper img {
+  overflow: hidden;
 }
 /* 알아볼 필요 없이이 믿고 구매하세요! */
-.fifth_wrapper{
-    background: #ffffff;
-    height: 890px;
-    padding-top: 80px;
-    margin-top: 80px;
-    text-align: right;
+.fifth_wrapper {
+  background: #ffffff;
+  height: 890px;
+  padding-top: 80px;
+  margin-top: 80px;
+  text-align: right;
 }
-.fifth_wrapper .fifth_text{
-    font-weight: 400;
-    color:#0D0E3F;
-    padding-right: 200px;
+.fifth_wrapper .fifth_text {
+  font-weight: 400;
+  color: #0d0e3f;
+  padding-right: 200px;
 }
-.fifth_wrapper .big_title{
-    color: #0D0E3F;
-    font-weight: 600;
+.fifth_wrapper .big_title {
+  color: #0d0e3f;
+  font-weight: 600;
 }
-.fifth_wrapper .big_title strong{
-    color: #0D0E3F;
-    font-weight: 800;
+.fifth_wrapper .big_title strong {
+  color: #0d0e3f;
+  font-weight: 800;
 }
-.fifth_wrapper .small_title{
-    color: #0D0E3F;
-    font-weight: 500;
-}
-
-.fifth_sub{
-    font-weight: 300;
-    color:#2c2c2e;
-    padding-right: 200px;
+.fifth_wrapper .small_title {
+  color: #0d0e3f;
+  font-weight: 500;
 }
 
-.fifth_mini{
-    font-weight: 400;
-    color:#0D0E3F;
-    padding-right: 200px;
+.fifth_sub {
+  font-weight: 300;
+  color: #2c2c2e;
+  padding-right: 200px;
+}
 
+.fifth_mini {
+  font-weight: 400;
+  color: #0d0e3f;
+  padding-right: 200px;
+
+<<<<<<<< HEAD:src/main/resources/static/css/reset.css
     /*추가 코드입니다*/
     background-color: #ffffff;
     border-radius: 20px;
@@ -245,111 +296,121 @@ a {
     display: inline-block;
     padding: 10px 20px;
     margin-right: 200px;
+========
+  /*추가 코드입니다*/
+  background-color: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 0 2px rgb(184, 183, 183);
+  display: inline-block;
+  padding: 10px 20px;
+  margin-right: 200px;
+>>>>>>>> 241223:css/reset.css
 }
 
-.fifth_wrapper .fifth_text strong{
-    font-weight: 900;
-    color:#0D0E3F;
+.fifth_wrapper .fifth_text strong {
+  font-weight: 900;
+  color: #0d0e3f;
 }
 
-.fifth_wrapper .imgwrap{
-    margin-top: 30px;
-    width: 790px;
-    height: 410px;
-    background-color: white;
-    overflow: hidden;
-    border-radius: 10px;
-    box-shadow: 0 0 5px rgb(208, 208, 208);
-    margin-left: 200px;
+.fifth_wrapper .imgwrap {
+  margin-top: 30px;
+  width: 790px;
+  height: 410px;
+  background-color: white;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 0 5px rgb(208, 208, 208);
+  margin-left: 200px;
 }
 
 /*견주, 집사들의 커뮤니티가 궁금해요*/
-.six_wrapper{
-    background: #f7f7fd;
-    height: 1000px;
-    padding-top: 80px;
-    margin-top: 80px;
+.six_wrapper {
+  background: #f7f7fd;
+  height: 1000px;
+  padding-top: 80px;
+  margin-top: 80px;
 }
 
-.six_sub{
-    font-weight: 300;
-    color:#2c2c2e;
-    padding-left: 200px;
-    margin-bottom: 50px;
+.six_sub {
+  font-weight: 300;
+  color: #2c2c2e;
+  padding-left: 200px;
+  margin-bottom: 50px;
 }
 
-.six_text{
-    margin-left: 200px;
-    color: #0D0E3F;
+.six_text {
+  margin-left: 200px;
+  color: #0d0e3f;
 }
-.six_mini{ /*모두의 공간*/
-    font-weight: 400;
-    color:#0D0E3F;
-    margin-left: 200px;
+.six_mini {
+  /*모두의 공간*/
+  font-weight: 400;
+  color: #0d0e3f;
+  margin-left: 200px;
 
-    /*추가 코드입니다*/
-    background-color: #ffffff;
-    border-radius: 20px;
-    box-shadow: 0 0 1px rgb(184, 183, 183);
-    display: inline-block;
-    padding: 10px 20px;
-}
-
-.six_wrapper .six_text strong{
-    font-weight: 900;
-    color:#0D0E3F;
+  /*추가 코드입니다*/
+  background-color: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 0 1px rgb(184, 183, 183);
+  display: inline-block;
+  padding: 10px 20px;
 }
 
-.six_wrapper .commu__box{
-    width: 815px;
-    height: 575px;
-    background-color: white;
-    margin: 0 auto;
-    overflow: hidden;
-    border-radius: 10px;
-    box-shadow: 0 0 5px rgb(208, 208, 208);
-    margin-top: 30px;
+.six_wrapper .six_text strong {
+  font-weight: 900;
+  color: #0d0e3f;
 }
 
+.six_wrapper .commu__box {
+  width: 815px;
+  height: 575px;
+  background-color: white;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 0 5px rgb(208, 208, 208);
+  margin-top: 30px;
+}
 
 /* 반려동물과 함께 하는 여행 */
-.seven_wrapper{
-    background: #ffffff;
-    height: 1200px;
-    padding-top: 80px;
-    margin-top: 80px;
-    text-align: right;
+.seven_wrapper {
+  background: #ffffff;
+  height: 1200px;
+  padding-top: 80px;
+  margin-top: 80px;
+  text-align: right;
 }
-.seven_wrapper .seven_text{
-    font-weight: 400;
-    color:#0D0E3F;
-    padding-right: 200px;
+.seven_wrapper .seven_text {
+  font-weight: 400;
+  color: #0d0e3f;
+  padding-right: 200px;
 }
-.seven_wrapper .big_title{
-    color: #0D0E3F;
-    font-weight: 600;
+.seven_wrapper .big_title {
+  color: #0d0e3f;
+  font-weight: 600;
 }
-.seven_wrapper .big_title strong{
-    color: #0D0E3F;
-    font-weight: 800;
+.seven_wrapper .big_title strong {
+  color: #0d0e3f;
+  font-weight: 800;
 }
-.seven_wrapper .small_title{
-    color: #0D0E3F;
-    font-weight: 500;
-}
-
-.seven_sub{
-    font-weight: 300;
-    color:#2e2d2c;
-    padding-right: 200px;
-    margin-bottom: 50px;
+.seven_wrapper .small_title {
+  color: #0d0e3f;
+  font-weight: 500;
 }
 
-.seven_mini{
-    font-weight: 400;
-    color:#0D0E3F;
-    padding-right: 200px;
+.seven_sub {
+  font-weight: 300;
+  color: #2e2d2c;
+  padding-right: 200px;
+  margin-bottom: 50px;
+}
 
+.seven_mini {
+  font-weight: 400;
+  color: #0d0e3f;
+  padding-right: 200px;
+
+<<<<<<<< HEAD:src/main/resources/static/css/reset.css
     /*추가 코드입니다*/
     background-color: #ffffff;
     border-radius: 20px;
@@ -357,166 +418,182 @@ a {
     display: inline-block;
     padding: 10px 20px;
     margin-right: 200px;
+========
+  /*추가 코드입니다*/
+  background-color: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 0 2px rgb(184, 183, 183);
+  display: inline-block;
+  padding: 10px 20px;
+  margin-right: 200px;
+>>>>>>>> 241223:css/reset.css
 }
 
-.seven_wrapper .seven_text strong{
-    font-weight: 900;
-    color:#0D0E3F;
+.seven_wrapper .seven_text strong {
+  font-weight: 900;
+  color: #0d0e3f;
 }
 
 /*image seven*/
-.seven_wrapper .imgwrap{
-    margin-top: 30px;
-    width: 790px;
-    height: 950px;
-    background-color: white;
-    overflow: hidden;
-    border-radius: 10px;
-    box-shadow: 0 0 5px rgb(208, 208, 208);
-    margin-left: 200px;
+.seven_wrapper .imgwrap {
+  margin-top: 30px;
+  width: 790px;
+  height: 950px;
+  background-color: white;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 0 5px rgb(208, 208, 208);
+  margin-left: 200px;
 }
 
-
 img {
-    display: inline-block;
-    /*width: 128px;
+  display: inline-block;
+  /*width: 128px;
     height: auto;*/
 }
 
-
-
 /* 마지막 소구 버튼 88 */
 
+<<<<<<<< HEAD:src/main/resources/static/css/reset.css
 .eight_wrapper{
     width: 100%;
     height: 800px;
     background: linear-gradient(white,#F2F2F7);
 
+========
+.eight_wrapper {
+  width: 100%;
+  height: 800px;
+  background: linear-gradient(white, #f2f2f7);
+>>>>>>>> 241223:css/reset.css
 }
 
-
-.eight__first{ /*반려동물과 함께하는 매일매일*/
-    text-align: center;
-    color: #0D0E3F;
-    margin-top: 300px;
-    font-size: 3em;
+.eight__first {
+  /*반려동물과 함께하는 매일매일*/
+  text-align: center;
+  color: #0d0e3f;
+  margin-top: 300px;
+  font-size: 3em;
 }
-.eight__second strong{ /*유익한 정보로*/
-    text-align: center;
-    color: #0D0E3F;
-    font-size: 1em;
-}
-
-.eight__second{ /*알차게 채우세요*/
-    text-align: center;
-    color: #0D0E3F;
-    font-size: 3em;
-    font-weight: 700;
-}
-.eight__third{ /* 시작하세요. */
-    text-align: center;
-    color: #0D0E3F;
-    font-size: 5em;
-    font-weight: 600;
-    margin-top: 80px;
+.eight__second strong {
+  /*유익한 정보로*/
+  text-align: center;
+  color: #0d0e3f;
+  font-size: 1em;
 }
 
-.eight_wrapper button{
-    border: none;
-    background-color: #0D0E3F;
-    border-radius: 10px;
-    color: #fff;
-    width: 155px;
-    height: 75px;
-    font-size: 0.3em;
-    margin-top: 50px;
+.eight__second {
+  /*알차게 채우세요*/
+  text-align: center;
+  color: #0d0e3f;
+  font-size: 3em;
+  font-weight: 700;
 }
-.eight_wrapper button:hover{
-    box-shadow: 1 0 5px rgb(21, 20, 33);
-    background-color: #ffffff;
-    border: #0D0E3F 2px solid;
-    color: #0D0E3F;
+.eight__third {
+  /* 시작하세요. */
+  text-align: center;
+  color: #0d0e3f;
+  font-size: 5em;
+  font-weight: 600;
+  margin-top: 80px;
 }
 
+.eight_wrapper button {
+  border: none;
+  background-color: #0d0e3f;
+  border-radius: 10px;
+  color: #fff;
+  width: 155px;
+  height: 75px;
+  font-size: 0.3em;
+  margin-top: 50px;
+}
+.eight_wrapper button:hover {
+  box-shadow: 1 0 5px rgb(21, 20, 33);
+  background-color: #ffffff;
+  border: #0d0e3f 2px solid;
+  color: #0d0e3f;
+}
 
 /* 여기부터 커뮤니티 게시판입니다 */
 
 .search-bar {
-    padding: 20px;
-    background-color: #f9f9f9;
-    outline: none;
-    box-shadow: none; /* 클릭 시 그림자 제거 */
+  padding: 20px;
+  background-color: #f9f9f9;
+  outline: none;
+  box-shadow: none; /* 클릭 시 그림자 제거 */
 }
 
-
-.search_commu{
-    margin-top: 150px;
-    margin-bottom: 100px;
+.search_commu {
+  margin-top: 150px;
+  margin-bottom: 100px;
 }
 
 .search-bar input {
-    width: 100%;
-    padding: 10px;
-    font-size: 16px;
-    border: 1px solid #ddd;
-    border-radius: 5px;
-    outline: none; /* 클릭 시 검정색 라인 제거 */
-    box-shadow: none; /* 클릭 시 그림자 제거 */
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  outline: none; /* 클릭 시 검정색 라인 제거 */
+  box-shadow: none; /* 클릭 시 그림자 제거 */
 }
 
 .header__input--text {
-    border: 3px solid #0D0E3F; /* 기존 테두리 스타일 */
-    border-radius: 122px 0px 0px 122px;
-    width: 505px;
-    height: 33px;
-    margin-left: 310px;
-    text-indent: 30px;
-    border-right: none;
-    outline: none; /* 클릭 시 검정색 라인 제거 */
-    box-shadow: none; /* 클릭 시 그림자 제거 */
+  border: 3px solid #0d0e3f; /* 기존 테두리 스타일 */
+  border-radius: 122px 0px 0px 122px;
+  width: 505px;
+  height: 33px;
+  margin-left: 310px;
+  text-indent: 30px;
+  border-right: none;
+  outline: none; /* 클릭 시 검정색 라인 제거 */
+  box-shadow: none; /* 클릭 시 그림자 제거 */
 }
 
 .section {
-    padding: 20px;
-    border-bottom: 1px solid #ddd;
+  padding: 20px;
+  border-bottom: 1px solid #ddd;
 }
 
 .section h2 {
-    font-size: 18px;
-    margin-bottom: 10px;
+  font-size: 18px;
+  margin-bottom: 10px;
 }
 
 .section ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }
 
 .section ul li {
-    margin-bottom: 10px;
-    color: #1D1D1F;
+  margin-bottom: 10px;
+  color: #1d1d1f;
 }
-.write-div{
-    margin-top: 50px;
-    margin-bottom: 200px;
-    position: relative;
-
+.write-div {
+  margin-top: 50px;
+  margin-bottom: 200px;
+  position: relative;
 }
 .write-button {
-    position: absolute;
-    right: 0;
-    margin-bottom: 230px;
-    background-color: #0D0E3F;
-    color: #fff;
-    border: none;
-    border-radius: 30px;
-    width: 90px;
-    height: 50px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    cursor: pointer;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  position: absolute;
+  right: 0;
+  margin-bottom: 230px;
+  background-color: #0d0e3f;
+  color: #fff;
+  border: none;
+  border-radius: 30px;
+  width: 90px;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
+<<<<<<<< HEAD:src/main/resources/static/css/reset.css
 
 /*테스트용*/
+========
+>>>>>>>> 241223:css/reset.css
