@@ -4,20 +4,32 @@ import com.example.petcaring.user.domain.User;
 import com.example.petcaring.user.dto.SignupForm;
 import com.example.petcaring.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
 public class SignUpService {
 
     private final UserRepository userRepository;
+    private BCryptPasswordEncoder passwordEncoder;
+
+    @Autowired
+    public SignUpService(BCryptPasswordEncoder passwordEncoder, UserRepository userRepository) {
+        this.passwordEncoder = passwordEncoder;
+        this.userRepository = userRepository;
+    }
 
     public void save(SignupForm userDTO) {
-        // 1. dto -> entity 변환
-        // 2. repository의 save 메서드 호출
         User userEntity = User.toUserEntity(userDTO);
+        // 1. dto -> entity 변환
+        String encodedPassword = passwordEncoder.encode(userDTO.getPassword());  // 사용자 입력 비밀번호 인코딩
+        userEntity.setUserPw(encodedPassword);  // 인코딩된 비밀번호를 엔티티에 설정
         System.out.println("User{id=" + userEntity.getUserId() + ", name='" + userEntity.getUserName() +
                 "', email='" + userEntity.getUserEmail() + "'}");
         userRepository.save(userEntity);
@@ -57,6 +69,14 @@ public class SignUpService {
 //            memberDTOList.add(memberDTO);
         }
         return memberDTOList;
+    }
+
+    public User findUserById(Integer userId) {
+        Optional<User> user = userRepository.findById(userId);
+        if (user.isEmpty()) {
+            throw new IllegalArgumentException("사용자를 찾을 수 없습니다.");
+        }
+        return user.get();
     }
 
     public SignupForm findBy(Integer id) {

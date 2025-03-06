@@ -27,7 +27,7 @@ public class ChatGptService {
                 "model", "gpt-3.5-turbo",
                 "messages", List.of(
                         Map.of("role", "assistant", "content", "You are an AI assistant that helps search nutrient information."),
-                        Map.of("role", "user", "content", userMessage)
+                        Map.of("role", "name", "content", userMessage)
                 ),
                 "max_tokens", 200
         );

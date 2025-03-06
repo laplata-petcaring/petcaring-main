@@ -1,20 +1,17 @@
 package com.example.petcaring.user.controller;
 
 import com.example.petcaring.user.dto.SignupForm;
-
 import com.example.petcaring.user.service.LoginService;
 import com.example.petcaring.user.service.SignUpService;
-
 import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
-
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.http.HttpStatus;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -82,7 +79,7 @@ public class UserController {
     @PostMapping("/api/check-username")
     public @ResponseBody boolean idCheck(@RequestBody Map<String, String> user) {
         String userid = user.get("userid"); // JSON 요청에서 "userid" 값 추출
-        System.out.println("userId = " + userid);
+        System.out.println("name = " + userid);
 
         if (userid == null || userid.isEmpty()) {
             throw new IllegalArgumentException("userid is missing or empty");
