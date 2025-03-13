@@ -77,6 +77,7 @@ a:focus {
 }
 .menus {
   width: 400px;
+  z-index: 1000;
 }
 .nav {
   display: inline-block;
@@ -93,6 +94,7 @@ a:focus {
 .menus {
   margin-left: 35vw;
   color: #0d0e3f;
+  margin-top: 0px;
 }
 .click li {
   display: inline-block;
