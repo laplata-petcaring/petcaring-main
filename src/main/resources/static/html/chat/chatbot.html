@@ -6,8 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>펫케어링 챗봇 뭉치</title>
     <link href="/css/reset.css" rel="stylesheet" />
-    <link href="/css/header.css" rel="stylesheet" />
-
+    <link href="/css/style.css" rel="stylesheet" />
+    <link href="/css/style.css" rel="stylesheet" />
+    <script defer src="/js/chatbot.js"></script>
+</head>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -84,7 +86,6 @@
             }
         }
     </style>
-</head>
 <body>
 <div class="header">
     <div class="menu">
@@ -104,7 +105,7 @@
                     </a>
                 </li>
                 <li>
-                    <a href="/vote.html" title="펫트래블" class="map">
+                    <a href="/vote" title="펫트래블" class="map">
                         <span class="vote">펫트래블</span>
                     </a>
                 </li>
@@ -131,61 +132,8 @@
                 id="userInput"
                 placeholder="뭉치에게 무엇이든 물어보세요."
         />
-        <button onclick="sendMessage()">➤</button>
+        <button id="sendButton">➤</button>
     </div>
 </div>
-
-<script>
-    async function sendMessage() {
-        const userInput = document.getElementById("userInput");
-        const chatBox = document.getElementById("chatBox");
-
-        if (userInput.value.trim() === "") return;
-
-        // 사용자 메시지 추가
-        const userMessage = document.createElement("div");
-        userMessage.className = "message user-message";
-        userMessage.textContent = userInput.value;
-        chatBox.appendChild(userMessage);
-
-        // 입력 필드 초기화
-        userInput.value = "";
-
-        try {
-            // 서버 요청 GET으로 키워드 요청함
-            const url = `http://localhost:8080/api/chat/search?keyword=${encodeURIComponent(
-                userMessage.textContent
-            )}`;
-            console.log(`요청 URL: ${url}`); // 디버깅용
-
-            const response = await fetch(url, { method: "GET" });
-
-            if (!response.ok) {
-                throw new Error("서버 응답 오류");
-            }
-
-            // 응답을 JSON으로 파싱
-            const data = await response.json();
-            console.log("서버 응답 데이터:", data); // 응답 확인
-
-            // 챗봇 응답 추가 (geminiresponse 필드 사용)
-            const botMessage = document.createElement("div");
-            botMessage.className = "message bot-message";
-            botMessage.textContent =
-                data.geminiresponse || "서버에서 응답을 받지 못했습니다.";
-            chatBox.appendChild(botMessage);
-        } catch (error) {
-            console.error("Error fetching chat response:", error);
-            const errorMessage = document.createElement("div");
-            errorMessage.className = "message bot-message";
-            errorMessage.textContent =
-                "서버 오류가 발생했습니다. 다시 시도해 주세요.";
-            chatBox.appendChild(errorMessage);
-        }
-
-        // 스크롤 아래로 이동
-        chatBox.scrollTop = chatBox.scrollHeight;
-    }
-</script>
 </body>
 </html>

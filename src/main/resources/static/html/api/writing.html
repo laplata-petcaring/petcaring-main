@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>질문 등록</title>
+    <link href="/css/reset.css" rel="stylesheet" />
+    <link href="/css/header.css" rel="stylesheet" />
+    <link href="/css/style.css" rel="stylesheet" />
+</head>
+<style>
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        height: 100vh;
+        margin: 0;
+    }
+</style>
+<body>
+<div class="header">
+    <div class="menu">
+        <div class="click">
+            <div class="logo">
+                <a href="/main.html"><img src="img/logo.png" /></a>
+            </div>
+            <div class="menus">
+                <li>
+                    <a href="/qanda.html" title="정보" class="inform">
+                        <span class="inform">정보 Q&A</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/chatbot.html" title="쇼핑" class="shop">
+                        <span class="shop">질문하기 사료</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/vote" title="펫트래블" class="map">
+                        <span class="vote">펫트래블</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/mypage.html" title="마이페이지" class="mypage">
+                        <span class="mypage">마이페이지</span>
+                    </a>
+                </li>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="ws-container">
+    <div class="category-container">
+        <p class="category-title">카테고리를 선택해주세요.</p>
+        <div class="categories">
+            <span class="category" data-id="1">질병</span>
+            <span class="category" data-id="2">치료</span>
+            <span class="category" data-id="3">의약품</span>
+            <span class="category" data-id="4">건강</span>
+            <span class="category" data-id="5">음식</span>
+            <span class="category" data-id="6">여행</span>
+            <span class="category" data-id="7">생활</span>
+        </div>
+    </div>
+    <div class="input-container">
+        <input type="text" placeholder="제목을 입력하세요." />
+    </div>
+    <div class="input-container">
+        <textarea placeholder="내용을 입력하세요."></textarea>
+    </div>
+    <div class="button-container">
+        <button class="button">질문 등록 <img src="/img/pencle.png" /></button>
+    </div>
+</div>
+
+<script src="/js/write.js"></script>
+</body>
+</html>
