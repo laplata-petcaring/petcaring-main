@@ -6,6 +6,7 @@
     <title>질문 등록</title>
     <link href="css/reset.css" rel="stylesheet" />
     <link href="css/header.css" rel="stylesheet" />
+    <link href="css/style.css" rel="stylesheet" />
   </head>
   <style>
     body {
@@ -15,79 +16,6 @@
       flex-direction: column;
       height: 100vh;
       margin: 0;
-    }
-
-    .container {
-      width: 60%;
-      max-width: 800px;
-    }
-
-    .category-container {
-      background-color: white;
-      padding: 30px;
-      border-radius: 12px;
-      box-shadow: 0 4px 8px rgba(107, 107, 107, 0.2);
-      margin-bottom: 15px;
-      margin-top: 150px; /*menu와 container 사이에 빈칸 공백 두기 */
-    }
-
-    .category-title {
-      font-size: 18px;
-      font-weight: bold;
-      margin-bottom: 10px;
-      color: #0d0e3f;
-      margin-top: -10px; /*카테고리 비율 이상한 거 맞추기 위함 없애면 네모칸 위에가 붕 뜸*/
-    }
-
-    .categories {
-      display: flex;
-      gap: 15px;
-    }
-
-    .category {
-      font-size: 14px;
-      color: #555;
-      cursor: pointer;
-    }
-
-    .category.active {
-      font-weight: bold;
-      color: #0d0e3f;
-    }
-
-    .input-container {
-      background-color: white;
-      padding: 30px;
-      border-radius: 12px;
-      box-shadow: 0 4px 8px rgba(107, 107, 107, 0.2);
-      margin-bottom: 10px;
-    }
-
-    input,
-    textarea {
-      width: 100%;
-      border: none;
-      outline: none;
-      font-size: 16px;
-    }
-
-    input::placeholder,
-    textarea::placeholder {
-      color: #aaa;
-    }
-
-    textarea {
-      height: 250px;
-    }
-
-    /*입력칸 */
-    input,
-    textarea {
-      width: 100%;
-      border: none;
-      outline: none;
-      font-size: 16px;
-      font-family: "Noto Sans KR", sans-serif; /* 원하는 폰트로 설정 */
     }
   </style>
   <body>
@@ -99,31 +27,25 @@
           </div>
           <div class="menus">
             <li>
-              <a href="/qanda.html" title="정보" class="inform">
-                <span class="inform">정보 Q&A</span>
-              </a>
+              <a href="/qanda.html" class="inform"><span>정보 Q&A</span></a>
             </li>
             <li>
-              <a href="/chatbot.html" title="쇼핑" class="shop">
-                <span class="shop">질문하기 사료</span>
-              </a>
+              <a href="/chatbot.html" class="shop"
+                ><span>질문하기 사료</span></a
+              >
             </li>
             <li>
-              <a href="/vote.html" title="펫트래블" class="map">
-                <span class="vote">펫트래블 투표</span>
-              </a>
+              <a href="/vote.html" class="map"><span>펫트래블 투표</span></a>
             </li>
             <li>
-              <a href="/mypage.html" title="마이페이지" class="mypage">
-                <span class="mypage">마이페이지</span>
-              </a>
+              <a href="/mypage.html" class="mypage"><span>마이페이지</span></a>
             </li>
           </div>
         </div>
       </div>
     </div>
 
-    <div class="container">
+    <div class="ws-container">
       <div class="category-container">
         <p class="category-title">카테고리를 선택해주세요.</p>
         <div class="categories">
@@ -143,75 +65,10 @@
         <textarea placeholder="내용을 입력하세요."></textarea>
       </div>
       <div class="button-container">
-        <button class="button">질문 등록<img src="/img/pencle.png" /></button>
+        <button class="button">질문 등록 <img src="/img/pencle.png" /></button>
       </div>
     </div>
-    <script>
-      document.addEventListener("DOMContentLoaded", () => {
-        const categories = document.querySelectorAll(".category");
-        const titleInput = document.querySelector("input");
-        const contentInput = document.querySelector("textarea");
-        const submitButton = document.querySelector(".button");
 
-        let selectedCategoryId = ""; // 카테고리 ID를 저장할 변수
-
-        // 카테고리 선택 시 스타일 변경 및 카테고리 ID 저장
-        categories.forEach((category) => {
-          category.addEventListener("click", () => {
-            categories.forEach((c) => c.classList.remove("active")); // 기존 선택 제거
-            category.classList.add("active"); // 선택한 카테고리 스타일 적용
-            selectedCategoryId = category.getAttribute("data-id"); // 선택한 카테고리 ID 저장
-          });
-        });
-
-        // 버튼 클릭 시 데이터 서버로 전송
-        submitButton.addEventListener("click", async () => {
-          const title = titleInput.value.trim(); // 제목 전달
-          const content = contentInput.value.trim(); // 내용 전달
-          const user = "testUser"; // 실제 로그인된 사용자 정보로 대체 필요
-
-          if (!selectedCategoryId) {
-            alert("카테고리를 선택해주세요.");
-            return;
-          }
-          if (!title || !content) {
-            alert("제목과 내용을 입력해주세요.");
-            return;
-          }
-
-          const postData = {
-            user: user,
-            category: selectedCategoryId, // 문자열 대신 카테고리 ID를 전송
-            title: title,
-            content: content,
-          };
-
-          try {
-            const response = await fetch(
-              "https://your-api-endpoint.com/posts",
-              {
-                method: "POST",
-                headers: {
-                  "Content-Type": "application/json",
-                },
-                body: JSON.stringify(postData),
-              }
-            );
-
-            if (!response.ok) {
-              throw new Error("서버 오류 발생");
-            }
-
-            alert("질문이 성공적으로 등록되었습니다!");
-            titleInput.value = "";
-            contentInput.value = "";
-            categories.forEach((c) => c.classList.remove("active")); // 선택 초기화
-            selectedCategoryId = ""; // 카테고리 선택 초기화
-          } catch (error) {
-            alert("데이터 전송 중 오류 발생: " + error.message);
-          }
-        });
-      });
-    </script>
+    <script src="js/write.js"></script>
   </body>
 </html>

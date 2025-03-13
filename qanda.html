@@ -6,232 +6,103 @@
     <title>Q&A</title>
     <link href="css/reset.css" rel="stylesheet" />
     <link href="css/header.css" rel="stylesheet" />
+    <link href="css/style.css" rel="stylesheet" />
 
-    <script defer src="script.js"></script>
-    <style>
-      body {
-        font-family: Arial, sans-serif;
-        background-color: white;
-        margin: 0;
-        padding: 0;
-        display: flex;
-        justify-content: center;
-        color: #0d0e3f;
-      }
-      .container {
-        width: 80%;
-        max-width: 1200px;
-      }
-      header {
-        display: flex;
-        align-items: center;
-        padding: 20px;
-        background-color: white;
-        border-radius: 122px;
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        margin-top: 100px;
-        border: 3px solid #0d0e3f;
-      }
-
-      input[type="text"] {
-        flex-grow: 1;
-        padding: 10px;
-        border: none;
-        border-radius: 5px;
-        font-size: 16px;
-        outline: none;
-      }
-      .search-btn {
-        background: none;
-        border: none;
-        font-size: 20px;
-        cursor: pointer;
-        margin-left: 10px;
-      }
-      main {
-        display: flex;
-        margin-top: 20px;
-
-        .questions {
-          flex-grow: 1;
-        }
-      }
-      .question {
-        background: white;
-        padding: 15px;
-        border-radius: 10px;
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-        margin-bottom: 15px;
-      }
-      .categories {
-        width: 200px;
-        background: rgb(255, 255, 255);
-        padding: 15px;
-        border-radius: 10px;
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-        margin-left: 20px;
-        height: 500px;
-      }
-      .categories ul {
-        list-style: none;
-        padding: 0;
-      }
-      .categories li {
-        padding: 8px 10px; /* 위 아래 여백, 좌우 여백을 약간 늘려서 글자 크기 조정 */
-        cursor: pointer;
-        background-color: #f2f2f7; /* 회색 배경 */
-        color: #0d0e3f; /* 글자 색을 흰색으로 */
-        border-radius: 20px; /* 둥근 모서리 */
-        margin-bottom: 15px; /* 항목 간 간격 */
-        font-size: 16px; /* 글자 크기 */
-        line-height: 1.5; /* 텍스트 라인 높이 설정 */
-        text-align: center;
-        width: 60px;
-        border: 1px solid #f2f2f7;
-      }
-      .categories li:hover {
-        border: 1px solid #0d0e3f;
-      }
-      main {
-        display: flex; /* 왼쪽과 오른쪽을 나누는 flex 레이아웃 */
-        margin-top: 20px;
-      }
-
-      .questions {
-        flex-grow: 1; /* 왼쪽은 자유롭게 공간을 차지 */
-        padding-right: 20px; /* 오른쪽 여백 추가 */
-      }
-
-      .sidebar {
-        width: 250px; /* 오른쪽 사이드 바의 고정 너비 */
-        display: flex;
-        flex-direction: column; /* 카테고리와 글쓰기 버튼을 세로로 나열 */
-        gap: 20px; /* 카테고리와 글쓰기 버튼 사이의 간격 */
-      }
-
-      .categories li:hover {
-        border: 1px solid #0d0e3f;
-      }
-
-      .button-container {
-        margin-top: -30px;
-        margin-left: 20px;
-      }
-    </style>
-    <script>
-      document.addEventListener("DOMContentLoaded", function () {
-        const searchInput = document.querySelector("input[type='text']");
-        const searchButton = document.querySelector(".search-btn");
-        const questionsContainer = document.querySelector(".questions");
-        const categoryItems = document.querySelectorAll(".categories li");
-        let savedPosts = []; // 게시글 2개 저장할 배열
-
-        // 더미 데이터로 게시글을 미리 정의
-        const dummyQuestions = [
-          {
-            title: "강아지가 좋아하는 음식은 무엇인가요?",
-            content: "강아지가 좋아하는 음식에 대해 궁금합니다.",
-            author: "user1",
-            category: "음식",
-
-            answer: "강아지는 사료를 좋아합니다",
-            answer_author: "강아지 전문가",
-          },
-          {
-            title: "고양이가 질병에 걸리지 않게 하는 방법",
-            content:
-              "고양이가 질병에 걸리지 않게 하는 방법에 대해 알고 싶습니다.",
-            author: "user2",
-            category: "질병",
-
-            answer: "평소에 관리를 잘 해주셔야 합니다",
-            answer_author: "고양이 전문가",
-          },
-          {
-            title: "여행 중 강아지 돌보기",
-            content: "여행 중에 강아지를 어떻게 돌봐야 할까요?",
-            author: "user3",
-            category: "여행",
-
-            answer:
-              "강아지가 스트레스를 받을 수 있기에 많은 이동은 삼가하는 것이 좋습니다.",
-            answer_author: "강아지지 전문가",
-          },
-        ];
-
-        function displayQuestions() {
-          questionsContainer.innerHTML = ""; // 기존 질문 목록 초기화
-
-          // 더미 데이터로 질문을 출력
-          dummyQuestions.forEach((question) => {
-            const questionElement = document.createElement("div");
-            questionElement.classList.add("question");
-            questionElement.innerHTML = `
-              <h3>${question.title}</h3>
-              <p>${question.content}</p>
-              <span class="source">작성자: ${question.author}</span>
-              <p>${question.answer}<p>
-                <span class="source">답변자: ${question.answer_author}</span>
-            `;
-            questionElement.setAttribute("data-category", question.category);
-            questionsContainer.appendChild(questionElement);
-
-            // 게시글 2개 저장
-            if (savedPosts.length < 2) {
-              savedPosts.push(question);
-            }
-          });
-        }
-
-        function filterQuestions() {
-          const query = searchInput.value.toLowerCase();
-          document.querySelectorAll(".question").forEach((question) => {
-            const title = question
-              .querySelector("h3")
-              .textContent.toLowerCase();
-            const content = question
-              .querySelector("p")
-              .textContent.toLowerCase();
-            if (title.includes(query) || content.includes(query)) {
-              question.style.display = "block";
-            } else {
-              question.style.display = "none";
-            }
-          });
-        }
-
-        function filterByCategory(event) {
-          const category = event.target.textContent;
-          document.querySelectorAll(".question").forEach((question) => {
-            if (
-              question.getAttribute("data-category") === category ||
-              category === "전체"
-            ) {
-              question.style.display = "block";
-            } else {
-              question.style.display = "none";
-            }
-          });
-        }
-
-        searchButton.addEventListener("click", filterQuestions);
-        searchInput.addEventListener("keyup", function (event) {
-          if (event.key === "Enter") {
-            filterQuestions();
-          }
-        });
-
-        categoryItems.forEach((item) => {
-          item.addEventListener("click", filterByCategory);
-        });
-
-        displayQuestions(); // 더미 데이터로 질문 표시
-
-        // 저장된 게시글 2개 콘솔 출력
-        console.log(savedPosts);
-      });
-    </script>
+    <script defer src="js/qanda.js"></script>
   </head>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: white;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      color: #0d0e3f;
+    }
+
+    .container {
+      width: 80%;
+      max-width: 1200px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      padding: 20px;
+      background-color: white;
+      border-radius: 122px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      margin-top: 100px;
+      border: 3px solid #0d0e3f;
+    }
+
+    input[type="text"] {
+      flex-grow: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .search-btn {
+      background: none;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      margin-left: 10px;
+    }
+
+    main {
+      display: flex;
+      margin-top: 20px;
+    }
+
+    .questions {
+      flex-grow: 1;
+    }
+
+    .question {
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      margin-bottom: 15px;
+    }
+
+    .categories {
+      width: 200px;
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      margin-left: 20px;
+      height: 500px;
+    }
+
+    .categories ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .categories li {
+      padding: 8px 10px;
+      cursor: pointer;
+      background-color: #f2f2f7;
+      color: #0d0e3f;
+      border-radius: 20px;
+      margin-bottom: 15px;
+      font-size: 16px;
+      text-align: center;
+      width: 60px;
+      border: 1px solid #f2f2f7;
+    }
+
+    .categories li:hover {
+      border: 1px solid #0d0e3f;
+    }
+  </style>
   <body>
     <div class="header">
       <div class="menu">
@@ -241,24 +112,24 @@
           </div>
           <div class="menus">
             <li>
-              <a href="/inform.html" title="정보" class="inform">
-                <span class="inform">Q&A</span>
-              </a>
+              <a href="/inform.html" title="정보" class="inform"
+                ><span class="inform">Q&A</span></a
+              >
             </li>
             <li>
-              <a href="/chatbot.html" title="쇼핑" class="shop">
-                <span class="shop">챗봇 뭉치</span>
-              </a>
+              <a href="/chatbot.html" title="쇼핑" class="shop"
+                ><span class="shop">챗봇 뭉치</span></a
+              >
             </li>
             <li>
-              <a href="/vote.html" title="펫트래블" class="map">
-                <span class="vote">펫트래블</span>
-              </a>
+              <a href="/vote.html" title="펫트래블" class="map"
+                ><span class="vote">펫트래블</span></a
+              >
             </li>
             <li>
-              <a href="/mypage.html" title="마이페이지" class="mypage">
-                <span class="mypage">마이페이지</span>
-              </a>
+              <a href="/mypage.html" title="마이페이지" class="mypage"
+                ><span class="mypage">마이페이지</span></a
+              >
             </li>
           </div>
         </div>
@@ -294,7 +165,7 @@
           <div class="button-container">
             <a href="/writing.html">
               <button class="button">
-                질문하기<img src="/img/pencle.png" />
+                질문하기 <img src="/img/pencle.png" />
               </button>
             </a>
           </div>
