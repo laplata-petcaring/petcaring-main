@@ -1,5 +1,12 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const API_URL = "http://localhost:5000/my_posts"; // JSON Server 주소
+  const API_URL = "http://localhost:5000/questions"; // 수정된 JSON 구조에 맞게 변경
+  const postContainer = document.getElementById("my_posts-container");
+
+  // 요소가 없을 경우 오류 방지
+  if (!postContainer) {
+    console.error("오류: my_posts-container 요소를 찾을 수 없음!");
+    return;
+  }
 
   fetch(API_URL)
     .then((response) => {
@@ -11,7 +18,6 @@ document.addEventListener("DOMContentLoaded", () => {
     .then((data) => {
       console.log("받은 데이터:", data); // 콘솔에서 데이터 확인
 
-      const postContainer = document.getElementById("my_posts-container");
       data.forEach((post) => {
         // 게시글 div 생성
         const postDiv = document.createElement("div");
@@ -20,87 +26,78 @@ document.addEventListener("DOMContentLoaded", () => {
         // 카테고리 정보
         const category = document.createElement("p");
         category.classList.add("category");
+        category.textContent = `카테고리: ${post.categoryKey}`;
 
-        const categoryText = document.createElement("span");
-        categoryText.textContent = "카테고리  ";
-        category.appendChild(categoryText); // '카테고리: ' 부분
-
-        const categoryValue = document.createElement("span");
-        categoryValue.classList.add("category-value"); // 카테고리 값
-        categoryValue.textContent = post.category;
-        category.appendChild(categoryValue);
-
-        postContainer.appendChild(category);
-
-        // 게시글 제목, 내용 추가
+        // 제목
         const title = document.createElement("h1");
-        title.textContent = `${post.title}`;
-        postDiv.appendChild(title);
+        title.textContent = post.title;
 
-        // 작성자와 작성일을 같은 줄에 배치
+        // 작성자와 작성일
         const author = document.createElement("p");
-        author.textContent = `${post.author}`;
+        author.textContent = `작성자: ${post.name}`;
         author.classList.add("author");
 
         const createdAt = document.createElement("p");
-        createdAt.textContent = `${new Date(post.created_at).toLocaleString()}`;
+        createdAt.textContent = `작성일: ${new Date(
+          post.date
+        ).toLocaleString()}`;
         createdAt.classList.add("created-at");
 
         const authorAndDateDiv = document.createElement("div");
         authorAndDateDiv.classList.add("author-and-date");
         authorAndDateDiv.appendChild(author);
         authorAndDateDiv.appendChild(createdAt);
-        postDiv.appendChild(authorAndDateDiv);
 
         // 내용
         const content = document.createElement("h4");
-        content.textContent = `${post.content}`;
+        content.textContent = post.content;
+
+        // 게시글 div에 추가
+        postDiv.appendChild(category);
+        postDiv.appendChild(title);
+        postDiv.appendChild(authorAndDateDiv);
         postDiv.appendChild(content);
 
-        postContainer.appendChild(postDiv);
-
-        // 답변 목록을 구분하여 출력
+        // 답변 섹션
         const commentsSection = document.createElement("div");
         commentsSection.classList.add("comments-section");
 
-        const commentsTitle = document.createElement("h2");
-        // commentsTitle.textContent = "답변 목록"; 글자
-        commentsSection.appendChild(commentsTitle);
+        //        const commentsTitle = document.createElement("h2");
+        //      commentsTitle.textContent = "답변 목록";
+        //    commentsSection.appendChild(commentsTitle);
 
-        post.comments.forEach((comment, index) => {
+        post.answerList.forEach((answer) => {
           const commentDiv = document.createElement("div");
           commentDiv.classList.add("comment");
 
-          // 댓글 작성자, 날짜, 내용 순서대로 배치
-          const commentHeaderDiv = document.createElement("div");
-          commentHeaderDiv.classList.add("comment-header");
-
-          //작성자
+          // 작성자
           const commenterSpan = document.createElement("span");
           commenterSpan.classList.add("commenter");
-          commenterSpan.textContent = `${comment.commenter}`;
-          commentHeaderDiv.appendChild(commenterSpan);
+          commenterSpan.textContent = `작성자: ${answer.userId}`;
 
-          //날짜
+          // 날짜
           const dateSpan = document.createElement("span");
           dateSpan.classList.add("date");
-          dateSpan.textContent = `${new Date(
-            comment.created_at
-          ).toLocaleString()}`;
-          commentHeaderDiv.appendChild(dateSpan);
+          dateSpan.textContent = `${new Date(answer.date).toLocaleString()}`;
 
-          //내용
+          // 내용
           const commentTextSpan = document.createElement("h3");
           commentTextSpan.classList.add("comment-text");
-          commentTextSpan.textContent = ` ${comment.comment_text}`;
+          commentTextSpan.textContent = answer.content;
+
+          // 댓글 div 구성
+          const commentHeaderDiv = document.createElement("div");
+          commentHeaderDiv.classList.add("comment-header");
+          commentHeaderDiv.appendChild(commenterSpan);
+          commentHeaderDiv.appendChild(dateSpan);
 
           commentDiv.appendChild(commentHeaderDiv);
           commentDiv.appendChild(commentTextSpan);
-
           commentsSection.appendChild(commentDiv);
         });
 
-        postContainer.appendChild(commentsSection);
+        postDiv.appendChild(commentsSection);
+        postContainer.appendChild(postDiv);
       });
     })
     .catch((error) => console.error("데이터를 가져오는 중 오류 발생:", error));
