@@ -39,7 +39,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     try {
       const response = await fetch("https://your-api-endpoint.com/posts", {
-        method: "POST",
+        /*확인하고 바꾸기*/ method: "POST",
         headers: {
           "Content-Type": "application/json",
         },

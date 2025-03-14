@@ -1,46 +1,18 @@
-[
-  {
-    "date": null,
-    "modifiedAt": null,
-    "questionKey": 7,
-    "categoryKey": 1,
-    "title": "강아지가 산책을 싫어해요.",
-    "content": "산책을 얼마나 자주 가야할까요?",
-    "name": "코코맘",
-    "answers": []
-  },
-  {
-    "date": "2025-02-21T12:15:56",
-    "modifiedAt": "2025-02-21T12:38:57",
-    "questionKey": 8,
-    "categoryKey": 1,
-    "title": "강아지가 산책을 싫어해요.",
-    "content": "산책을 잘 갈 수 있는 방법을 알려주세요.",
-    "name": "ㅋ코코코코",
-    "answers": [
-      {
-        "answerKey": 2,
-        "adminKey": {
-          "adminKey": 1,
-          "adminId": "qwer",
-          "adminPw": "qwerpassword",
-          "name": "qwer",
-          "admin": 1
-        },
-        "content": "산책은 꼭 하는 것이 좋습니다.",
-        "user": {
-          "id": 7,
-          "userId": null,
-          "userName": "qewr",
-          "userEmail": "qwer@gmail.com",
-          "userPw": "qwer1234",
-          "userTel": "12341234123",
-          "nickName": null,
-          "created_date": "2025-02-12T15:09:49",
-          "profile_url": null
-        },
-        "date": null
-      }
-    ]
-  }
-]
+{
+  "questionKey": 27,
+  "categoryKey": 1,
+  "title": "강아지가 산책을 싫어해요.",
+  "content": "어떻게 해야 할까요?",
+  "name": "asdf",
+  "date": "2025-03-04T11:29:37",
+  "modifiedAt": "2025-03-13T16:06:06",
+  "answerList": [
+    {
+      "answerKey": 20,
+      "content": "그러게요..",
+      "userId": "asdf",
+      "question": 27,
+      "date": "2025-03-13T16:12:04"
+    }
+  ]
+}
