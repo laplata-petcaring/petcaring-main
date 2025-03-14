@@ -1,18 +1,14 @@
 {
-  "questionKey": 27,
-  "categoryKey": 1,
-  "title": "강아지가 산책을 싫어해요.",
-  "content": "어떻게 해야 할까요?",
-  "name": "asdf",
-  "date": "2025-03-04T11:29:37",
-  "modifiedAt": "2025-03-13T16:06:06",
-  "answerList": [
+  "questions": [
     {
-      "answerKey": 20,
-      "content": "그러게요..",
-      "userId": "asdf",
-      "question": 27,
-      "date": "2025-03-13T16:12:04"
+      "questionKey": 27,
+      "categoryKey": 1,
+      "title": "강아지가 산책을 싫어해요.",
+      "content": "어떻게 해야 할까요?",
+      "name": "asdf",
+      "date": "2025-03-04T11:29:37",
+      "modifiedAt": "2025-03-13T16:06:06",
+      "answerList": [{}]
     }
   ]
 }
