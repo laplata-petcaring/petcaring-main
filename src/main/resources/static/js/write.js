@@ -38,7 +38,7 @@ document.addEventListener("DOMContentLoaded", () => {
         };
 
         try {
-            const response = await fetch("https://your-api-endpoint.com/posts", {
+            const response = await fetch("/api/question", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
