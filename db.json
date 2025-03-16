@@ -1,5 +1,5 @@
 {
-  "questions": [
+  "question": [
     {
       "questionKey": 27,
       "categoryKey": 1,
@@ -8,7 +8,15 @@
       "name": "asdf",
       "date": "2025-03-04T11:29:37",
       "modifiedAt": "2025-03-13T16:06:06",
-      "answerList": [{}]
+      "answerList": [
+        {
+          "answerKey": 20,
+          "content": "그러게요..",
+          "userId": "asdf",
+          "question": 27,
+          "date": "2025-03-13T16:12:04"
+        }
+      ]
     }
   ]
 }
