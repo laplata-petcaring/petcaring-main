@@ -47,64 +47,64 @@ a:visited {
 
 a:hover,
 a:focus {
-  text-decoration: none; /* 호버 및 포커스 시 밑줄 제거 */
+    text-decoration: none; /* 호버 및 포커스 시 밑줄 제거 */
 }
 
 .header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  background-color: #fff;
-  box-shadow: 0 0 3px rgb(202, 202, 202);
-  align-items: center;
-  justify-content: space-between;
-  padding-left: 16px;
-  padding-right: 16px;
-  margin-left: auto;
-  margin-right: auto;
-  min-width: 1172px;
-  height: 70px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #fff;
+    box-shadow: 0 0 3px rgb(202, 202, 202);
+    align-items: center;
+    justify-content: space-between;
+    padding-left: 16px;
+    padding-right: 16px;
+    margin-left: auto;
+    margin-right: auto;
+    min-width: 1172px;
+    height: 70px;
 }
 .click {
-  display: flex;
-  margin-top: 25px;
+    display: flex;
+    margin-top: 25px;
 }
 .menus {
-  width: 400px;
-  z-index: 1000;
+    width: 400px;
+    z-index: 1000;
 }
 .nav {
-  display: inline-block;
-  text-shadow: #eaeaea;
+    display: inline-block;
+    text-shadow: #eaeaea;
 }
 .nav__wrapper {
-  background-color: #f8f8f8;
-  list-style: none;
+    background-color: #f8f8f8;
+    list-style: none;
 }
 .menu {
-  display: flex;
-  margin-left: 18vw;
+    display: flex;
+    margin-left: 18vw;
 }
 .menus {
-  margin-left: 35vw;
-  color: #0d0e3f;
-  margin-top: 0px;
+    margin-left: 35vw;
+    color: #0d0e3f;
+    margin-top: 0px;
 }
 .click li {
-  display: inline-block;
-  margin-left: 10px;
-  font-size: 100%;
+    display: inline-block;
+    margin-left: 10px;
+    font-size: 100%;
 }
 .click li :hover {
-  color: #6da9df;
-  text-shadow: rgb(227, 227, 227) 1px 0 10px;
+    color: #6da9df;
+    text-shadow: rgb(227, 227, 227) 1px 0 10px;
 }
 
 @media screen and (max-width: 480px) {
-  .click .menus {
-    font-display: none;
-  }
+    .click .menus {
+        font-display: none;
+    }
 }
 
 /*여기부터 FOOTER입니다 */

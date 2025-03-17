@@ -30,9 +30,9 @@ public class SearchController {
         System.out.println("검색하여 불러오는 리스트 확인 = " + page.getContent());
 
         if(page.getContent().isEmpty()){
-            return ResponseEntity.ok(new QuestionPageResponseDto(page));
-        }else{
             return ResponseEntity.ok(new SuccessResponseDto(false));
+        }else{
+            return ResponseEntity.ok(new QuestionPageResponseDto(page));
         }
 
     }

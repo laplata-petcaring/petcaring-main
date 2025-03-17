@@ -1,7 +1,6 @@
 package com.example.petcaring.user.controller;
 
 import com.example.petcaring.user.dto.SignupForm;
-import com.example.petcaring.user.service.LoginService;
 import com.example.petcaring.user.service.SignUpService;
 import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
@@ -23,7 +22,6 @@ import java.util.stream.Collectors;
 public class UserController {
 
     private final SignUpService signUpService;
-    private final LoginService loginService;
 
     @GetMapping("/main")
     public String mainPage() {
