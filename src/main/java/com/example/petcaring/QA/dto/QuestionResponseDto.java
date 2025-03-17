@@ -31,8 +31,11 @@ public class QuestionResponseDto {
         this.date=entity.getDate();
         this.modifiedAt=entity.getModifiedAt();
 
-        this.answerList = entity.getAnswers().stream()
+        List<AnswerResponseDto> answers = entity.getAnswers().stream()
                 .map(answer -> new AnswerResponseDto(answer)) // answerList의 데이터를 DTO로 변환
                 .collect(Collectors.toList());
+
+        // 리스트가 비어 있으면 [{}] 형태로 반환
+        this.answerList = answers.isEmpty() ? List.of(new AnswerResponseDto()) : answers;
     }
 }

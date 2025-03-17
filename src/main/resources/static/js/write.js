@@ -19,8 +19,6 @@ document.addEventListener("DOMContentLoaded", () => {
     submitButton.addEventListener("click", async () => {
         const title = titleInput.value.trim();
         const content = contentInput.value.trim();
-        const user = "testUser"; // 실제 로그인된 사용자 정보로 변경 필요
-
         if (!selectedCategoryId) {
             alert("카테고리를 선택해주세요.");
             return;
@@ -31,8 +29,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         const postData = {
-            user: user,
-            category: selectedCategoryId,
+            categoryKey: selectedCategoryId,
             title: title,
             content: content,
         };

@@ -5,6 +5,7 @@ import com.example.petcaring.QA.dto.QuestionRequestDto;
 import com.example.petcaring.QA.dto.QuestionResponseDto;
 import com.example.petcaring.QA.dto.SuccessResponseDto;
 import com.example.petcaring.QA.service.QuestionService;
+import com.example.petcaring.QA.wrapper.QuestionResponseWrapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -13,6 +14,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 @RestController
 @RequiredArgsConstructor
@@ -22,22 +24,34 @@ public class QuestionController {
 
     //전체 목록 조회
     @GetMapping("/api/questions")
-    public List<QuestionResponseDto> getQuestions(){
-        return questionService.getQuestions();
+    public ResponseEntity<QuestionResponseWrapper> getQuestions(){
+        List<QuestionResponseDto> questions = questionService.getQuestions();
+        QuestionResponseWrapper response = new QuestionResponseWrapper(questions);
+        return ResponseEntity.ok(response);
     }
 
     //category 필터링 조회
     @GetMapping("/api/questions/category/{categoryKey}")
-    public ResponseEntity<List<Question>> getQuestionByCategory(@PathVariable Integer categoryKey){
+    public ResponseEntity<QuestionResponseWrapper> getQuestionByCategory(@PathVariable Integer categoryKey){
         List<Question> questions = questionService.getQuestionByCategory(categoryKey);
-        return ResponseEntity.ok(questions);
+        List<QuestionResponseDto> responseDtos = questions.stream()
+                .map(QuestionResponseDto::new)
+                .collect(Collectors.toList());
+        // QuestionResponseWrapper로 감싸서 반환
+        QuestionResponseWrapper response = new QuestionResponseWrapper(responseDtos);
+        return ResponseEntity.ok(response);
     }
 
     //내 질문 조회
     @GetMapping("/api/questions/my")
-    public ResponseEntity<List<Question>> getMyQuestions() {
+    public ResponseEntity<QuestionResponseWrapper> getMyQuestions() {
         List<Question> myQuestions = questionService.getMyQuestions();
-        return ResponseEntity.ok(myQuestions);
+        List<QuestionResponseDto> responseDtos = myQuestions.stream()
+                .map(QuestionResponseDto::new)
+                .collect(Collectors.toList());
+        // QuestionResponseWrapper로 감싸서 반환
+        QuestionResponseWrapper response = new QuestionResponseWrapper(responseDtos);
+        return ResponseEntity.ok(response);
     }
 
     //질문 작성
@@ -54,15 +68,19 @@ public class QuestionController {
 
     //질문 조회
     @GetMapping("/api/question/{questionKey}")
-    public ResponseEntity<Question> getQuestion(@PathVariable Integer questionKey) {
+    public ResponseEntity<QuestionResponseWrapper> getQuestion(@PathVariable Integer questionKey) {
         Question question = questionService.getQuestionWithAnswer(questionKey);
-        return ResponseEntity.ok(question);
+        QuestionResponseDto responseDto = new QuestionResponseDto(question);
+        QuestionResponseWrapper response = new QuestionResponseWrapper(List.of(responseDto)); // List로 감싸기
+        return ResponseEntity.ok(response);
     }
 
     //질문 수정
     @PutMapping("/api/question/{questionKey}")
-    public QuestionResponseDto updateQuestion(@PathVariable Integer questionKey, @RequestBody QuestionRequestDto requestsDto) throws Exception {
-        return questionService.updateQuestion(questionKey, requestsDto);
+    public ResponseEntity<QuestionResponseWrapper> updateQuestion(@PathVariable Integer questionKey, @RequestBody QuestionRequestDto requestsDto) throws Exception {
+        List<QuestionResponseDto> updateQuestion =  questionService.updateQuestion(questionKey, requestsDto);
+        QuestionResponseWrapper response = new QuestionResponseWrapper(updateQuestion);
+        return ResponseEntity.ok(response);
     }
 
     //질문 삭제

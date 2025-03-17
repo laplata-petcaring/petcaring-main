@@ -14,6 +14,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.ResponseStatus;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -87,13 +88,16 @@ public class QuestionService {
     }
 
     @Transactional
-    public QuestionResponseDto updateQuestion(Integer questionKey, QuestionRequestDto requestsDto) throws Exception {
+    public List<QuestionResponseDto> updateQuestion(Integer questionKey, QuestionRequestDto requestsDto) throws Exception {
         Question question = questionRepository.findById(questionKey).orElseThrow(
                 () -> new IllegalArgumentException("아이디가 존재하지 않습니다.")
         );
 
         question.update(requestsDto);
-        return new QuestionResponseDto(question);
+        List<QuestionResponseDto> responseDtos = new ArrayList<>();
+        responseDtos.add(new QuestionResponseDto(question));  // 한 개의 질문만 업데이트하므로 리스트에 한 개만 추가
+
+        return responseDtos;
     }
     @Transactional
     public void deleteQuestion(Integer questionKey) throws Exception {

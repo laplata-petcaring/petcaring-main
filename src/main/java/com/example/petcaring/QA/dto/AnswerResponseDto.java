@@ -2,10 +2,12 @@ package com.example.petcaring.QA.dto;
 
 import com.example.petcaring.QA.domain.Answer;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
 
 @Getter
+@NoArgsConstructor
 public class AnswerResponseDto {
     private Integer answerKey;
     private String content;

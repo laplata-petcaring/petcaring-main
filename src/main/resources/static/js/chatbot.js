@@ -25,7 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         try {
             // 서버 요청 (GET 방식)
-            const url = `http://localhost:8080/api/chat/search?keyword=${encodeURIComponent(
+            const url = `/api/chat/search?keyword=${encodeURIComponent(
                 messageText
             )}`;
             console.log(`요청 URL: ${url}`); // 디버깅용

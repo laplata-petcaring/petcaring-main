@@ -49,5 +49,5 @@ openai:
     key: ##
 google:
   gemini:
-    api-url: https://generativelanguage.googleapis.com/v1/models/gemini-pro:generateContent
+    api-url: https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent
     api-key: AIzaSyDcAfKLu7Fv8imfkekkuampi3M828f8kH4
