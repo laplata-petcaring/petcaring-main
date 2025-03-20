@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>펫케어링 챗봇 뭉치</title>
+    <link href="css/reset.css" rel="stylesheet" />
+    <link href="css/header.css" rel="stylesheet" />
+    <link href="css/style.css" rel="stylesheet" />
+  </head>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f9f9f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .chat-container {
+      width: 800px;
+      height: 600px;
+      background: white;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .chat-box {
+      flex: 1;
+      overflow-y: auto;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+    }
+    .message {
+      max-width: 70%;
+      padding: 10px 15px;
+      margin-bottom: 10px;
+      border-radius: 15px;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    .bot-message {
+      background-color: #f2f2f7;
+      align-self: flex-start;
+    }
+    .user-message {
+      background-color: #ffffff;
+      color: rgb(0, 0, 0);
+      align-self: flex-end;
+      box-shadow: 0 0 1px rgb(184, 183, 183);
+    }
+    .input-container {
+      display: flex;
+      padding: 10px;
+      background: #fff;
+      border-top: 1px solid #ddd;
+    }
+    input {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 20px;
+      outline: none;
+    }
+    button {
+      background: #0d0e3f;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      margin-left: 10px;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #010110;
+    }
+    @media (max-width: 768px) {
+      .chat-container {
+        width: 400px;
+        height: 400px;
+      }
+    }
+  </style>
+  <body>
+    <div class="header">
+      <div class="menu">
+        <div class="click">
+          <div class="logo">
+            <a href="/main.html"><img src="img/logo.png" /></a>
+          </div>
+          <div class="menus">
+            <li><a href="/qanda.html" class="inform">Q&A</a></li>
+            <li><a href="/chatbot.html" class="shop">챗봇 뭉치</a></li>
+            <li><a href="/vote.html" class="map">펫트래블</a></li>
+            <li><a href="/mypage.html" class="mypage">마이페이지</a></li>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chat-container">
+      <div class="chat-box" id="chatBox">
+        <div class="message bot-message">
+          안녕하세요 펫케어링 챗봇 뭉치입니다. <br />어떤 일반식 정보가
+          궁금하신가요?
+        </div>
+      </div>
+      <div class="input-container">
+        <input
+          type="text"
+          id="userInput"
+          placeholder="뭉치에게 무엇이든 물어보세요."
+        />
+        <button id="sendButton">➤</button>
+      </div>
+    </div>
+
+    <script src="js/chatbot.js"></script>
+  </body>
+</html>

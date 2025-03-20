@@ -1,48 +1,48 @@
 /*공통되고 겹치는 css를 모아두는 파일입니다*/
 /* noto-sans-kr-300 - korean */
 @font-face {
-    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-    font-family: "Noto Sans KR";
-    font-style: normal;
-    font-weight: 300;
-    src: url("../fonts/noto-sans-kr-v36-korean-300.woff2") format("woff2");
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: "Noto Sans KR";
+  font-style: normal;
+  font-weight: 300;
+  src: url("../fonts/noto-sans-kr-v36-korean-300.woff2") format("woff2");
 }
 /* noto-sans-kr-regular - korean */
 @font-face {
-    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-    font-family: "Noto Sans KR";
-    font-style: normal;
-    font-weight: 400;
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: "Noto Sans KR";
+  font-style: normal;
+  font-weight: 400;
 
-    src: url("../fonts/noto-sans-kr-v36-korean-regular.woff2") format("woff2");
-    /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+  src: url("../fonts/noto-sans-kr-v36-korean-regular.woff2") format("woff2");
+  /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
 }
 /* noto-sans-kr-500 - korean */
 @font-face {
-    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-    font-family: "Noto Sans KR";
-    font-style: normal;
-    font-weight: 500;
-    src: url("../fonts/noto-sans-kr-v36-korean-500.woff2") format("woff2");
-    /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: "Noto Sans KR";
+  font-style: normal;
+  font-weight: 500;
+  src: url("../fonts/noto-sans-kr-v36-korean-500.woff2") format("woff2");
+  /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
 }
 /* noto-sans-kr-700 - korean */
 @font-face {
-    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-    font-family: "Noto Sans KR";
-    font-style: normal;
-    font-weight: 700;
-    src: url("../fonts/noto-sans-kr-v36-korean-700.woff2") format("woff2");
-    /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: "Noto Sans KR";
+  font-style: normal;
+  font-weight: 700;
+  src: url("../fonts/noto-sans-kr-v36-korean-700.woff2") format("woff2");
+  /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
 }
 
 a {
-    text-decoration: none; /* 밑줄 제거 */
-    color: inherit; /* 부모 요소의 색상 상속 */
+  text-decoration: none; /* 밑줄 제거 */
+  color: inherit; /* 부모 요소의 색상 상속 */
 }
 
 a:visited {
-    color: inherit; /* 방문한 링크 색상도 상속 */
+  color: inherit; /* 방문한 링크 색상도 상속 */
 }
 
 a:hover,
@@ -110,70 +110,70 @@ a:focus {
 /*여기부터 FOOTER입니다 */
 /*Footer*/
 .footer {
-    position: absolute;
-    width: 100%;
-    margin: 0 auto;
-    font-size: 1rem;
-    display: block;
-    unicode-bidi: isolate;
-    height: 120px;
-    background-color: #f2f2f7;
-    /*#f5f5ff 요 색도 이쁜편*/
-    box-shadow: 0 -1 3px rgb(33, 33, 90);
-    padding-top: 50px;
-    padding-bottom: 20px;
+  position: absolute;
+  width: 100%;
+  margin: 0 auto;
+  font-size: 1rem;
+  display: block;
+  unicode-bidi: isolate;
+  height: 120px;
+  background-color: #f2f2f7;
+  /*#f5f5ff 요 색도 이쁜편*/
+  box-shadow: 0 -1 3px rgb(33, 33, 90);
+  padding-top: 50px;
+  padding-bottom: 20px;
 }
 
 .footer .left {
-    float: left;
-    padding-left: 15vw;
+  float: left;
+  padding-left: 15vw;
 }
 
 .footer .Rights {
-    padding-right: 15vw;
-    float: right;
-    text-align: right;
+  padding-right: 15vw;
+  float: right;
+  text-align: right;
 }
 
 .footer h4 {
-    font-weight: 100;
+  font-weight: 100;
 }
 
 /*글쓰기 버튼 디자인 writing.html 기준 참고*/
 .button {
-    align-items: center;
-    background-color: #0d0e3f;
-    border: 1px solid #0d0e3f;
-    color: white;
-    font-size: 16px;
-    font-weight: bold;
-    border-radius: 25px;
-    padding: 10px 20px;
-    cursor: pointer;
-    box-shadow: 0 4px 8px rgba(107, 107, 107, 0.2);
+  align-items: center;
+  background-color: #0d0e3f;
+  border: 1px solid #0d0e3f;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 25px;
+  padding: 10px 20px;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(107, 107, 107, 0.2);
 }
 
 .button-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 180px; /* 화면 높이 기준으로 중앙 정렬 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 180px; /* 화면 높이 기준으로 중앙 정렬 */
 }
 
 .button-container img {
-    width: 13px;
-    height: 13px;
-    align-items: center;
-    margin-top: 2px;
-    margin-left: 3px;
+  width: 13px;
+  height: 13px;
+  align-items: center;
+  margin-top: 2px;
+  margin-left: 3px;
 }
 
 .button:hover img {
-    content: url("/img/penclewhite.png"); /* 호버 시 두 번째 이미지로 변경 */
+  content: url("/img/penclewhite.png"); /* 호버 시 두 번째 이미지로 변경 */
 }
 
 .button:hover {
-    background-color: white;
-    border: 1px solid;
-    color: #0d0e3f;
+  background-color: white;
+  border: 1px solid;
+  color: #0d0e3f;
 }
