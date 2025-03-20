@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-    const API_URL = "http://localhost:8080/questions"; // 수정된 JSON 구조에 맞게 변경
+    const API_URL = "/api/question/{questionKey}"; // 수정된 JSON 구조에 맞게 변경
     const postContainer = document.getElementById("my_posts-container");
 
     // 요소가 없을 경우 오류 방지

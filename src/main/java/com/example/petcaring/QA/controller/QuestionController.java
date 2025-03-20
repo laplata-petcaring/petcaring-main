@@ -44,7 +44,7 @@ public class QuestionController {
 
     //내 질문 조회
     @GetMapping("/api/questions/my")
-    public ResponseEntity<QuestionResponseWrapper> getMyQuestions() {
+    public ResponseEntity<QuestionResponseWrapper>  getMyQuestions() {
         List<Question> myQuestions = questionService.getMyQuestions();
         List<QuestionResponseDto> responseDtos = myQuestions.stream()
                 .map(QuestionResponseDto::new)
