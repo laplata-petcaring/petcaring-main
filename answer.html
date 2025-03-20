@@ -4,10 +4,78 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>게시글 상세보기</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        line-height: 1.6;
+        margin: 20px;
+        padding: 0;
+      }
+
+      .post {
+        border: 1px solid #ddd;
+        padding: 15px;
+        margin-bottom: 20px;
+        border-radius: 8px;
+        background-color: #f9f9f9;
+      }
+
+      .category {
+        font-weight: bold;
+        color: #555;
+      }
+
+      .author-and-date {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.9em;
+        color: #777;
+      }
+
+      .comment {
+        border-top: 1px solid #ddd;
+        padding-top: 10px;
+        margin-top: 10px;
+      }
+
+      .comment-header {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.9em;
+        color: #666;
+      }
+
+      .delete-btn,
+      .delete-answer-btn {
+        display: inline-block;
+        margin-top: 10px;
+        padding: 5px 10px;
+        background-color: red;
+        color: white;
+        border: none;
+        cursor: pointer;
+        border-radius: 4px;
+      }
+
+      .delete-btn:hover,
+      .delete-answer-btn:hover {
+        background-color: darkred;
+      }
+
+      a {
+        display: inline-block;
+        margin-top: 20px;
+        text-decoration: none;
+        color: #007bff;
+      }
+    </style>
   </head>
   <body>
     <h1>게시글 상세보기</h1>
-    <div id="postDetail"></div>
+
+    <!-- 게시글 컨테이너 -->
+    <div id="my_posts-container"></div>
+
     <a href="question.html">목록으로 돌아가기</a>
 
     <script src="js/answer.js"></script>
