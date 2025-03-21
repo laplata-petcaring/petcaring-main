@@ -77,6 +77,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         // 스크롤 아래로 이동
-        chatBox.scrollTop = chatBox.scrollHeight;
+        //chatBox.scrollTop = chatBox.scrollHeight;
     }
 });
