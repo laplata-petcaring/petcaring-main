@@ -5,4 +5,7 @@
 
 # Auto detect text files and perform LF normalization
 * text=auto
+* text=auto
+backend/gradlew text eol=lf
+backend/gradlew.bat text eol=crlf
 >>>>>>> 2b11f3738aa9d7eae240c5623fa2cd01f6825bfa
