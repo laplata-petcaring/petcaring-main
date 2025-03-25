@@ -5,23 +5,12 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="61a106bd-82e3-4cf1-a760-8405fc9a12e2" name="Changes" comment="gemini&#10;&#10;(cherry picked from commit 9d4279fc38809424a7a597bd0b914c2ef9a3dcb8)">
-      <change afterPath="$PROJECT_DIR$/../.gradle/file-system.probe" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../.idea/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../.idea/compiler.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../.idea/gradle.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../.idea/libraries/petcaring.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../.idea/misc.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/modules/petcaring.main.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/build/resources/main/static/img/profile.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../gradle/wrapper/gradle-wrapper.jar" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../gradle/wrapper/gradle-wrapper.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../gradlew" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../gradlew.bat" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../.github/workflows/deploy.yml" beforeDir="false" afterPath="$PROJECT_DIR$/../.github/workflows/deploy.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/settings.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/settings.gradle" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/application.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/com/example/petcaring/PetcaringApplicationTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/com/example/petcaring/PetcaringApplicationTests.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/static/html/QA/answer.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/static/html/QA/answer.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/static/html/QA/question.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/static/html/QA/question.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/static/js/answer.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/static/js/answer.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/static/js/question.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/static/js/question.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -379,6 +368,7 @@
       <workItem from="1742873500630" duration="41000" />
       <workItem from="1742873568649" duration="1263000" />
       <workItem from="1742874844536" duration="371000" />
+      <workItem from="1742893480103" duration="331000" />
     </task>
     <task id="LOCAL-00001" summary="Changes">
       <option name="closed" value="true" />
