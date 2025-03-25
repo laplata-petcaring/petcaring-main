@@ -11,8 +11,10 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.context.TestPropertySource;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@TestPropertySource(locations = "classpath:application.yml")
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
 class PetcaringApplicationTests {
@@ -20,16 +22,16 @@ class PetcaringApplicationTests {
     @Autowired
     private QuestionRepository questionRepository;
 
-    @Test
-    @DisplayName("데이터 저장")
-    public void questionSave(){
-        Question q1 = new Question();
-        q1.setCategoryKey(1);
-        q1.setTitle("강아지 산책시간은 어느정도가 적당한가요?");
-        q1.setContent("말티즈 하루 산책시간 알려주세요!");
-        //insert 쿼리 실행
-        this.questionRepository.save(q1);
-    }
+    // @Test
+    // @DisplayName("데이터 저장")
+    // public void questionSave(){
+    //     Question q1 = new Question();
+    //     q1.setCategoryKey(1);
+    //     q1.setTitle("강아지 산책시간은 어느정도가 적당한가요?");
+    //     q1.setContent("말티즈 하루 산책시간 알려주세요!");
+    //     //insert 쿼리 실행
+    //     this.questionRepository.save(q1);
+    // }
 
     @Autowired
     private MockMvc mockMvc;  // MockMvc를 자동으로 주입

@@ -1,0 +1,53 @@
+spring:
+  datasource:
+    url: ${DATABASE_URL}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ${DATABASE_USERNAME}
+    password: ${DATABASE_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      dialect: org.hibernate.dialect.MySQL8Dialect
+      ddl-auto: none
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+      jdbc:
+        time_zone: UTC
+    properties:
+      hibernate:
+        format_sql: true
+    show-sql: true
+  security:
+    user:
+      name: ${SECURITY_USERNAME}
+      password: ${SECURITY_PASSWORD}
+logging:
+  thymeleaf:
+    cache: false
+    check-template-location: true
+    prefix: classpath:/templates/
+    suffix: .html
+    enabled: true
+  level:
+    org:
+      hibernate:
+      #        orm:
+      #          jdbc:
+      #            bind: trace
+      #SQL:  DEBUG
+      springframework:
+        security: DEBUG
+        jdbc: DEBUG
+server:
+  servlet:
+    session:
+      timeout: 60m
+  tomcat:
+    keep-alive-timeout: 60m
+openai:
+  api:
+    key: ##
+google:
+  gemini:
+    api-url: https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent
+    api-key: ${GEMINI_API_KEY}
