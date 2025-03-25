@@ -101,8 +101,6 @@ jobs:
           script_stop: true
           script: |
             cd /home/ubuntu/petcaring
-            echo "EC2_HOST: ${{ secrets.EC2_HOST }}"
-            cd backend
             git config pull.rebase false
             git stash
             git pull origin main
