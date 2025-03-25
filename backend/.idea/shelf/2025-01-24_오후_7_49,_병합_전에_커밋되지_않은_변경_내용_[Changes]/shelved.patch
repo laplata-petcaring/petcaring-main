@@ -1,0 +1,50 @@
+Index: src/test/resources/application-test.properties
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>spring.application.name=petcaring\r\n\r\nspring.datasource.url=jdbc:mysql://localhost:3306/petcaring_db\r\nspring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver\r\nspring.datasource.username='root'\r\nspring.datasource.password=coco1118!!\r\nspring.jpa.database-platform=org.hibernate.dialect.MySQLDialect\r\nspring.jpa.properties.hibernate.dialect=org.hibernate.dialect.MySQLDialect\r\n\r\n
+===================================================================
+diff --git a/src/test/resources/application-test.properties b/src/test/resources/application-test.properties
+--- a/src/test/resources/application-test.properties	
++++ b/src/test/resources/application-test.properties	
+@@ -1,9 +1,9 @@
+ spring.application.name=petcaring
+ 
+-spring.datasource.url=jdbc:mysql://localhost:3306/petcaring_db
++spring.datasource.url=jdbc:mysql://localhost:3306/petcaring_db?useSSL=false&serverTimezone=UTC
+ spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+-spring.datasource.username='root'
+-spring.datasource.password=coco1118!!
++spring.datasource.username= ${ DATABASE_USERNAME }
++spring.datasource.password= ${ DATABASE_PASSWORD }
+ spring.jpa.database-platform=org.hibernate.dialect.MySQLDialect
+ spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.MySQLDialect
+ 
+Index: .github/workflows/ci.yml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+># This workflow uses actions that are not certified by GitHub.\r\n# They are provided by a third-party and are governed by\r\n# separate terms of service, privacy policy, and support\r\n# documentation.\r\n# This workflow will build a Java project with Gradle and cache/restore any dependencies to improve the workflow execution time\r\n# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-java-with-gradle\r\n\r\nname: Java CI with Gradle\r\n\r\non:\r\n  push:\r\n    branches: [ \"main\" ]\r\n  pull_request:\r\n    branches: [ \"main\" ]\r\n\r\njobs:\r\n  build:\r\n\r\n    runs-on: ubuntu-latest\r\n    permissions:\r\n      contents: read\r\n\r\n    steps:\r\n    - uses: actions/checkout@v4\r\n    - name: Set up JDK 17\r\n      uses: actions/setup-java@v4\r\n      with:\r\n        java-version: '17'\r\n        distribution: 'temurin'\r\n\r\n\r\n    - name: Gradle Caching\r\n      uses: actions/cache@v3\r\n      with:\r\n        path: |\r\n          ~/.gradle/caches\r\n          ~/.gradle/wrapper\r\n        key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}\r\n        restore-keys: |\r\n          ${{ runner.os }}-gradle-    \r\n\r\n    - name: Grant execute permission for gradlew\r\n      run: chmod +x ./gradlew\r\n\r\n    # Configure Gradle for optimal use in GitHub Actions, including caching of downloaded dependencies.\r\n    # See: https://github.com/gradle/actions/blob/main/setup-gradle/README.md\r\n    - name: Setup Gradle\r\n      uses: gradle/actions/setup-gradle@af1da67850ed9a4cedd57bfd976089dd991e2582 # v4.0.0\r\n\r\n    - name: Build with Gradle Wrapper\r\n      run: ./gradlew build\r\n\r\n    # NOTE: The Gradle Wrapper is the default and recommended way to run Gradle (https://docs.gradle.org/current/userguide/gradle_wrapper.html).\r\n    # If your project does not have the Gradle Wrapper configured, you can use the following configuration to run Gradle with a specified version.\r\n    #\r\n    # - name: Setup Gradle\r\n    #   uses: gradle/actions/setup-gradle@af1da67850ed9a4cedd57bfd976089dd991e2582 # v4.0.0\r\n    #   with:\r\n    #     gradle-version: '8.9'\r\n    #\r\n    # - name: Build with Gradle 8.9\r\n    #   run: gradle build\r\n\r\n  dependency-submission:\r\n\r\n    runs-on: ubuntu-latest\r\n    permissions:\r\n      contents: write\r\n\r\n    steps:\r\n    - uses: actions/checkout@v4\r\n    - name: Set up JDK 17\r\n      uses: actions/setup-java@v4\r\n      with:\r\n        java-version: '17'\r\n        distribution: 'temurin'\r\n\r\n    - name: Setup MySQL\r\n      uses: samin/mysql-action@v1\r\n      with:\r\n        character set server: 'utf8'\r\n        mysql database: 'petcaring_db'\r\n        mysql user: 'root'\r\n        mysql password: ${{ secrets.DATABASE_PASSWORD }}\r\n\r\n    # Generates and submits a dependency graph, enabling Dependabot Alerts for all project dependencies.\r\n    # See: https://github.com/gradle/actions/blob/main/dependency-submission/README.md\r\n    - name: Generate and submit dependency graph\r\n      uses: gradle/actions/dependency-submission@af1da67850ed9a4cedd57bfd976089dd991e2582 # v4.0.0\r\n
+===================================================================
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+--- a/.github/workflows/ci.yml	
++++ b/.github/workflows/ci.yml	
+@@ -47,7 +47,10 @@
+     - name: Setup Gradle
+       uses: gradle/actions/setup-gradle@af1da67850ed9a4cedd57bfd976089dd991e2582 # v4.0.0
+ 
+-    - name: Build with Gradle Wrapper
++    - name: Build with Gradle
++      env:
++        DATABASE_USERNAME: ${{ secrets.DATABASE_USERNAME }}
++        DATABASE_PASSWORD: ${{ secrets.DATABASE_PASSWORD }}
+       run: ./gradlew build
+ 
+     # NOTE: The Gradle Wrapper is the default and recommended way to run Gradle (https://docs.gradle.org/current/userguide/gradle_wrapper.html).
+@@ -80,7 +83,7 @@
+       with:
+         character set server: 'utf8'
+         mysql database: 'petcaring_db'
+-        mysql user: 'root'
++        mysql user: ${{ secrets.DATABASE_USERNAME }}
+         mysql password: ${{ secrets.DATABASE_PASSWORD }}
+ 
+     # Generates and submits a dependency graph, enabling Dependabot Alerts for all project dependencies.
