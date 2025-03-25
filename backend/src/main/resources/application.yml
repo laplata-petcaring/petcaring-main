@@ -1,4 +1,6 @@
 spring:
+  config:
+    use-legacy-processing: true
   datasource:
     url: ${DATABASE_URL}
     driver-class-name: com.mysql.cj.jdbc.Driver
