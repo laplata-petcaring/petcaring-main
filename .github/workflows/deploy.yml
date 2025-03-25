@@ -89,13 +89,10 @@ jobs:
           git pull origin main
           git stash pop      # 병합 후 임시 저장한 변경 사항을 복원
 
-      - name: Check Environment Variables
+      - name: Pull latest changes from main
         run: |
-          echo "SECURITY_PASSWORD=${SECURITY_PASSWORD}"
-          echo "SECURITY_USERNAME=${SECURITY_USERNAME}"
-          SECURITY_PASSWORD=${SECURITY_PASSWORD} SECURITY_USERNAME=${SECURITY_USERNAME} java -jar backend/build/libs/petcaring-0.0.1-SNAPSHOT.jar
-          
-          SECURITY_PASSWORD=${SECURITY_PASSWORD} SECURITY_USERNAME=${SECURITY_USERNAME} java -jar backend/build/libs/backend-0.0.1-SNAPSHOT.jar
+          git config pull.rebase false
+          git pull origin main --strategy=recursive --strategy-option=theirs
 
       - name: SSH(원격 접속)로 EC2에 접속
         uses: appleboy/ssh-action@v1.2.0
