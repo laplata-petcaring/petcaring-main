@@ -50,7 +50,7 @@ document.addEventListener("DOMContentLoaded", function () {
       questionElement.setAttribute("data-category", question.categoryKey);
 
       questionElement.addEventListener("click", () => {
-        window.location.href = `/answer.html?id=${question.questionKey}`;
+        window.location.href = `/frontend/html/QA/answer.html?id=${question.questionKey}`; //html경로 중요함
       });
 
       questionsContainer.appendChild(questionElement);
