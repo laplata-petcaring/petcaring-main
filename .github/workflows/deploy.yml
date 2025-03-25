@@ -101,10 +101,8 @@ jobs:
           script_stop: true
           script: |
             cd /home/ubuntu/petcaring
-            git config pull.rebase false
-            git stash
-            git pull origin main
-            git stash pop
+            git fetch origin
+            git reset --hard origin/main
             rm -rf backend/src/main/resources/application.yml
             echo "$APPLICATION_PROPERTIES" > backend/src/main/resources/application.yml
             chmod +x backend/gradlew
