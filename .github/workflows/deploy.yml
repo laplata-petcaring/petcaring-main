@@ -89,11 +89,6 @@ jobs:
           git pull origin main
           git stash pop      # 병합 후 임시 저장한 변경 사항을 복원
 
-      - name: Pull latest changes from main
-        run: |
-          git config pull.rebase false
-          git pull origin main --strategy=recursive --strategy-option=theirs
-
       - name: SSH(원격 접속)로 EC2에 접속
         uses: appleboy/ssh-action@v1.2.0
         env:
