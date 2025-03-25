@@ -61,6 +61,8 @@ document.addEventListener("DOMContentLoaded", () => {
           responseText += `\n- 지방: ${nutrient.fat}g`;
           responseText += `\n- 탄수화물: ${nutrient.carbohydrate}g`;
           responseText += `\n- 식이섬유: ${nutrient.dietary_fiber}g`;
+          responseText +=
+            "\n\n영양성분 정보는 농촌진흥청 국립농업과학원의 데이터를 참고했습니다.";
         });
       }
 
@@ -77,6 +79,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // 스크롤 아래로 이동
-    chatBox.scrollTop = chatBox.scrollHeight;
+    //chatBox.scrollTop = chatBox.scrollHeight;
   }
 });
