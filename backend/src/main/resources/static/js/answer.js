@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-    const API_URL = "https://c03c4b3a-a601-46e9-b6b4-c794a3d45023.mock.pstmn.io";
+    const API_URL = "/api/questions";
     const postContainer = document.getElementById("my_posts-container");
 
     const urlParams = new URLSearchParams(window.location.search);
@@ -10,7 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
     }
 
-    fetch(`${API_URL}/api/question/${postId}`)
+    fetch(`${API_URL}/${postId}`)
         .then((response) => {
             if (!response.ok) {
                 throw new Error(`HTTP 오류! 상태 코드: ${response.status}`);

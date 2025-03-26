@@ -35,8 +35,8 @@ public class SecurityConfig {
                         .requestMatchers("/css/**", "/js/**", "/img/**").permitAll()  // static 파일 접근 허용
                         .requestMatchers("/users/login","/users/sign_up").permitAll()
                         .requestMatchers("/admin/**").hasRole("ADMIN")  // 관리자 페이지는 ADMIN 권한 필요
-                        .requestMatchers("/**").hasRole("USER") // 다른 페이지는 ROLE_USER 권한이 있어야 접근 가능
-                        .anyRequest().authenticated()
+                        .requestMatchers("/api/question/**").hasRole("USER") // 다른 페이지는 ROLE_USER 권한이 있어야 접근 가능
+                        .anyRequest().permitAll()
                 )
                 .formLogin(formLogin -> formLogin
                         .loginPage("/users/login") // 로그인 페이지 URL

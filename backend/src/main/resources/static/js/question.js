@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", function () {
     const API_URL =
-        "https://0401b385-b0f4-4305-b446-68b112427948.mock.pstmn.io/api/question";
+        "/api/questions";
     const searchInput = document.querySelector("input[type='text']");
     const searchButton = document.querySelector(".search-btn");
     const questionsContainer = document.querySelector(".questions");
@@ -50,7 +50,7 @@ document.addEventListener("DOMContentLoaded", function () {
             questionElement.setAttribute("data-category", question.categoryKey);
 
             questionElement.addEventListener("click", () => {
-                window.location.href = `/frontend/html/QA/answer.html?id=${question.questionKey}`; //html경로 중요함
+                window.location.href = `/html/QA/answer.html?id=${question.questionKey}`; //html경로 중요함
             });
 
             questionsContainer.appendChild(questionElement);
@@ -65,7 +65,7 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        const SEARCH_API_URL = `https://0401b385-b0f4-4305-b446-68b112427948.mock.pstmn.io/api/questions/keyword?keyword=${encodeURIComponent(
+        const SEARCH_API_URL = `/api/questions/keyword?keyword=${encodeURIComponent(
             query
         )}`;
 
@@ -92,7 +92,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const selectedCategory = event.target.dataset.category;
         document.querySelectorAll(".question").forEach((question) => {
             const questionCategory = question.getAttribute("data-category");
-            if (selectedCategory === "all" || questionCategory === selectedCategory) {
+            if (selectedCategory === "8" || questionCategory === selectedCategory) {
                 question.style.display = "block";
             } else {
                 question.style.display = "none";
