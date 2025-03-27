@@ -46,6 +46,7 @@ server:
       timeout: 60m
   tomcat:
     keep-alive-timeout: 60m
+    basedir: C:/Temp/tomcat
 openai:
   api:
     key: ##
