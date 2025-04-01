@@ -78,7 +78,7 @@ document.addEventListener("DOMContentLoaded", function () {
             })
             .then((data) => {
                 console.log("검색 결과 JSON 데이터:", data);
-                displayQuestions(data.content || []);
+                displayQuestions(data.question || []);
             })
             .catch((error) => {
                 console.error("검색 중 오류 발생:", error);

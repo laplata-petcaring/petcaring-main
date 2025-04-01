@@ -134,16 +134,5 @@ public class UserController {
         return "users/login";
     }
 
-    @PostMapping("/users/login")
-    public String login(@ModelAttribute SignupForm memberDTO, HttpSession session) {
-        SignupForm loginResult = signUpService.login(memberDTO);
-        if (loginResult != null) {
-            // login 성공
-            session.setAttribute("loginId", loginResult.getUserid());
-            return "main";
-        } else {
-            // login 실패
-            return "users/login";
-        }
-    }
+
 }

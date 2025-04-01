@@ -22,7 +22,7 @@ public class AnswerController {
     private AnswerService answerService;
 
     //내 댓글 조회
-    @GetMapping("/api/answers/my")
+    @GetMapping("/api/answer/my")
     public ResponseEntity<List<Answer>> getMyAnswers() {
         List<Answer> myAnswers = answerService.getMyAnswers();
         return ResponseEntity.ok(myAnswers);

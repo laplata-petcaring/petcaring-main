@@ -65,21 +65,18 @@
 </div>
 
 <script>
-    document.addEventListener("DOMContentLoaded", () => {
-        const askQuestionBtn = document.getElementById("ask-question-btn");
-
-        // 글쓰기 할 떄 로그인 되어있으면 글쓰기 페이지 넘어가는 것은 아직 테스트가 더 필요함!
-
-        // 로그인 여부 확인 후 질문 작성 페이지 이동
-        askQuestionBtn.addEventListener("click", () => {
-            const token = localStorage.getItem("token");
-            if (!token) {
+    document.getElementById("ask-question-btn").addEventListener("click", function() {
+        fetch("/api/auth/check")
+            .then(response => response.json())
+            .then(data => {
+                if (!data.authenticated) {
                 alert("로그인이 필요합니다!");
                 window.location.href = "/users/login"; // 로그인 페이지로 이동
             } else {
-                window.location.href = "/writing.html"; // 질문 작성 페이지로 이동
+                window.location.href = "/html/QA/writing.html"; // 질문 작성 페이지로 이동
             }
-        });
+        })
+        .catch(error => console.error("Error:", error));
     });
 </script>
 </body>
