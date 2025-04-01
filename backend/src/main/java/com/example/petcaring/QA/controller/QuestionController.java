@@ -1,10 +1,7 @@
 package com.example.petcaring.QA.controller;
 
 import com.example.petcaring.QA.domain.Question;
-import com.example.petcaring.QA.dto.QuestionPageResponseDto;
-import com.example.petcaring.QA.dto.QuestionRequestDto;
-import com.example.petcaring.QA.dto.QuestionResponseDto;
-import com.example.petcaring.QA.dto.SuccessResponseDto;
+import com.example.petcaring.QA.dto.*;
 import com.example.petcaring.QA.service.QuestionService;
 import com.example.petcaring.QA.wrapper.QuestionResponseWrapper;
 import lombok.RequiredArgsConstructor;
@@ -30,27 +27,19 @@ public class QuestionController {
 
     //전체 목록 조회
     @GetMapping("/api/questions")
-    public ResponseEntity<Map<String, Object>> getQuestions(@PageableDefault(page = 0, size = 10, sort = "modifiedAt", direction = Sort.Direction.DESC) Pageable pageable){
+    public ResponseEntity<PageableResponseDto> getQuestions(@PageableDefault(page = 0, size = 10, sort = "modifiedAt", direction = Sort.Direction.DESC) Pageable pageable){
         Page<QuestionResponseDto> questions = questionService.getQuestions(pageable);
-        // Map으로 변환
-        Map<String, Object> response = new HashMap<>();
-        response.put("question", questions.getContent()); // content 대신 question으로 key 변경
-        response.put("pageable", questions.getPageable());
-        response.put("totalElements", questions.getTotalElements());
-        response.put("totalPages", questions.getTotalPages());
-        response.put("last", questions.isLast());
+        PageableResponseDto response = new PageableResponseDto(questions);
         return ResponseEntity.ok(response);
     }
 
     //category 필터링 조회
     @GetMapping("/api/questions/category/{categoryKey}")
-    public ResponseEntity<QuestionResponseWrapper> getQuestionByCategory(@PathVariable Integer categoryKey){
-        List<Question> questions = questionService.getQuestionByCategory(categoryKey);
-        List<QuestionResponseDto> responseDtos = questions.stream()
-                .map(QuestionResponseDto::new)
-                .collect(Collectors.toList());
-        // QuestionResponseWrapper로 감싸서 반환
-        QuestionResponseWrapper response = new QuestionResponseWrapper(responseDtos);
+    public ResponseEntity<PageableResponseDto> getQuestionByCategory(@PathVariable Integer categoryKey,
+                                                                         @PageableDefault(page = 0, size = 10, sort = "modifiedAt", direction = Sort.Direction.DESC) Pageable pageable){
+        Page<Question> questions = questionService.getQuestionByCategory(categoryKey, pageable);
+        Page<QuestionResponseDto> responseDtos = questions.map(QuestionResponseDto::new);
+        PageableResponseDto response = new PageableResponseDto(responseDtos);
         return ResponseEntity.ok(response);
     }
 

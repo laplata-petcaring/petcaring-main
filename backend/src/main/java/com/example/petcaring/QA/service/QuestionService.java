@@ -32,11 +32,11 @@ public class QuestionService {
     }
 
     @Transactional
-    public List<Question> getQuestionByCategory(Integer categoryKey){
+    public Page<Question> getQuestionByCategory(Integer categoryKey, Pageable pageable){
         if(categoryKey==8){
-            return questionRepository.findAll();
+            return questionRepository.findAll(pageable);
         }
-        return questionRepository.findByCategoryKey(categoryKey);
+        return questionRepository.findByCategoryKey(categoryKey, pageable);
     }
 
     @Transactional
