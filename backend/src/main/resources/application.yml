@@ -19,6 +19,7 @@ spring:
       hibernate:
         format_sql: true
     show-sql: true
+    generate-ddl: false
   security:
     user:
       name: ${SECURITY_USERNAME}
@@ -47,9 +48,6 @@ server:
   tomcat:
     keep-alive-timeout: 60m
     basedir: /tmp/tomcat
-openai:
-  api:
-    key: ##
 google:
   gemini:
     api-url: https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent
