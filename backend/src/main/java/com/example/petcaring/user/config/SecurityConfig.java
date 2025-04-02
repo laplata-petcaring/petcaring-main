@@ -39,6 +39,7 @@ public class SecurityConfig {
                         .requestMatchers("/users/login","/users/sign_up").permitAll()
                         .requestMatchers("/api/question/*/answer", "/api/question/*/answer/*").hasRole("ADMIN")  // 관리자 페이지는 ADMIN 권한 필요
                         .requestMatchers("/api/question/**").hasRole("USER") // 다른 페이지는 ROLE_USER 권한이 있어야 접근 가능
+                        .requestMatchers("/actuator/**").permitAll()
                         .anyRequest().permitAll()
                 )
                 .exceptionHandling(exception -> exception

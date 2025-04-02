@@ -22,8 +22,8 @@ spring:
     generate-ddl: false
   security:
     user:
-      name: ${SECURITY_USERNAME}
-      password: ${SECURITY_PASSWORD}
+      name: admin
+      password: admin
 logging:
   thymeleaf:
     cache: false
@@ -33,14 +33,16 @@ logging:
     enabled: true
   level:
     org:
-      hibernate:
-      #        orm:
-      #          jdbc:
-      #            bind: trace
-      #SQL:  DEBUG
       springframework:
         security: DEBUG
         jdbc: DEBUG
+management:
+  server:
+    port: 8080
+  endpoints:
+    web:
+      exposure:
+        include: "*"
 server:
   servlet:
     session:
@@ -52,3 +54,6 @@ google:
   gemini:
     api-url: https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent
     api-key: ${GEMINI_API_KEY}
+  endpoint:
+    health:
+      show-details: always
