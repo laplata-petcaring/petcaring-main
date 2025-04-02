@@ -58,13 +58,21 @@ jobs:
 
       - name: Set environment variables
         run: |
+          echo "DATABASE_URL=${{ secrets.DATABASE_URL }}" >> $GITHUB_ENV
           echo "DATABASE_USERNAME=${{ secrets.DATABASE_USERNAME }}" >> $GITHUB_ENV
           echo "DATABASE_PASSWORD=${{ secrets.DATABASE_PASSWORD }}" >> $GITHUB_ENV
+          echo "GEMINI_API_KEY=${{secrets.GEMINI_API_KEY}}" >> $GITHUB_ENV
+          echo "SECURITY_PASSWORD=${{secrets.SECURITY_PASSWORD}}" >> $GITHUB_ENV
+          echo "SECURITY_USERNAME=${{secrets.SECURITY_USERNAME}}" >> $GITHUB_ENV
 
       - name: Debug Environment Variables
         run: |
+          echo "DATABASE_URL=$DATABASE_URL"
           echo "DATABASE_USERNAME=$DATABASE_USERNAME"
           echo "DATABASE_PASSWORD=$DATABASE_PASSWORD"
+          echo "GEMINI_API_KEY=$GEMINI_API_KEY"
+          echo "SECURITY_PASSWORD=$SECURITY_PASSWORD"
+          echo "SECURITY_USERNAME=$SECURITY_USERNAME"
 
       - name: Gradle Caching
         uses: actions/cache@v3
