@@ -53,5 +53,5 @@ tasks.withType(JavaCompile) {
 }
 
 bootRun {
-    systemProperty 'java.io.tmpdir', 'C:\\Temp'
+    systemProperty "java.io.tmpdir", "/tmp"
 }
