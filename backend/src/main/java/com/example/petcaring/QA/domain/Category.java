@@ -7,8 +7,8 @@ import lombok.Setter;
 @Entity
 @Getter
 @Setter
-@Table(name = "category")
-@SequenceGenerator(name = "category_generator", sequenceName = "category")
+@Table(name = "Category")
+@SequenceGenerator(name = "category_generator", sequenceName = "Category")
 public class Category {
 
     @Id

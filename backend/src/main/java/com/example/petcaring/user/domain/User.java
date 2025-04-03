@@ -11,8 +11,8 @@ import java.time.LocalDateTime;
 @Entity
 @Setter
 @Getter
-@Table(name = "user")
-@SequenceGenerator(name = "user_generator", sequenceName = "user")
+@Table(name = "User")
+@SequenceGenerator(name = "user_generator", sequenceName = "User")
 public class User {
 
     @Id
