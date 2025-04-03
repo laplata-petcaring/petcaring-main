@@ -116,6 +116,7 @@ jobs:
             if [ ! -f backend/src/main/resources/application.yml ]; then
               echo "$APPLICATION_PROPERTIES" > backend/src/main/resources/application.yml
             fi
+            ln -sf /etc/petcaring/application.yml backend/src/main/resources/application.yml
             
             chmod +x backend/gradlew
             cd backend
