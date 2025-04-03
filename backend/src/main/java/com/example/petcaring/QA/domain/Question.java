@@ -17,6 +17,7 @@ import java.util.Optional;
 @Setter
 @JsonIgnoreProperties({"name"})
 @NoArgsConstructor
+@Table(name = "question")
 @SequenceGenerator(name = "question_generator", sequenceName = "question")
 public class Question extends TimeEntity{
 
