@@ -110,9 +110,13 @@ jobs:
           script: |
             cd /home/ubuntu/petcaring
             git fetch origin
-            git reset --hard origin/main
-            rm -rf backend/src/main/resources/application.yml
-            echo "$APPLICATION_PROPERTIES" > backend/src/main/resources/application.yml
+            git reset --mixed origin/main
+            git checkout -- backend/src/main/resources/application.yml
+            
+            if [ ! -f backend/src/main/resources/application.yml ]; then
+              echo "$APPLICATION_PROPERTIES" > backend/src/main/resources/application.yml
+            fi
+            
             chmod +x backend/gradlew
             cd backend
             ./gradlew clean build
