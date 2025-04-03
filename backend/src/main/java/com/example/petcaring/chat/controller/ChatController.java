@@ -1,6 +1,5 @@
 package com.example.petcaring.chat.controller;
 
-import com.example.petcaring.chat.service.ChatService;
 import com.example.petcaring.chat.service.GeminiService;
 import com.example.petcaring.nutrient.domain.Nutrient;
 import com.example.petcaring.nutrient.dto.NutrientDto;
@@ -15,13 +14,11 @@ import java.util.List;
 @RequestMapping("/api/chat")
 public class ChatController {
 
-    private final ChatService chatService;
     private final GeminiService geminiService;
     private final NutrientService nutrientService;
     @Autowired
-    public ChatController(GeminiService geminiService, ChatService chatService, NutrientService nutrientService) {
+    public ChatController(GeminiService geminiService, NutrientService nutrientService) {
         this.geminiService = geminiService;
-        this.chatService = chatService;
         this.nutrientService = nutrientService;
     }
 

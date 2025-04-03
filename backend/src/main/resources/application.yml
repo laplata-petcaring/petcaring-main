@@ -19,10 +19,11 @@ spring:
       hibernate:
         format_sql: true
     show-sql: true
+    generate-ddl: false
   security:
     user:
-      name: ${SECURITY_USERNAME}
-      password: ${SECURITY_PASSWORD}
+      name: admin
+      password: admin
 logging:
   thymeleaf:
     cache: false
@@ -32,25 +33,27 @@ logging:
     enabled: true
   level:
     org:
-      hibernate:
-      #        orm:
-      #          jdbc:
-      #            bind: trace
-      #SQL:  DEBUG
       springframework:
         security: DEBUG
         jdbc: DEBUG
+management:
+  server:
+    port: 8080
+  endpoints:
+    web:
+      exposure:
+        include: "*"
 server:
   servlet:
     session:
       timeout: 60m
   tomcat:
     keep-alive-timeout: 60m
-    basedir: C:/Temp/tomcat
-openai:
-  api:
-    key: ##
+    basedir: /tmp/tomcat
 google:
   gemini:
     api-url: https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent
     api-key: ${GEMINI_API_KEY}
+  endpoint:
+    health:
+      show-details: always

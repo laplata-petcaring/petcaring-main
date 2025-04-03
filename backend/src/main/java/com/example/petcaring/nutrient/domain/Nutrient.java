@@ -9,7 +9,8 @@ import lombok.*;
 @NoArgsConstructor
 @AllArgsConstructor
 @ToString
-@Table(name = "nutrient")
+@Table(name = "Nutrient")
+@SequenceGenerator(name = "nutrient_generator", sequenceName = "Nutrient")
 public class Nutrient {
 
     @Id
