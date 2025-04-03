@@ -20,7 +20,6 @@ public class GeminiService {
     private String geminiApiKey;
 
     @Qualifier("geminiRestTemplate")
-    @Autowired
     private final RestTemplate restTemplate;
 
     public String getGeminiResponse(String userMessage) {
