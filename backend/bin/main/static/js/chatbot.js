@@ -3,9 +3,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const chatBox = document.getElementById("chatBox");
     const sendButton = document.getElementById("sendButton");
 
-    const MOCK_SERVER_URL =
-        "http://localhost:8080"; // ㅣ이것만 실제 서버 url로 바꿔주세요!!
-
     sendButton.addEventListener("click", sendMessage);
     userInput.addEventListener("keypress", (event) => {
         if (event.key === "Enter") {
@@ -27,7 +24,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         try {
             // `questionKey`를 URL 경로 안에 포함
-            const url = `${MOCK_SERVER_URL}/api/chat/search/${encodeURIComponent(
+            const url = `${window.location.origin}/api/chat/search/${encodeURIComponent(
                 messageText
             )}`;
             console.log(`요청 URL: ${url}`); // 디버깅용

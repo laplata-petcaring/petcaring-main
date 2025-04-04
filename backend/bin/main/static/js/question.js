@@ -1,92 +1,117 @@
 document.addEventListener("DOMContentLoaded", function () {
+    const API_URL =
+        "/api/questions";
     const searchInput = document.querySelector("input[type='text']");
     const searchButton = document.querySelector(".search-btn");
     const questionsContainer = document.querySelector(".questions");
     const categoryItems = document.querySelectorAll(".categories li");
-    let savedPosts = [];
 
-    const dummyQuestions = [
-        {
-            title: "강아지가 좋아하는 음식은 무엇인가요?",
-            content: "강아지가 좋아하는 음식에 대해 궁금합니다.",
-            author: "user1",
-            category: "음식",
-            answer: "강아지는 사료를 좋아합니다",
-            answer_author: "강아지 전문가",
-        },
-        {
-            title: "고양이가 질병에 걸리지 않게 하는 방법",
-            content: "고양이가 질병에 걸리지 않게 하는 방법에 대해 알고 싶습니다.",
-            author: "user2",
-            category: "질병",
-            answer: "평소에 관리를 잘 해주셔야 합니다",
-            answer_author: "고양이 전문가",
-        },
-        {
-            title: "여행 중 강아지 돌보기",
-            content: "여행 중에 강아지를 어떻게 돌봐야 할까요?",
-            author: "user3",
-            category: "여행",
-            answer:
-                "강아지가 스트레스를 받을 수 있기에 많은 이동은 삼가하는 것이 좋습니다.",
-            answer_author: "강아지 전문가",
-        },
-    ];
+    // 질문 목록 불러오기
+    function fetchQuestions() {
+        fetch(API_URL)
+            .then((response) => {
+                if (!response.ok) {
+                    throw new Error(`HTTP 오류! 상태 코드: ${response.status}`);
+                }
+                return response.json();
+            })
+            .then((data) => {
+                console.log("받아온 질문 데이터:", data);
+                displayQuestions(data.question);
+            })
+            .catch((error) => {
+                console.error("질문을 가져오는 중 오류 발생:", error);
+                questionsContainer.innerHTML =
+                    "<p>질문을 불러오는 데 문제가 발생했습니다.</p>";
+            });
+    }
 
-    function displayQuestions() {
+    // 질문 목록 렌더링
+    function displayQuestions(questions) {
         questionsContainer.innerHTML = "";
 
-        dummyQuestions.forEach((question) => {
+        questions.forEach((question) => {
             const questionElement = document.createElement("div");
             questionElement.classList.add("question");
-            questionElement.innerHTML = `
-                <h3>${question.title}</h3>
-                <p>${question.content}</p>
-                <span class="source">작성자: ${question.author}</span>
-                <p>${question.answer}</p>
-                <span class="source">답변자: ${question.answer_author}</span>
-            `;
-            questionElement.setAttribute("data-category", question.category);
-            questionsContainer.appendChild(questionElement);
 
-            if (savedPosts.length < 2) {
-                savedPosts.push(question);
+            const answerList = question.answers || [];
+            const hasAnswer = answerList.length > 0;
+            const answerContent = hasAnswer ? answerList[0].content : "답변 대기 중";
+            const answerUser = hasAnswer ? answerList[0].userId : "없음";
+
+            questionElement.innerHTML = `
+        <h3>${question.title}</h3>
+        <p>${question.content}</p>
+        <span class="source">작성자: ${question.name || "익명"}</span>
+        <p>답변: ${answerContent}</p>
+        <span class="source">답변자: ${answerUser}</span>
+      `;
+
+            questionElement.setAttribute("data-category", question.categoryKey);
+
+            questionElement.addEventListener("click", () => {
+                window.location.href = `/html/QA/answer.html?id=${question.questionKey}`; //html경로 중요함
+            });
+
+            questionsContainer.appendChild(questionElement);
+        });
+    }
+
+    // 검색 기능 (서버에서 검색 결과 가져오기)
+    function fetchSearchResults() {
+        const query = searchInput.value.trim();
+        if (query === "") {
+            fetchQuestions();
+            return;
+        }
+
+        const SEARCH_API_URL = `/api/questions/keyword?keyword=${encodeURIComponent(
+            query
+        )}`;
+
+        fetch(SEARCH_API_URL)
+            .then((response) => {
+                if (!response.ok) {
+                    throw new Error(`HTTP 오류! 상태 코드: ${response.status}`);
+                }
+                return response.json();
+            })
+            .then((data) => {
+                console.log("검색 결과 JSON 데이터:", data);
+                displayQuestions(data.question || []);
+            })
+            .catch((error) => {
+                console.error("검색 중 오류 발생:", error);
+                questionsContainer.innerHTML =
+                    "<p>검색 결과를 불러오는 데 문제가 발생했습니다.</p>";
+            });
+    }
+
+    // 카테고리별 필터링
+    function filterByCategory(event) {
+        const selectedCategory = event.target.dataset.category;
+        document.querySelectorAll(".question").forEach((question) => {
+            const questionCategory = question.getAttribute("data-category");
+            if (selectedCategory === "8" || questionCategory === selectedCategory) {
+                question.style.display = "block";
+            } else {
+                question.style.display = "none";
             }
         });
     }
 
-    function filterQuestions() {
-        const query = searchInput.value.toLowerCase();
-        document.querySelectorAll(".question").forEach((question) => {
-            const title = question.querySelector("h3").textContent.toLowerCase();
-            const content = question.querySelector("p").textContent.toLowerCase();
-            question.style.display =
-                title.includes(query) || content.includes(query) ? "block" : "none";
-        });
-    }
-
-    function filterByCategory(event) {
-        const category = event.target.textContent;
-        document.querySelectorAll(".question").forEach((question) => {
-            question.style.display =
-                question.getAttribute("data-category") === category ||
-                category === "전체"
-                    ? "block"
-                    : "none";
-        });
-    }
-
-    searchButton.addEventListener("click", filterQuestions);
-    searchInput.addEventListener("keyup", function (event) {
-        if (event.key === "Enter") {
-            filterQuestions();
-        }
-    });
-
+    // 이벤트 리스너 등록
     categoryItems.forEach((item) => {
         item.addEventListener("click", filterByCategory);
     });
 
-    displayQuestions();
-    console.log(savedPosts);
+    searchButton.addEventListener("click", fetchSearchResults);
+    searchInput.addEventListener("keyup", function (event) {
+        if (event.key === "Enter") {
+            fetchSearchResults();
+        }
+    });
+
+    // 초기 질문 목록 로드
+    fetchQuestions();
 });
