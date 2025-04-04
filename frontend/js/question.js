@@ -6,18 +6,21 @@ document.addEventListener("DOMContentLoaded", function () {
   const questionsContainer = document.querySelector(".questions");
   const categoryItems = document.querySelectorAll(".categories li");
 
+  let allQuestions = [];
+  let currentPage = 1;
+  const pageSize = 5;
+
   // 질문 목록 불러오기
   function fetchQuestions() {
     fetch(API_URL)
       .then((response) => {
-        if (!response.ok) {
+        if (!response.ok)
           throw new Error(`HTTP 오류! 상태 코드: ${response.status}`);
-        }
         return response.json();
       })
       .then((data) => {
-        console.log("받아온 질문 데이터:", data);
-        displayQuestions(data.question);
+        allQuestions = data.question || [];
+        renderPaginatedQuestions(allQuestions, 1);
       })
       .catch((error) => {
         console.error("질문을 가져오는 중 오류 발생:", error);
@@ -26,59 +29,103 @@ document.addEventListener("DOMContentLoaded", function () {
       });
   }
 
-  // 질문 목록 렌더링
-  function displayQuestions(questions) {
-    questionsContainer.innerHTML = "";
+  // 질문 렌더링 (페이지 단위)
+  function renderPaginatedQuestions(questions, page) {
+    currentPage = page;
+    questionsContainer.innerHTML = ""; // 초기화
 
-    questions.forEach((question) => {
-      const questionElement = document.createElement("div");
-      questionElement.classList.add("question");
+    const start = (page - 1) * pageSize;
+    const paginated = questions.slice(start, start + pageSize);
 
-      const answerList = question.answers || [];
+    paginated.forEach((q) => {
+      const qEl = document.createElement("div");
+      qEl.classList.add("question");
+
+      const answerList = q.answers || [];
       const hasAnswer = answerList.length > 0;
       const answerContent = hasAnswer ? answerList[0].content : "답변 대기 중";
       const answerUser = hasAnswer ? answerList[0].userId : "없음";
 
-      questionElement.innerHTML = `
-        <h3>${question.title}</h3>
-        <p>${question.content}</p>
-        <span class="source">작성자: ${question.name || "익명"}</span>
-        <p>답변: ${answerContent}</p>
-        <span class="source">답변자: ${answerUser}</span>
-      `;
+      qEl.innerHTML = `
+        <h3 class="question-title">${q.title}</h3>
+        <p class="question-content">${q.content}</p>
+        <span class="source"><img src="/backend/src/main/resources/static/img/profile.png" alt="plus" class="icon" />${answerUser}</span>
 
-      questionElement.setAttribute("data-category", question.categoryKey);
+        <p class="answer-content">${answerContent}</p> 
+        `;
 
-      questionElement.addEventListener("click", () => {
-        window.location.href = `/frontend/html/QA/answer.html?id=${question.questionKey}`; //html경로 중요함
+      qEl.setAttribute("data-category", q.categoryKey);
+      qEl.addEventListener("click", () => {
+        window.location.href = `/frontend/html/QA/answer.html?id=${q.questionKey}`;
       });
 
-      questionsContainer.appendChild(questionElement);
+      questionsContainer.appendChild(qEl);
     });
+
+    renderPagination(questions.length);
   }
 
-  // 검색 기능 (서버에서 검색 결과 가져오기)
-  function fetchSearchResults() {
-    const query = searchInput.value.trim();
-    if (query === "") {
-      fetchQuestions();
-      return;
+  //<span class="source">작성자: ${q.name || "익명"}</span> 54줄 작성자삭제
+
+  // 페이지네이션 렌더링
+  function renderPagination(totalItems) {
+    const totalPages = Math.ceil(totalItems / pageSize);
+    const pagination = document.createElement("div");
+    pagination.className = "pagination";
+
+    const prevBtn = document.createElement("button");
+    prevBtn.textContent = "이전";
+    prevBtn.disabled = currentPage === 1;
+    prevBtn.addEventListener("click", () =>
+      renderPaginatedQuestions(allQuestions, currentPage - 1)
+    );
+
+    const nextBtn = document.createElement("button");
+    nextBtn.textContent = "다음";
+    nextBtn.disabled = currentPage === totalPages;
+    nextBtn.addEventListener("click", () =>
+      renderPaginatedQuestions(allQuestions, currentPage + 1)
+    );
+
+    pagination.appendChild(prevBtn);
+
+    for (let i = 1; i <= totalPages; i++) {
+      const pageBtn = document.createElement("button");
+      pageBtn.textContent = i;
+      if (i === currentPage) pageBtn.classList.add("active");
+      pageBtn.addEventListener("click", () =>
+        renderPaginatedQuestions(allQuestions, i)
+      );
+      pagination.appendChild(pageBtn);
     }
 
-    const SEARCH_API_URL = `https://0401b385-b0f4-4305-b446-68b112427948.mock.pstmn.io/api/questions/keyword?keyword=${encodeURIComponent(
+    pagination.appendChild(nextBtn);
+
+    // 기존 pagination 제거 후 다시 추가
+    const oldPagination = document.querySelector(".pagination");
+    if (oldPagination) oldPagination.remove();
+
+    questionsContainer.appendChild(pagination); // 중앙 하단 위치
+  }
+
+  // 검색
+  function fetchSearchResults() {
+    const query = searchInput.value.trim();
+    if (query === "") return fetchQuestions();
+
+    const SEARCH_API = `https://0401b385-b0f4-4305-b446-68b112427948.mock.pstmn.io/api/questions/keyword?keyword=${encodeURIComponent(
       query
     )}`;
 
-    fetch(SEARCH_API_URL)
+    fetch(SEARCH_API)
       .then((response) => {
-        if (!response.ok) {
+        if (!response.ok)
           throw new Error(`HTTP 오류! 상태 코드: ${response.status}`);
-        }
         return response.json();
       })
       .then((data) => {
-        console.log("검색 결과 JSON 데이터:", data);
-        displayQuestions(data.content || []);
+        allQuestions = data.content || [];
+        renderPaginatedQuestions(allQuestions, 1);
       })
       .catch((error) => {
         console.error("검색 중 오류 발생:", error);
@@ -87,31 +134,26 @@ document.addEventListener("DOMContentLoaded", function () {
       });
   }
 
-  // 카테고리별 필터링
+  // 카테고리 필터링
   function filterByCategory(event) {
     const selectedCategory = event.target.dataset.category;
-    document.querySelectorAll(".question").forEach((question) => {
-      const questionCategory = question.getAttribute("data-category");
-      if (selectedCategory === "all" || questionCategory === selectedCategory) {
-        question.style.display = "block";
-      } else {
-        question.style.display = "none";
-      }
-    });
+    const filtered =
+      selectedCategory === "all"
+        ? allQuestions
+        : allQuestions.filter((q) => q.categoryKey === selectedCategory);
+    renderPaginatedQuestions(filtered, 1);
   }
 
-  // 이벤트 리스너 등록
+  // 이벤트 등록
   categoryItems.forEach((item) => {
     item.addEventListener("click", filterByCategory);
   });
 
   searchButton.addEventListener("click", fetchSearchResults);
-  searchInput.addEventListener("keyup", function (event) {
-    if (event.key === "Enter") {
-      fetchSearchResults();
-    }
+  searchInput.addEventListener("keyup", (e) => {
+    if (e.key === "Enter") fetchSearchResults();
   });
 
-  // 초기 질문 목록 로드
+  // 초기 로딩
   fetchQuestions();
 });
