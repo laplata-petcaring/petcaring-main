@@ -110,6 +110,7 @@ jobs:
           script: |
             cd /home/ubuntu/petcaring
             git pull origin main
+            git reset --hard origin/main
 
             git checkout -- backend/src/main/resources/application.yml
             
