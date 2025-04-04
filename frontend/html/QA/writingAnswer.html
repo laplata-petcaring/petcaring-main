@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>질문 등록</title>
+    <link href="/frontend/css/reset.css" rel="stylesheet" />
+    <link href="/frontend/css/header.css" rel="stylesheet" />
+  </head>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      height: 100vh;
+      margin: 0;
+    }
+    .margintop {
+      margin-top: 50px;
+    }
+  </style>
+  <body class="wa">
+    <div class="header">
+      <div class="menu">
+        <div class="click">
+          <div class="logo">
+            <a href="/frontend/html/main/main.html"
+              ><img src="/backend/src/main/resources/static/img/logo.png"
+            /></a>
+          </div>
+          <div class="menus">
+            <li>
+              <a href="/frontend/html/QA/question.html" class="inform"
+                ><span>Q&A</span></a
+              >
+            </li>
+            <li>
+              <a href="/frontend/html/chat/chatbot.html" class="shop"
+                ><span>챗봇 뭉치</span></a
+              >
+            </li>
+            <li>
+              <a href="/frontend/html/vote/vote.html" class="map"
+                ><span>펫트래블</span></a
+              >
+            </li>
+            <li>
+              <a href="/frontend/html/mypage/mypage.html" class="mypage"
+                ><span>마이페이지</span></a
+              >
+            </li>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ws-container">
+      <div class="margintop">
+        <div class="input-container">
+          <p>질문이 보여집니다.</p>
+        </div>
+      </div>
+
+      <div class="input-container">
+        <textarea placeholder="내용을 입력하세요."></textarea>
+      </div>
+      <div class="button-container">
+        <button class="button">
+          답변 등록
+          <img src="/backend/src/main/resources/static/img/pencle.png" />
+        </button>
+      </div>
+    </div>
+
+    <script src="/frontend/js/writingAnswer.js"></script>
+  </body>
+</html>
