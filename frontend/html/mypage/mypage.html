@@ -1,51 +1,62 @@
 <!DOCTYPE html>
-<html>
+<html lang="ko">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>question</title>
-    <link href="/frontend/css/reset.css" rel="stylesheet" />
-    <link href="/frontend/css/header.css" rel="stylesheet" />
+    <title>My Page</title>
+    <link rel="stylesheet" href="/frontend/css/header.css" />
+    <link rel="stylesheet" href="/frontend/css/reset.css" />
   </head>
-
-  <style>
-    .mypages .profile img {
-      width: 100px;
-      height: 100px;
-      margin-top: 100px;
-      border-radius: 20px;
-    }
-  </style>
-
-  <body class="mypages">
-    <div class="header">
-      <div class="menu">
-        <div class="click">
-          <div class="logo">
-            <a href="/frontend/html/main/main.html">
-              <img src="/backend/src/main/resources/static/img/logo.png" />
-            </a>
-          </div>
-          <div class="menus">
-            <li><a href="/frontend/html/QA/question.html">Q&A</a></li>
-            <li><a href="/frontend/html/chat/chatbot.html">챗봇 뭉치</a></li>
-            <li><a href="/frontend/html/vote/vote.html">펫트래블</a></li>
-            <li><a href="/frontend/html/mypage/mypage.html">마이페이지</a></li>
+  <style></style>
+  <body>
+    <div class="mypage">
+      <div class="header">
+        <div class="menu">
+          <div class="click">
+            <div class="logo">
+              <a href="/frontend/html/main/main.html">
+                <img src="/backend/src/main/resources/static/img/logo.png" />
+              </a>
+            </div>
+            <div class="menus">
+              <li><a href="/frontend/html/QA/question.html">Q&A</a></li>
+              <li><a href="/frontend/html/chat/chatbot.html">챗봇 뭉치</a></li>
+              <li><a href="/frontend/html/vote/vote.html">펫트래블</a></li>
+              <li>
+                <a href="/frontend/html/mypage/mypage.html">마이페이지</a>
+              </li>
+            </div>
           </div>
         </div>
       </div>
+
+      <main class="mypage-container">
+        <section class="profile-section">
+          <div class="profile">
+            <img src="/backend/src/main/resources/static/img/profile.png" />
+          </div>
+
+          <h2>명랑한 고양이</h2>
+          <button class="logout-btn">로그아웃</button>
+        </section>
+
+        <section class="tab-section">
+          <button class="tab-button active" data-tab="my-questions">
+            나의 질문
+          </button>
+          <button class="tab-button" data-tab="my-answers">나의 답변</button>
+        </section>
+
+        <section id="my-questions" class="tab-content active">
+          <ul id="question-list"></ul>
+        </section>
+
+        <section id="my-answers" class="tab-content">
+          <ul id="answer-list"></ul>
+        </section>
+      </main>
+
+      <script src="/frontend/js/mypage.js"></script>
     </div>
-
-    <div class="profile">
-      <img src="/backend/src/main/resources/static/img/profile.png" />
-    </div>
-
-    <div class="nickname"><h2>명랑한 고양이</h2></div>
-
-    <button class="logoutbutton">로그아웃</button>
-
-    <h3 class="section1">나의 질문</h3>
-
-    <h3 class="section1">나의 답변</h3>
   </body>
 </html>
