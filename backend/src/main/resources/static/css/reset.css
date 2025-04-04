@@ -873,7 +873,7 @@ img {
 
 .ququ .question {
   background: white;
-  padding: 15px;
+  padding: 20px;
   border-radius: 10px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   margin-bottom: 15px;
@@ -942,6 +942,56 @@ img {
 .ququ .button img {
   width: 20px;
   height: 20px;
+}
+
+/*qusetion 텍스트 색깔 및 아이콘 크기 조정에 관한 코드 */
+
+.ququ .question-title {
+  color: #0d023f;
+  font-weight: 700;
+}
+
+.ququ .answer-content {
+  color: #0d023f;
+}
+
+.ququ .source {
+  color: #6da9df;
+}
+.ququ .pagination {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+.ququ .icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  vertical-align: middle;
+  margin-left: 4px;
+  margin-right: 8px;
+}
+
+.ququ .pagination button {
+  margin: 0 5px;
+  padding: 6px 10px;
+  border: none;
+  background-color: #eee;
+  cursor: pointer;
+  border-radius: 5px;
+  margin-bottom: 25px;
+}
+
+.ququ .pagination button.active {
+  background-color: #6da9df;
+  color: white;
+}
+
+.ququ .pagination button.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+  cursor: default;
 }
 
 /*my page에 관한 css입니다 .mypage로 시작함*/
