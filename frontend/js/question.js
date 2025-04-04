@@ -47,12 +47,12 @@ document.addEventListener("DOMContentLoaded", function () {
       const answerUser = hasAnswer ? answerList[0].userId : "없음";
 
       qEl.innerHTML = `
-        <h3>${q.title}</h3>
-        <p>${q.content}</p>
-        <span class="source">작성자: ${q.name || "익명"}</span>
-        <p>답변: ${answerContent}</p>
-        <span class="source">답변자: ${answerUser}</span>
-      `;
+        <h3 class="question-title">${q.title}</h3>
+        <p class="question-content">${q.content}</p>
+        <span class="source"><img src="/backend/src/main/resources/static/img/profile.png" alt="plus" class="icon" />${answerUser}</span>
+
+        <p class="answer-content">${answerContent}</p> 
+        `;
 
       qEl.setAttribute("data-category", q.categoryKey);
       qEl.addEventListener("click", () => {
@@ -64,6 +64,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     renderPagination(questions.length);
   }
+
+  //<span class="source">작성자: ${q.name || "익명"}</span> 54줄 작성자삭제
 
   // 페이지네이션 렌더링
   function renderPagination(totalItems) {
