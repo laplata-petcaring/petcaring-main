@@ -109,8 +109,8 @@ jobs:
           script_stop: true
           script: |
             cd /home/ubuntu/petcaring
-            git fetch origin
-            git reset --mixed origin/main
+            git pull origin main
+
             git checkout -- backend/src/main/resources/application.yml
             
             if [ ! -f backend/src/main/resources/application.yml ]; then
