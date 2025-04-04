@@ -10,6 +10,12 @@ document.addEventListener("DOMContentLoaded", () => {
     return;
   }
 
+  // "카테고리 hello" div 생성 및 추가
+  const helloDiv = document.createElement("div");
+  helloDiv.textContent = "카테고리";
+  helloDiv.classList.add("hello-message");
+  postContainer.appendChild(helloDiv);
+
   fetch(`${API_URL}/api/question/${postId}`)
     .then((response) => {
       if (!response.ok) {
@@ -27,43 +33,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const post = data.question[0];
 
-      // 📌 카테고리 영역 (독립적인 요소로 분리)
+      // 카테고리 영역
       const categoryContainer = document.createElement("div");
       categoryContainer.classList.add("category-container");
 
       const category = document.createElement("p");
       category.classList.add("category");
-
-      switch (post.categoryKey) {
-        case 1:
-          category.textContent = "카테고리: 질병";
-          break;
-        case 2:
-          category.textContent = "카테고리: 치료";
-          break;
-        case 3:
-          category.textContent = "카테고리: 의약품";
-          break;
-        case 4:
-          category.textContent = "카테고리: 건강";
-          break;
-        case 5:
-          category.textContent = "카테고리: 음식";
-          break;
-        case 6:
-          category.textContent = "카테고리: 여행";
-          break;
-        case 7:
-          category.textContent = "카테고리: 생활";
-          break;
-        default:
-          category.textContent = "카테고리: 기타";
-          break;
-      }
-
+      category.textContent =
+        ["질병", "치료", "의약품", "건강", "음식", "여행", "생활", "기타"][
+          post.categoryKey - 1
+        ] || "기타";
       categoryContainer.appendChild(category);
 
-      // 📌 게시글 영역
+      // 게시글 영역
       const postDiv = document.createElement("div");
       postDiv.classList.add("post");
 
@@ -71,11 +53,11 @@ document.addEventListener("DOMContentLoaded", () => {
       title.textContent = post.title;
 
       const author = document.createElement("p");
-      author.textContent = `작성자: ${post.name}`;
+      author.textContent = ` ${post.name}`;
       author.classList.add("author");
 
       const createdAt = document.createElement("p");
-      createdAt.textContent = `작성일: ${new Date(post.date).toLocaleString()}`;
+      createdAt.textContent = ` ${new Date(post.date).toLocaleString()}`;
       createdAt.classList.add("created-at");
 
       const authorAndDateDiv = document.createElement("div");
@@ -86,11 +68,59 @@ document.addEventListener("DOMContentLoaded", () => {
       const content = document.createElement("h4");
       content.textContent = post.content;
 
+      // 질문 관리 버튼 (수정/삭제)
+      const questionButtons = document.createElement("div");
+      questionButtons.classList.add("question-buttons-container");
+
+      const editQuestionButton = document.createElement("button");
+      editQuestionButton.textContent = "질문 수정";
+      editQuestionButton.onclick = () => editQuestion(post.questionKey);
+
+      const deleteQuestionButton = document.createElement("button");
+      deleteQuestionButton.textContent = "질문 삭제";
+      deleteQuestionButton.onclick = () => deleteQuestion(post.questionKey);
+
+      questionButtons.appendChild(editQuestionButton);
+      questionButtons.appendChild(deleteQuestionButton);
+
       postDiv.appendChild(title);
       postDiv.appendChild(authorAndDateDiv);
       postDiv.appendChild(content);
+      postDiv.appendChild(questionButtons); // 질문 수정/삭제 버튼을 질문 컨테이너 내부로 이동
 
-      // 📌 댓글 영역
+      // 지식 공유 & 답변 버튼 묶기
+      const shareReplyContainer = document.createElement("div");
+      shareReplyContainer.classList.add("share-reply-container");
+
+      const shareKnowledge = document.createElement("div");
+      shareKnowledge.classList.add("share-knowledge");
+      shareKnowledge.textContent = "당신의 지식을 공유해주세요";
+
+      // 나도 답변하기를 설명하는 div class
+      const replyButton = document.createElement("button");
+      replyButton.textContent = "나도 답변하기";
+      replyButton.classList.add("reply-button");
+
+      // 버튼 클릭 시 writing.html로 이동
+
+      replyButton.onclick = () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const postId = urlParams.get("id"); // 현재 페이지의 id 값 가져오기
+        if (postId) {
+          window.location.href = `WritingAnswer.html?id=${postId}`;
+        } else {
+          alert("질문 ID를 찾을 수 없습니다.");
+        }
+      };
+
+      //const replyButton = document.createElement("button");
+      //replyButton.textContent = "나도 답변하기";
+      //replyButton.classList.add("reply-button");
+
+      shareReplyContainer.appendChild(shareKnowledge);
+      shareReplyContainer.appendChild(replyButton);
+
+      // 댓글 영역
       const commentsContainer = document.createElement("div");
       commentsContainer.classList.add("comments-container");
 
@@ -107,7 +137,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
           const commenterSpan = document.createElement("span");
           commenterSpan.classList.add("commenter");
-          commenterSpan.textContent = `작성자: ${answer.userId}`;
+          commenterSpan.textContent = ` ${answer.userId}`;
 
           const dateSpan = document.createElement("span");
           dateSpan.classList.add("date");
@@ -117,13 +147,15 @@ document.addEventListener("DOMContentLoaded", () => {
           commentTextSpan.classList.add("comment-text");
           commentTextSpan.textContent = answer.content;
 
-          const commentHeaderDiv = document.createElement("div");
-          commentHeaderDiv.classList.add("comment-header");
-          commentHeaderDiv.appendChild(commenterSpan);
-          commentHeaderDiv.appendChild(dateSpan);
+          const deleteAnswerButton = document.createElement("button");
+          deleteAnswerButton.textContent = "답변 삭제";
+          deleteAnswerButton.onclick = () =>
+            deleteAnswer(post.questionKey, answer.answerKey);
 
-          commentDiv.appendChild(commentHeaderDiv);
+          commentDiv.appendChild(commenterSpan);
+          commentDiv.appendChild(dateSpan);
           commentDiv.appendChild(commentTextSpan);
+          commentDiv.appendChild(deleteAnswerButton);
           commentsSection.appendChild(commentDiv);
         });
       } else {
@@ -132,10 +164,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
       commentsContainer.appendChild(commentsSection);
 
-      // 📌 최종 구조
-      postContainer.appendChild(categoryContainer); // 카테고리 추가
-      postContainer.appendChild(postDiv); // 게시글 추가
-      postContainer.appendChild(commentsContainer); // 댓글 추가
+      // 요소 추가 순서
+      postContainer.appendChild(categoryContainer);
+      postContainer.appendChild(postDiv);
+      postContainer.appendChild(shareReplyContainer);
+      postContainer.appendChild(commentsContainer);
     })
     .catch((error) => {
       console.error("데이터를 가져오는 중 오류 발생:", error.message);
@@ -143,4 +176,18 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
   console.log(postId);
+
+  function editQuestion(questionKey) {
+    alert(`질문 수정 기능 - questionKey: ${questionKey}`);
+  }
+
+  function deleteQuestion(questionKey) {
+    alert(`질문 삭제 기능 - questionKey: ${questionKey}`);
+  }
+
+  function deleteAnswer(questionKey, answerKey) {
+    alert(
+      `답변 삭제 기능 - questionKey: ${questionKey}, answerKey: ${answerKey}`
+    );
+  }
 });
