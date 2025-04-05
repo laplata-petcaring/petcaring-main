@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const API_URL = "https://c03c4b3a-a601-46e9-b6b4-c794a3d45023.mock.pstmn.io";
+  const API_URL = "https://c03c4b3a-a601-46e9-b6b4-c794a3d45023.mock.pstmn.io"; //서버주소소
   const postContainer = document.getElementById("my_posts-container");
 
   const urlParams = new URLSearchParams(window.location.search);
@@ -10,7 +10,6 @@ document.addEventListener("DOMContentLoaded", () => {
     return;
   }
 
-  // "카테고리 hello" div 생성 및 추가
   const helloDiv = document.createElement("div");
   helloDiv.textContent = "카테고리";
   helloDiv.classList.add("hello-message");
@@ -18,14 +17,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   fetch(`${API_URL}/api/question/${postId}`)
     .then((response) => {
-      if (!response.ok) {
+      if (!response.ok)
         throw new Error(`HTTP 오류! 상태 코드: ${response.status}`);
-      }
       return response.json();
     })
     .then((data) => {
-      console.log("받은 데이터:", data);
-
       if (!data || !data.question || data.question.length === 0) {
         postContainer.innerHTML = "해당 게시글을 찾을 수 없습니다.";
         return;
@@ -33,7 +29,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const post = data.question[0];
 
-      // 카테고리 영역
       const categoryContainer = document.createElement("div");
       categoryContainer.classList.add("category-container");
 
@@ -45,7 +40,6 @@ document.addEventListener("DOMContentLoaded", () => {
         ] || "기타";
       categoryContainer.appendChild(category);
 
-      // 게시글 영역
       const postDiv = document.createElement("div");
       postDiv.classList.add("post");
 
@@ -68,13 +62,15 @@ document.addEventListener("DOMContentLoaded", () => {
       const content = document.createElement("h4");
       content.textContent = post.content;
 
-      // 질문 관리 버튼 (수정/삭제)
       const questionButtons = document.createElement("div");
       questionButtons.classList.add("question-buttons-container");
 
       const editQuestionButton = document.createElement("button");
       editQuestionButton.textContent = "질문 수정";
-      editQuestionButton.onclick = () => editQuestion(post.questionKey);
+      editQuestionButton.onclick = () => {
+        // 로그인 확인 없이 바로 페이지 이동
+        window.location.href = `writingEdit.html?id=${post.questionKey}`;
+      };
 
       const deleteQuestionButton = document.createElement("button");
       deleteQuestionButton.textContent = "질문 삭제";
@@ -86,9 +82,8 @@ document.addEventListener("DOMContentLoaded", () => {
       postDiv.appendChild(title);
       postDiv.appendChild(authorAndDateDiv);
       postDiv.appendChild(content);
-      postDiv.appendChild(questionButtons); // 질문 수정/삭제 버튼을 질문 컨테이너 내부로 이동
+      postDiv.appendChild(questionButtons);
 
-      // 지식 공유 & 답변 버튼 묶기
       const shareReplyContainer = document.createElement("div");
       shareReplyContainer.classList.add("share-reply-container");
 
@@ -96,16 +91,10 @@ document.addEventListener("DOMContentLoaded", () => {
       shareKnowledge.classList.add("share-knowledge");
       shareKnowledge.textContent = "당신의 지식을 공유해주세요";
 
-      // 나도 답변하기를 설명하는 div class
       const replyButton = document.createElement("button");
       replyButton.textContent = "나도 답변하기";
       replyButton.classList.add("reply-button");
-
-      // 버튼 클릭 시 writing.html로 이동
-
       replyButton.onclick = () => {
-        const urlParams = new URLSearchParams(window.location.search);
-        const postId = urlParams.get("id"); // 현재 페이지의 id 값 가져오기
         if (postId) {
           window.location.href = `WritingAnswer.html?id=${postId}`;
         } else {
@@ -113,14 +102,9 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       };
 
-      //const replyButton = document.createElement("button");
-      //replyButton.textContent = "나도 답변하기";
-      //replyButton.classList.add("reply-button");
-
       shareReplyContainer.appendChild(shareKnowledge);
       shareReplyContainer.appendChild(replyButton);
 
-      // 댓글 영역
       const commentsContainer = document.createElement("div");
       commentsContainer.classList.add("comments-container");
 
@@ -156,6 +140,7 @@ document.addEventListener("DOMContentLoaded", () => {
           commentDiv.appendChild(dateSpan);
           commentDiv.appendChild(commentTextSpan);
           commentDiv.appendChild(deleteAnswerButton);
+
           commentsSection.appendChild(commentDiv);
         });
       } else {
@@ -164,7 +149,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
       commentsContainer.appendChild(commentsSection);
 
-      // 요소 추가 순서
       postContainer.appendChild(categoryContainer);
       postContainer.appendChild(postDiv);
       postContainer.appendChild(shareReplyContainer);
@@ -175,19 +159,37 @@ document.addEventListener("DOMContentLoaded", () => {
       postContainer.innerHTML = "게시글을 불러오는 데 문제가 발생했습니다.";
     });
 
-  console.log(postId);
-
-  function editQuestion(questionKey) {
-    alert(`질문 수정 기능 - questionKey: ${questionKey}`);
-  }
-
   function deleteQuestion(questionKey) {
-    alert(`질문 삭제 기능 - questionKey: ${questionKey}`);
+    if (!confirm("정말 이 질문을 삭제하시겠습니까?")) return;
+
+    fetch(`${API_URL}/api/question/{questionKey}`, {
+      method: "DELETE",
+    })
+      .then((response) => {
+        if (!response.ok) throw new Error("질문 삭제 실패");
+        alert("질문이 삭제되었습니다.");
+        window.location.href = "question.html";
+      })
+      .catch((error) => {
+        console.error("질문 삭제 중 오류:", error.message);
+        alert("질문 삭제에 실패했습니다.");
+      });
   }
 
   function deleteAnswer(questionKey, answerKey) {
-    alert(
-      `답변 삭제 기능 - questionKey: ${questionKey}, answerKey: ${answerKey}`
-    );
+    if (!confirm("정말 이 답변을 삭제하시겠습니까?")) return;
+
+    fetch(`${API_URL}/api/question/{questionKey}/answer/{answerKey}`, {
+      method: "DELETE",
+    })
+      .then((response) => {
+        if (!response.ok) throw new Error("답변 삭제 실패");
+        alert("답변이 삭제되었습니다.");
+        location.reload();
+      })
+      .catch((error) => {
+        console.error("답변 삭제 중 오류:", error.message);
+        alert("답변 삭제에 실패했습니다.");
+      });
   }
 });
