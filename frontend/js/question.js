@@ -134,14 +134,17 @@ document.addEventListener("DOMContentLoaded", function () {
       });
   }
 
-  // 카테고리 필터링
+  // 카테고리별 필터링
   function filterByCategory(event) {
     const selectedCategory = event.target.dataset.category;
-    const filtered =
-      selectedCategory === "all"
-        ? allQuestions
-        : allQuestions.filter((q) => q.categoryKey === selectedCategory);
-    renderPaginatedQuestions(filtered, 1);
+    document.querySelectorAll(".question").forEach((question) => {
+      const questionCategory = question.getAttribute("data-category");
+      if (selectedCategory === "8" || questionCategory === selectedCategory) {
+        question.style.display = "block";
+      } else {
+        question.style.display = "none";
+      }
+    });
   }
 
   // 이벤트 등록

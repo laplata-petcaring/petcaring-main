@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>질문 수정</title>
+    <link href="/frontend/css/reset.css" rel="stylesheet" />
+    <link href="/frontend/css/header.css" rel="stylesheet" />
+    <style>
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        height: 100vh;
+        margin: 0;
+      }
+      .category.selected {
+        font-weight: bold;
+        color: navy;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <div class="menu">
+        <div class="click">
+          <div class="logo">
+            <a href="/frontend/html/main/main.html">
+              <img src="/backend/src/main/resources/static/img/logo.png" />
+            </a>
+          </div>
+          <div class="menus">
+            <li>
+              <a href="/frontend/html/QA/question.html" class="inform"
+                ><span>Q&A</span></a
+              >
+            </li>
+            <li>
+              <a href="/frontend/html/chat/chatbot.html" class="shop"
+                ><span>챗봇 뭉치</span></a
+              >
+            </li>
+            <li>
+              <a href="/frontend/html/vote/vote.html" class="map"
+                ><span>펫트래블</span></a
+              >
+            </li>
+            <li>
+              <a href="/frontend/html/mypage/mypage.html" class="mypage"
+                ><span>마이페이지</span></a
+              >
+            </li>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ws-container">
+      <div class="category-container">
+        <p class="category-title">카테고리를 선택해주세요.</p>
+        <div class="categories">
+          <span class="category" data-id="1">질병</span>
+          <span class="category" data-id="2">치료</span>
+          <span class="category" data-id="3">의약품</span>
+          <span class="category" data-id="4">건강</span>
+          <span class="category" data-id="5">음식</span>
+          <span class="category" data-id="6">여행</span>
+          <span class="category" data-id="7">생활</span>
+        </div>
+      </div>
+      <div class="input-container">
+        <input type="text" id="titleInput" placeholder="제목을 입력하세요." />
+      </div>
+      <div class="input-container">
+        <textarea
+          id="contentTextarea"
+          placeholder="내용을 입력하세요."
+        ></textarea>
+      </div>
+      <div class="button-container">
+        <button class="button">
+          질문 수정
+          <img src="/backend/src/main/resources/static/img/pencle.png" />
+        </button>
+      </div>
+    </div>
+
+    <script src="/frontend/js/writingEdit.js"></script>
+  </body>
+</html>
