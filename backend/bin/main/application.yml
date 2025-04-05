@@ -37,19 +37,21 @@ logging:
         security: DEBUG
         jdbc: DEBUG
 management:
-  server:
-    port: 8080
   endpoints:
     web:
       exposure:
         include: "*"
+  endpoint:
+    mappings:
+  security:
+    enabled: false
 server:
   servlet:
     session:
       timeout: 60m
   tomcat:
     keep-alive-timeout: 60m
-    basedir: /tmp/tomcat
+    basedir: C:/tmp/tomcat
 google:
   gemini:
     api-url: https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent

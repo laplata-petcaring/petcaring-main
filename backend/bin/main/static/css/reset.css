@@ -34,7 +34,7 @@
   font-style: normal;
   font-weight: 700;
   src: url("../fonts/noto-sans-kr-v36-korean-700.woff2") format("woff2");
-    /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+  /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
 }
 
 a {
@@ -561,6 +561,11 @@ img {
 }
 
 /* 개인 질문글 조회 */
+.answer {
+  width: 900px;
+  margin: 0 auto;
+  margin-top: 150px;
+}
 
 .answer * {
   margin: 0;
@@ -572,11 +577,23 @@ img {
 /*개인 질문글 조회 - 카테고리 */
 .answer .category {
   color: #0d0e3f; /* 카테고리 전체 텍스트를 빨간색으로 */
+  font-weight: 300;
+  font-size: 1.5em;
+  margin-bottom: 30px;
+
+  display: inline-block;
+}
+.answer .category-container {
+  display: inline-block;
+  margin-left: 10px;
+}
+.answer .hello-message {
+  color: #0d0e3f;
   font-weight: 900;
   font-size: 1.5em;
   margin-bottom: 30px;
+  display: inline-block;
 }
-
 .answer .category-value {
   color: #0d0e3f; /* 카테고리 값만 노란색으로 */
   font-weight: 400;
@@ -660,7 +677,7 @@ img {
   padding: 30px;
   margin-bottom: 15px;
   border-radius: 8px;
-  background-color: #ffffff;
+  background-color: hsl(0, 0%, 96%);
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /*연한 그림자*/
 }
 
@@ -691,18 +708,18 @@ img {
 
 /* 작성자와 작성일을 가로로 배치 / 가로로 정렬 왼쪽 세로 정렬 및 간격
 .answer .author-and-date {
-  display: flex; 
-  justify-content: flex-start; /* 왼쪽 정렬 
-  align-items: center; /* 세로 정렬 
-  gap: 10px; /* 간격 
+  display: flex;
+  justify-content: flex-start; /* 왼쪽 정렬
+  align-items: center; /* 세로 정렬
+  gap: 10px; /* 간격
 }
 
-/* 댓글 작성자와 날짜를 가로로 배치 
+/* 댓글 작성자와 날짜를 가로로 배치
 .answer .comment-header {
-  display: flex; /* 가로로 정렬 
-  justify-content: flex-start; /* 왼쪽 정렬 
-  align-items: center; /* 세로 정렬 
-  gap: 10px; /* 간격 
+  display: flex; /* 가로로 정렬
+  justify-content: flex-start; /* 왼쪽 정렬
+  align-items: center; /* 세로 정렬
+  gap: 10px; /* 간격
 }*/
 
 @media (max-width: 768px) {
@@ -725,6 +742,13 @@ img {
   .answer .comment span {
     font-size: 0.9rem;
   }
+}
+
+.answer .more {
+  font-weight: 300;
+  color: #0d0e3f;
+  margin-bottom: 80px;
+  margin-top: 20px;
 }
 
 /* 질문등록하는 css입니다 writing.html에 대한 css */
@@ -849,7 +873,7 @@ img {
 
 .ququ .question {
   background: white;
-  padding: 15px;
+  padding: 20px;
   border-radius: 10px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   margin-bottom: 15px;
@@ -918,4 +942,195 @@ img {
 .ququ .button img {
   width: 20px;
   height: 20px;
+}
+
+/*qusetion 텍스트 색깔 및 아이콘 크기 조정에 관한 코드 */
+
+.ququ .question-title {
+  color: #0d023f;
+  font-weight: 700;
+}
+
+.ququ .answer-content {
+  color: #0d023f;
+}
+
+.ququ .source {
+  color: #6da9df;
+}
+.ququ .pagination {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+.ququ .icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  vertical-align: middle;
+  margin-left: 4px;
+  margin-right: 8px;
+}
+
+.ququ .pagination button {
+  margin: 0 5px;
+  padding: 6px 10px;
+  border: none;
+  background-color: #eee;
+  cursor: pointer;
+  border-radius: 5px;
+  margin-bottom: 25px;
+}
+
+.ququ .pagination button.active {
+  background-color: #6da9df;
+  color: white;
+}
+
+.ququ .pagination button.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+  cursor: default;
+}
+
+/*my page에 관한 css입니다 .mypage로 시작함*/
+.mypage body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f9f9f9;
+  color: #0d0e3f; /* 전체 글씨 색상 */
+}
+
+.mypage header {
+  background-color: #fff;
+  padding: 20px;
+  text-align: center;
+  border-bottom: 2px solid #ddd;
+}
+
+.mypage nav ul {
+  list-style: none;
+  padding: 0;
+}
+
+.mypage nav ul li {
+  display: inline;
+  margin: 0 15px;
+}
+
+.mypage .mypage-container {
+  max-width: 700px;
+  margin: 150px auto 30px; /* 상단 마진 50px */
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+/* 프로필 영역 */
+.mypage .profile-section {
+  display: flex;
+  align-items: center;
+  justify-content: left;
+  gap: 20px; /* 요소 간 간격 */
+  margin-bottom: 10px;
+  margin-top: 20px;
+  margin-left: 9px;
+}
+
+.mypage .profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.mypage .profile img {
+  width: 90px;
+  height: 90px;
+  border-radius: 10%;
+  margin: 10px 0;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
+}
+.mypage .profile-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.mypage .logout-btn {
+  padding: 5px 20px;
+  border: solid 1px #0d0e3f;
+  background-color: #ffffff;
+  color: #0d0e3f;
+  font-size: 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.mypage .logout-btn:hover {
+  background-color: #e6e6e6;
+}
+
+/* 탭 버튼 스타일 */
+.mypage .tab-section {
+  margin-top: 20px;
+  display: flex;
+  justify-content: left;
+  gap: 10px;
+}
+
+.mypage .tab-button {
+  padding: 10px 20px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  transition: 0.3s;
+  color: #0d0e3f; /* 버튼 텍스트 색상 */
+  background-color: #fff;
+}
+
+.mypage .tab-button.active {
+  background: #ffffff; /* 활성 탭 버튼 배경색 */
+  color: #0d0e3f;
+  border-bottom: #0d0e3f solid 1px;
+}
+
+/* 탭 콘텐츠 스타일 */
+.mypage .tab-content {
+  display: none;
+  margin-top: 20px;
+}
+
+.mypage .tab-content.active {
+  display: block;
+}
+
+/* 질문 & 답변 리스트 스타일 */
+.mypage #question-list,
+.mypage #answer-list {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+}
+
+.mypage #question-list li,
+.mypage #answer-list li {
+  background: white;
+  margin: 8px 0;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
+  text-align: left;
+  font-size: 16px;
+  color: #0d0e3f;
+}
+
+.mypage #question-list li:hover,
+.mypage #answer-list li:hover {
+  background: #f4f4f4;
 }
