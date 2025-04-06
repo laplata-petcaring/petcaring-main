@@ -23,7 +23,7 @@
                 <li><a href="/html/QA/question.html">Q&A</a></li>
                 <li><a href="/html/chat/chatbot.html">챗봇 뭉치</a></li>
                 <li><a href="/vote">펫트래블</a></li>
-                <li><a href="/html/mypage/mypage.html">마이페이지</a></li>
+                <li><a href="/html/mypage/mypage.html" id="my-page">마이페이지</a></li>
             </div>
         </div>
     </div>
@@ -76,6 +76,20 @@
                 window.location.href = "/html/QA/writing.html"; // 질문 작성 페이지로 이동
             }
         })
+        .catch(error => console.error("Error:", error));
+    });
+    document.getElementById("my-page").addEventListener("click", function() {
+    event.preventDefault();
+    fetch("/api/auth/check")
+    .then(response => response.json())
+    .then(data => {
+        if (!data.authenticated) {
+        alert("로그인이 필요합니다!");
+        window.location.href = "/users/login"; // 로그인 페이지로 이동
+    } else {
+        window.location.href = "/html/mypage/mypage.html"; // 질문 작성 페이지로 이동
+    }
+    })
         .catch(error => console.error("Error:", error));
     });
 </script>
