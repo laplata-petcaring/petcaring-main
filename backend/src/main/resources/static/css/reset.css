@@ -43,14 +43,15 @@ a {
 
 #wrap {
   font-family: "Noto Sans KR";
-  width: 1200px;
-  margin: 0px auto;
+  width: 100vw;
+  height: 100vh;
+  margin: 0px 0px;
 }
 
 .first_wrapper {
   background-color: white;
-  margin-top: 270px;
-  height: 300px;
+  margin-top: 71px;
+  height: 100vh;
 }
 
 .title {
