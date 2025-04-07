@@ -115,5 +115,5 @@ jobs:
             cp /etc/petcaring/application.yml backend/src/main/resources/application.yml
             chmod +x backend/gradlew
             cd backend
-            ./gradlew :backend:clean :backend:build
+            ./gradlew clean build
             sudo systemctl restart petcaring
