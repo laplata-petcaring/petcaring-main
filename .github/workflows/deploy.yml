@@ -84,9 +84,6 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-gradle-
 
-      - name: Copy application.yml
-        run: cp /etc/petcaring/application.yml backend/src/main/resources/application.yml
-
       - name: Build with Gradle
         working-directory: backend
         run: ./gradlew build
