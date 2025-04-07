@@ -1,6 +1,96 @@
 <!DOCTYPE html>
 <html lang="en">
 
+<style>
+/* 슬라이드 영역: 맥북 화면 위치에 맞게 조정 */
+.screen-slider {
+  position: absolute;
+  top: 100px;
+  left: 80px;
+  width: 700px;
+  height: 520px;
+  overflow: hidden;
+  border-radius: 20px;
+  z-index: 1; /* 아래로 보내기 */
+      justify-content: center;
+
+}
+
+
+.slide {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+  object-fit: cover;
+}
+
+.slide.active {
+  opacity: 1;
+}
+
+.mockup-container {
+  display: flex;
+  justify-content: center; /* 가로 가운데 정렬 */
+  align-items: center;     /* 세로 가운데 정렬 (필요한 경우) */
+  position: relative;
+  width: 100%;
+  max-width: 3840px;
+  margin: 0 auto;
+}
+
+.screen-slider {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  top: 235px;
+  left: 50%;
+  transform: translateX(-50%); /* 정확한 가운데 위치 */
+  width: 3460px;
+  height: 780px;
+  z-index: 1;
+  overflow: hidden;
+}
+.mockup-container {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* 맥북 이미지 */
+.mockup-img {
+  width: 100%;
+  height: auto;
+  z-index: 2;
+  position: relative;
+  pointer-events: none;
+}
+
+/* 슬라이드 이미지 위치 */
+.screen-slider {
+  position: absolute;
+  top: 93px;       /* 맥북 화면의 위치에 따라 조정 (대략 중앙) */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 831px;
+  height: 557px;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* 슬라이드 이미지 스타일 */
+.screen-slider img {
+  width: 100%;
+  object-fit: contain;
+}
+
+</style>
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -102,9 +192,15 @@
       <h1 class="fourth_text">✓ 펫케어링<strong> 전담 전문가가</strong> 알려드려요</h1>
       <h2 class="fourth_sub">놓치면 아쉬울 반려동물 상식부터 <br>검색 한 번으로 건강 상태까지 알아가요<br><br></h2>
         
-      <div class="imgwrap">
-        <img src="img/question.png" alt="question">
-      </div>
+      <div class="mockup-container">
+        <img src="/backend/src/main/resources/static/img/pcmockupshadow.png" alt="MacBook Mockup" class="mockup-img">
+        <div class="screen-slider">
+          <img id="scrollable-image" src="/backend/src/main/resources/static/img/qanda-0.png" class="slide active">
+          <img src="/backend/src/main/resources/static/img/qanda-1.png" class="slide">
+          <img src="/backend/src/main/resources/static/img/qanda-2.png" class="slide">
+        </div>
+      </div>  
+
     </div>
     <div class="fifth_wrapper">
 
@@ -112,42 +208,41 @@
       <h1 class="fifth_text">✓ 음식 입력 하나만으로<strong> 믿고 먹이세요</strong></h1>
       <h2 class="fifth_sub">농림축산식품부의 데이터를 바탕으로<br>엄선한 답변만 제공해드려요<br><br></h2>
        
-      <div class="imgwrap">
-      <img src="img/shop.png" alt="shop">
-    </div>
+      <div class="mockup-container">
+        <img src="/backend/src/main/resources/static/img/pcmockupshadow.png" alt="MacBook Mockup" class="mockup-img">
+        <div class="screen-slider">
+          <img id="scrollable-image" src="/backend/src/main/resources/static/img/chatbot-0.png" class="slide active">
+          <img src="/backend/src/main/resources/static/img/chatbot-1.png" class="slide">
+          <img src="/backend/src/main/resources/static/img/chatbot-2.png" class="slide">
+        </div>
+      </div>  
+      
     </div>
     <div class="six_wrapper">
       <h3 class="six_mini">장소 추천</h3>
       <h1 class="six_text">✓ 반려동물과 <strong>함께하는 여행</strong></h1>
       <h2 class="six_sub">우리집 반려동물과 어디로 떠나면 좋을지 추천해드려요</h2>
-       
-      <div class="commu__box"><img src="img/commu.png" alt="commu"></div>
+      
+      <div class="mockup-container">
+        <img src="/backend/src/main/resources/static/img/pcmockupshadow.png" alt="MacBook Mockup" class="mockup-img">
+        <div class="screen-slider">
+          <img id="scrollable-image" src="/backend/src/main/resources/static/img/vote-0.png" class="slide active">
+          <img src="/backend/src/main/resources/static/img/vote-1.png" class="slide">
+          <img src="/backend/src/main/resources/static/img/vote-2.png" class="slide">
+        </div>
+      </div>  
       
     </div>
 
-    <div class="seven_wrapper">
-      <h3 class="seven_mini">안심 구매</h3>
-      <h1 class="seven_text">✓ 반려동물과 <strong>함께하는 여행</strong></h1>
-      <h2 class="seven_sub">우리집 반려동물과 어디로 떠나고 싶으세요?</h2>
-      
-      <div class="imgwrap">
-        <img src="img/map.png">
-      </div>
-    </div>
-
-    
-
-    
 </div>
     <footer>
-      
       <div class="eight_wrapper">
         <h1 class="eight__first">
           반려동물과 함께하는 매일매일
         </h1>
         <div class="eight__second"><strong>유익한 정보로</strong> 알차게 채우세요</div>
         <div class="eight__third">
-          <button onclick="window.location.href='/login.html'">시작하기</button>
+          <button onclick="window.location.href='/frontend/html/QA/question.html'">시작하기</button>
         </div>
 
       </div>
@@ -166,4 +261,24 @@
     </footer>
 </div>
 </body>
+<script>
+ setInterval(() => {
+  // 모든 슬라이더 컨테이너를 찾음
+  const allSliders = document.querySelectorAll('.screen-slider');
+
+  allSliders.forEach(slider => {
+    const slides = slider.querySelectorAll('.slide');
+    let currentIndex = Array.from(slides).findIndex(slide => slide.classList.contains('active'));
+
+    // 현재 active 제거
+    slides[currentIndex].classList.remove('active');
+
+    // 다음 인덱스로 이동
+    const nextIndex = (currentIndex + 1) % slides.length;
+    slides[nextIndex].classList.add('active');
+  });
+}, 3000);
+
+
+</script>
 </html>

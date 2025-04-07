@@ -31,7 +31,7 @@ window.onload = function () {
         });
       })
       .catch((err) => {
-        console.error("❌ 질문 불러오기 실패:", err);
+        console.error("질문 불러오기 실패:", err);
         alert("질문 정보를 불러오는 데 문제가 발생했어요.");
       });
   }
@@ -73,7 +73,7 @@ window.onload = function () {
         window.location.href = `/frontend/html/QA/question.html`;
       })
       .catch((err) => {
-        console.error("❌ 수정 중 에러:", err);
+        console.error("수정 중 에러:", err);
         alert("질문 수정에 실패했어요. 다시 시도해 주세요.");
       });
   });
