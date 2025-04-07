@@ -116,4 +116,5 @@ jobs:
             chmod +x backend/gradlew
             cd backend
             ./gradlew clean build
-            sudo systemctl restart petcaring
+            sudo fuser -k -n tcp 8080 || echo "Port 8080 not in use"
+            nohup java -jar build/libs/*SNAPSHOT.jar > ./output.log 2>&1 &
