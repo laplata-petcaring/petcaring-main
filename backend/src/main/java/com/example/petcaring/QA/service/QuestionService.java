@@ -109,6 +109,7 @@ public class QuestionService {
         // 현재 인증된 사용자 가져오기
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         System.out.println("인증된 사용자: " + authentication.getName());
+        System.out.println("권한들: " + authentication.getAuthorities());
         // 사용자가 인증되지 않았거나, 익명 사용자이면 로그인 예외 발생
         if (authentication == null || !authentication.isAuthenticated() || authentication.getPrincipal().equals("anonymousUser")) {
             throw new UnauthorizedException("로그인이 필요합니다.");
@@ -125,7 +126,12 @@ public class QuestionService {
         Question post = question.get();
         // 게시글 작성자와 현재 로그인한 사용자가 같은지 확인
         if (!post.getName().equals(userId)) {
-            throw new UnauthorizedException("본인이 작성한 게시글만 삭제할 수 있습니다.");
+            boolean isAdmin = userDetails.getAuthorities().stream()
+                    .anyMatch(auth -> auth.getAuthority().equals("ROLE_ADMIN"));
+
+            if (!isAdmin) {
+                throw new UnauthorizedException("본인이 작성한 게시글만 삭제할 수 있습니다.");
+            }
         }
         questionRepository.deleteByQuestionKeyAndName(questionKey, userId);
     }

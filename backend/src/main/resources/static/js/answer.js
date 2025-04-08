@@ -75,8 +75,28 @@ document.addEventListener("DOMContentLoaded", () => {
             const editQuestionButton = document.createElement("button");
             editQuestionButton.textContent = "질문 수정";
             editQuestionButton.onclick = () => {
-                // 로그인 확인 없이 바로 페이지 이동
-                window.location.href = `/html/QA/writingEdit.html?id=${post.questionKey}`;
+                fetch("/api/auth/status")
+                    .then(response => response.json())
+                    .then(data => {
+                        if (!data.authenticated) {
+                            alert("로그인이 필요합니다!");
+                            window.location.href = "/users/login"; // 로그인 페이지로 이동
+                        } else {
+                            const roles = data.roles || [];
+                            if (roles.includes("ADMIN")) {
+                                const postId = urlParams.get("id"); // 현재 페이지의 id 값 가져오기
+                                if (postId) {
+                                    window.location.href = `/html/QA/writingEdit.html?id=${post.questionKey}`;
+                                } else {
+                                    alert("질문 ID를 찾을 수 없습니다.");
+                                }
+                            }else {
+                                alert("권한이 없습니다.");
+                                window.history.back(); // 이전 페이지로 돌아감
+                            }
+                        }
+                    })
+                    .catch(error => console.error("Error:", error));
             };
             const deleteQuestionButton = document.createElement("button");
             deleteQuestionButton.textContent = "질문 삭제";
@@ -167,8 +187,28 @@ document.addEventListener("DOMContentLoaded", () => {
                     const deleteAnswerButton = document.createElement("button");
                     deleteAnswerButton.textContent = "답변 삭제";
                     deleteAnswerButton.onclick = () =>
-                        deleteAnswer(post.questionKey, answer.answerKey);
-
+                        fetch("/api/auth/status")
+                            .then(response => response.json())
+                            .then(data => {
+                                if (!data.authenticated) {
+                                    alert("로그인이 필요합니다!");
+                                    window.location.href = "/users/login"; // 로그인 페이지로 이동
+                                } else {
+                                    const roles = data.roles || [];
+                                    if (roles.includes("ADMIN")) {
+                                        const postId = urlParams.get("id"); // 현재 페이지의 id 값 가져오기
+                                        if (postId) {
+                                            deleteAnswer(post.questionKey, answer.answerKey);
+                                        } else {
+                                            alert("답변 ID를 찾을 수 없습니다.");
+                                        }
+                                    }else {
+                                        alert("권한이 없습니다.");
+                                        window.history.back(); // 이전 페이지로 돌아감
+                                    }
+                                }
+                            })
+                            .catch(error => console.error("Error:", error));
                     commentDiv.appendChild(commenterSpan);
                     commentDiv.appendChild(dateSpan);
                     commentDiv.appendChild(commentTextSpan);
@@ -194,27 +234,36 @@ document.addEventListener("DOMContentLoaded", () => {
 
     console.log(postId);
 
+
     function deleteQuestion(questionKey) {
         if (!confirm("정말 이 질문을 삭제하시겠습니까?")) return;
 
-        fetch(`/api/question/{questionKey}`, {
+        fetch(`/api/question/${questionKey}`, {
             method: "DELETE",
+            credentials: "include"
         })
-            .then((response) => {
-                if (!response.ok) throw new Error("질문 삭제 실패");
+        .then(response => {
+            if (!response.ok) throw new Error("서버 오류"); // 4xx, 5xx 처리
+            return response.json(); // JSON 본문 파싱
+        })
+        .then(data => {
+            if (data.success) {
                 alert("질문이 삭제되었습니다.");
-                window.location.href = "question.html";
-            })
-            .catch((error) => {
-                console.error("질문 삭제 중 오류:", error.message);
-                alert("질문 삭제에 실패했습니다.");
-            });
+                window.location.href = "/html/QA/question.html";
+            } else {
+                alert("질문 삭제에 실패했습니다."); // success: false인 경우
+            }
+        })
+        .catch(error => {
+            console.error("질문 삭제 중 오류:", error.message);
+            alert("질문 삭제에 실패했습니다: " + error.message);
+        });
     }
 
     function deleteAnswer(questionKey, answerKey) {
         if (!confirm("정말 이 답변을 삭제하시겠습니까?")) return;
 
-        fetch(`/api/question/{questionKey}/answer/{answerKey}`, {
+        fetch(`/api/question/${questionKey}/answer/${answerKey}`, {
             method: "DELETE",
         })
             .then((response) => {

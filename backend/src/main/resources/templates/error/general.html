@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+    <title>Error</title>
 </head>
 <body>
-$END$
+<h1>문제가 발생했습니다.</h1>
+<p th:text="${message}">에러 메시지</p>
 </body>
 </html>
