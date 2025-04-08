@@ -55,8 +55,8 @@ a:focus {
     top: 0;
     left: 0;
     width: 100%;
-    background-color: rgb(247, 247, 253);
-    box-shadow: 0 0 3px rgb(247, 247, 253);
+    background-color: #fff;
+    box-shadow: 0 0 3px rgb(202, 202, 202);
     align-items: center;
     justify-content: space-between;
     padding-left: 16px;
@@ -65,6 +65,7 @@ a:focus {
     margin-right: auto;
     min-width: 1172px;
     height: 70px;
+    z-index: 500;
 }
 .click {
     display: flex;
