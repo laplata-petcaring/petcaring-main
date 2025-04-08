@@ -22,7 +22,7 @@ public class SearchController {
         this.searchService = searchService;
     }
     @GetMapping("/api/questions/keyword")
-    public ResponseEntity<?> search(@RequestParam String keyword, @PageableDefault(page = 0, size = 10, sort = "modifiedAt", direction = Sort.Direction.DESC)Pageable pageable){
+    public ResponseEntity<?> search(@RequestParam String keyword, @PageableDefault(page = 0, size = 5, sort = "modifiedAt", direction = Sort.Direction.DESC)Pageable pageable){
         //System.out.println("디코딩된 키워드: " + searchKeyword);
 
         Page<Question> page = searchService.findByTitleContaining(keyword, pageable);

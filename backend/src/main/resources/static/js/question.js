@@ -42,7 +42,7 @@ document.addEventListener("DOMContentLoaded", function () {
             const qEl = document.createElement("div");
             qEl.classList.add("question");
 
-            const answerList = q.answers || [];
+            const answerList = q.answerList || [];
             const hasAnswer = answerList.length > 0;
             const answerContent = hasAnswer ? answerList[0].content : "답변 대기 중";
             const answerUser = hasAnswer ? answerList[0].userId : "없음";
