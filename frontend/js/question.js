@@ -21,18 +21,25 @@ document.addEventListener("DOMContentLoaded", function () {
         keyword
       )}&page=${page}&size=${pageSize}`;
     } else if (category !== "8") {
-      endpoint = `${BASE_URL}/questions/category?category=${category}&page=${page}&size=${pageSize}`;
+      endpoint = `${BASE_URL}/questions/category/${category}?&page=${page}`; //`${BASE_URL}/questions/category?category=${category}&page=${page}&size=${pageSize}`;
     } else {
       endpoint = `${BASE_URL}/question?page=${page}&size=${pageSize}`;
     }
+    // 콘솔 출력 추가
+    console.log("📡 요청 URL:", endpoint);
+    console.log("🔍 현재 검색어:", keyword);
+    console.log("📂 현재 카테고리:", category);
+    console.log("📄 현재 페이지:", page);
 
     fetch(endpoint)
       .then((response) => {
-        if (!response.ok)
-          throw new Error(`HTTP 오류! 상태 코드: ${response.status}`);
+        if (!response.ok) {
+          throw new Error("서버 응답이 실패했습니다");
+        }
         return response.json();
       })
       .then((data) => {
+        console.log("✅ API 응답 데이터:", data);
         const questions = data.content || data.question || [];
         totalPages = data.totalPages || 1;
         currentPage = data.pageable?.pageNumber || page;
@@ -40,16 +47,14 @@ document.addEventListener("DOMContentLoaded", function () {
         renderPagination();
       })
       .catch((error) => {
-        console.error("질문을 가져오는 중 오류 발생:", error);
-        questionsContainer.innerHTML =
-          "<p>질문을 불러오는 데 문제가 발생했습니다.</p>";
+        console.error("❌ 질문을 가져오는 중 오류 발생:", error);
       });
   }
 
   function renderQuestions(questions) {
     questionsContainer.innerHTML = "";
 
-    questions.forEach((q) => {
+    questions.forEach((q, index) => {
       const qEl = document.createElement("div");
       qEl.classList.add("question");
 
@@ -65,12 +70,15 @@ document.addEventListener("DOMContentLoaded", function () {
         <p class="answer-content">${answerContent}</p> 
       `;
 
-      qEl.setAttribute("data-category", q.categoryKey);
+      qEl.setAttribute("data-category", q.currentCategoryKey);
       qEl.addEventListener("click", () => {
         window.location.href = `/frontend/html/QA/answer.html?id=${q.questionKey}`;
       });
 
       questionsContainer.appendChild(qEl);
+
+      // 콘솔로 질문 항목 확인
+      console.log(`📝 질문 ${index + 1}:`, q);
     });
   }
 
@@ -94,9 +102,17 @@ document.addEventListener("DOMContentLoaded", function () {
       const pageBtn = document.createElement("button");
       pageBtn.textContent = i + 1;
       if (i === currentPage) pageBtn.classList.add("active");
-      pageBtn.addEventListener("click", () =>
-        fetchAndRenderQuestions(i, currentSearchKeyword, currentCategoryKey)
-      );
+
+      (function (pageNumber) {
+        pageBtn.addEventListener("click", () =>
+          fetchAndRenderQuestions(
+            pageNumber,
+            currentSearchKeyword,
+            currentCategoryKey
+          )
+        );
+      })(i);
+
       pagination.appendChild(pageBtn);
     }
 
@@ -115,6 +131,12 @@ document.addEventListener("DOMContentLoaded", function () {
     const oldPagination = document.querySelector(".pagination");
     if (oldPagination) oldPagination.remove();
     questionsContainer.appendChild(pagination);
+
+    // 콘솔로 페이지네이션 상태 확인
+    console.log("📌 페이지네이션 렌더링 완료:", {
+      currentPage,
+      totalPages,
+    });
   }
 
   function fetchSearchResults() {

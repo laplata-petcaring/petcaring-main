@@ -58,6 +58,8 @@ document.addEventListener("DOMContentLoaded", () => {
                     responseText += `\n- 지방: ${nutrient.fat}g`;
                     responseText += `\n- 탄수화물: ${nutrient.carbohydrate}g`;
                     responseText += `\n- 식이섬유: ${nutrient.dietary_fiber}g`;
+                    responseText +=
+                        "\n\n영양성분표의 출처: 농촌진흥청 국립농업과학원의 데이터";
                 });
             }
 
