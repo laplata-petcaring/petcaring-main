@@ -148,7 +148,7 @@ a {
 
 .fourth_wrapper {
   background: #f7f7fd; /* 새로운 배경 색 */
-  height: 1530px;
+  height: 1150px;
   padding-top: 80px;
   margin-top: 80px;
 }
@@ -200,7 +200,7 @@ a {
 /* 알아볼 필요 없이이 믿고 구매하세요! */
 .fifth_wrapper {
   background: #ffffff;
-  height: 890px;
+  height: 1090px;
   padding-top: 80px;
   margin-top: 80px;
   text-align: right;
@@ -262,7 +262,7 @@ a {
 /*견주, 집사들의 커뮤니티가 궁금해요*/
 .six_wrapper {
   background: #f7f7fd;
-  height: 1000px;
+  height: 1090px;
   padding-top: 80px;
   margin-top: 80px;
 }
@@ -1134,4 +1134,86 @@ img {
 .mypage #question-list li:hover,
 .mypage #answer-list li:hover {
   background: #f4f4f4;
+}
+
+/*메인페이지 main.html의 mockup PC에 관한 css입니다 */
+
+/* 슬라이드 영역: 맥북 화면 위치에 맞게 조정 */
+.onthemain.screen-slider {
+  position: absolute;
+  top: 100px;
+  left: 80px;
+  width: 700px;
+  height: 520px;
+  overflow: hidden;
+  border-radius: 20px;
+  z-index: 1; /* 아래로 보내기 */
+  justify-content: center;
+}
+
+.onthemain .slide {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+  object-fit: cover;
+}
+
+.onthemain .slide.active {
+  opacity: 1;
+}
+
+.onthemain .mockup-container {
+  display: flex;
+  justify-content: center; /* 가로 가운데 정렬 */
+  align-items: center; /* 세로 가운데 정렬 (필요한 경우) */
+  position: relative;
+  width: 100%;
+  max-width: 3840px;
+  margin: 0 auto;
+}
+
+.onthemain.screen-slider {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  top: 235px;
+  left: 50%;
+  transform: translateX(-50%); /* 정확한 가운데 위치 */
+  width: 3460px;
+  height: 780px;
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* 맥북 이미지 */
+.onthemain .mockup-img {
+  width: 100%;
+  height: auto;
+  z-index: 2;
+  position: relative;
+  pointer-events: none;
+}
+
+/* 슬라이드 이미지 위치 */
+.onthemain .screen-slider {
+  position: absolute;
+  top: 93px; /* 맥북 화면의 위치에 따라 조정 (대략 중앙) */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 831px;
+  height: 557px;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* 슬라이드 이미지 스타일 */
+.onthemain .screen-slider img {
+  width: 100%;
+  object-fit: contain;
 }

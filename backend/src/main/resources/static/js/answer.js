@@ -100,18 +100,28 @@ document.addEventListener("DOMContentLoaded", () => {
             const replyButton = document.createElement("button");
             replyButton.textContent = "나도 답변하기";
             replyButton.classList.add("reply-button");
-
+            replyButton.id = "reply-button";
             // 버튼 클릭 시 writing.html로 이동
 
-            replyButton.onclick = () => {
-                const urlParams = new URLSearchParams(window.location.search);
-                const postId = urlParams.get("id"); // 현재 페이지의 id 값 가져오기
-                if (postId) {
-                    window.location.href = `writingAnswer.html?id=${postId}`;
-                } else {
-                    alert("질문 ID를 찾을 수 없습니다.");
-                }
-            };
+            replyButton.addEventListener("click", () => {
+                fetch("/api/auth/check")
+                    .then(response => response.json())
+                    .then(data => {
+                        if (!data.authenticated) {
+                            alert("로그인이 필요합니다!");
+                            window.location.href = "/users/login"; // 로그인 페이지로 이동
+                        } else {
+                            const urlParams = new URLSearchParams(window.location.search);
+                            const postId = urlParams.get("id"); // 현재 페이지의 id 값 가져오기
+                            if (postId) {
+                                window.location.href = `writingAnswer.html?id=${postId}`; // 답변 작성 페이지로 이동
+                            } else {
+                                alert("질문 ID를 찾을 수 없습니다.");
+                            }
+                        }
+                    })
+                    .catch(error => console.error("Error:", error));
+            });
 
             //const replyButton = document.createElement("button");
             //replyButton.textContent = "나도 답변하기";

@@ -57,10 +57,12 @@ document.addEventListener("DOMContentLoaded", () => {
     })
       .then((response) => response.json())
       .then((data) => {
+        console.log("Fetched data:", data);
         alert("답변이 성공적으로 등록되었습니다.");
-        window.location.href = `answer.html?id=${questionKey}`; // 답변 목록 페이지로 이동
+        window.location.href = `/html/QA/answer.html?id=${questionKey}`; // 답변 목록 페이지로 이동
       })
       .catch((error) => {
+        console.log("Fetched data:", error);
         console.error("답변 등록 중 오류 발생:", error);
         alert("답변 등록에 실패했습니다.");
       });
