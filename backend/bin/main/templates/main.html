@@ -8,6 +8,8 @@
   <title>pet caring 수정</title>
   <link href="/css/reset.css" rel="stylesheet">
   <link href="/css/header.css" rel="stylesheet">
+  <link href="/css/main.css" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.10.1/lottie.min.js"></script>
   <style>
     * {
       font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun gothic', 'Helvetica', 'Dotum', sans-serif;
@@ -38,7 +40,7 @@
             </a>
           </li>
           <li>
-            <a href="/html/mypage/mypage.html" title="마이페이지" class="mypage">
+            <a href="/html/mypage/mypage.html" title="마이페이지" class="mypage" id="my-page">
               <span class="mypage">마이페이지</span>
             </a>
           </li>
@@ -51,17 +53,18 @@
 
   <body>
   <div class="first_wrapper">
-    <h1 class="title">
-      내가 알고 싶은 반려동물 정보는?
-    </h1>
-    <div class="search_wrapper">
-      <div class="search">
-        <form class="header__form" onsubmit="return false;">
-          <input class="header__input--text" placeholder="밥을 잘 안먹어요">
-          <button class="header__input--button" onclick="alert('클릭!')"><img src="img/search.jpg"></button>
-        </form>
-      </div>
-    </div>
+    <div id="scene-container"></div>
+<!--    <h1 class="title">-->
+<!--      내가 알고 싶은 반려동물 정보는?-->
+<!--    </h1>-->
+<!--    <div class="search_wrapper">-->
+<!--      <div class="search">-->
+<!--        <form class="header__form" onsubmit="return false;">-->
+<!--          <input class="header__input&#45;&#45;text" placeholder="밥을 잘 안먹어요">-->
+<!--          <button class="header__input&#45;&#45;button" onclick="alert('클릭!')"><img src="img/search.jpg"></button>-->
+<!--        </form>-->
+<!--      </div>-->
+<!--    </div>-->
   </div>
 
   <div class="second_wrapper">
@@ -179,5 +182,31 @@
   </div>
 </footer>
 </div>
+<script>
+  document.getElementById("my-page").addEventListener("click", function() {
+    event.preventDefault();
+    fetch("/api/auth/check")
+            .then(response => response.json())
+            .then(data => {
+              if (!data.authenticated) {
+                alert("로그인이 필요합니다!");
+                window.location.href = "/users/login"; // 로그인 페이지로 이동
+              } else {
+                window.location.href = "/html/mypage/mypage.html"; // 질문 작성 페이지로 이동
+              }
+            })
+            .catch(error => console.error("Error:", error));
+  });
+</script>
+
+<script>
+  lottie.loadAnimation({
+    container: document.getElementById('scene-container'), // div ID
+    renderer: 'svg',
+    loop: true,
+    autoplay: true,
+    path: '/json/Home_Scene.json' // JSON 경로
+  });
+</script>
 </body>
 </html>
