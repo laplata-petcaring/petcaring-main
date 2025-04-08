@@ -162,7 +162,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function deleteQuestion(questionKey) {
     if (!confirm("정말 이 질문을 삭제하시겠습니까?")) return;
 
-    fetch(`${API_URL}/api/question/{questionKey}`, {
+    fetch(`${API_URL}/api/question/${questionKey}`, {
       method: "DELETE",
     })
       .then((response) => {
@@ -179,7 +179,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function deleteAnswer(questionKey, answerKey) {
     if (!confirm("정말 이 답변을 삭제하시겠습니까?")) return;
 
-    fetch(`${API_URL}/api/question/{questionKey}/answer/{answerKey}`, {
+    fetch(`${API_URL}/api/question/${questionKey}/answer/${answerKey}`, {
       method: "DELETE",
     })
       .then((response) => {
