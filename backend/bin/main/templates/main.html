@@ -66,7 +66,144 @@
 <!--      </div>-->
 <!--    </div>-->
   </div>
+  <div class="second_wrapper">
+    <h2 class="copy1">찾기 어려운 반려동물 정보를 쉽게 찾으세요.<br>복잡했던 반려동물 라이프 스타일을<br>펫케어링에서 간편하게 바꿔보세요.</h2>
+  </div>
 
+  <div class="third_wrapper">
+    <div class="first_square">
+      <div class="square">
+        <div class="square1">
+          <img src="/img/icon_message.png">
+          <h4 class="small_title">질문</h4>
+          <h1 class="service_name">펫케어링</h1>
+          <h3 class="service_inform">전문가가 직접 답변하는<br>안전한 반려동물 정보</h3>
+        </div>
+      </div>
+      <div class="square">
+        <div class="square2">
+          <img src="/img/icon_shop.png">
+          <h4 class="small_title">챗봇</h4>
+          <h1 class="service_name">뭉치</h1>
+          <h3 class="service_inform">반려동물에게 적절한 음식인지 답해주는<br>
+            펫케어링 AI 챗봇</h3>
+        </div>
+      </div>
+      <div class="second_square">
+        <div class="square">
+          <div class="square3">
+            <img src="/img/icon_commu.png">
+            <h4 class="small_title">개인</h4>
+            <h1 class="service_name">마이페이지</h1>
+            <h3 class="service_inform">작성글, 회원정보 수정 등<br>
+              개인정보를 간편하게<br>
+              관리</h3>
+          </div>
+        </div>
+        <div class="square">
+          <div class="square4">
+            <img src="/img/icon_map.png">
+            <h4 class="small_title">여행</h4>
+            <h1 class="service_name">펫트래블</h1>
+            <h3 class="service_inform">투표 한 번으로<br>
+              반려동물과 갈 말한<br>
+              오늘의 추천 장소 알아보기</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="fourth_wrapper">
+    <h3 class="fourth_mini">믿을 수 있는 정보</h3>
+    <h1 class="fourth_text">✓ 펫케어링<strong> 전담 전문가가</strong> 알려드려요</h1>
+    <h2 class="fourth_sub">놓치면 아쉬울 반려동물 상식부터 <br>검색 한 번으로 건강 상태까지 알아가요<br><br></h2>
+
+    <div class="mockup-container">
+      <img src="/img/pcmockupshadow.png" alt="MacBook Mockup" class="mockup-img">
+      <div class="screen-slider">
+        <img id="scrollable-image" src="/img/qanda-0.png" class="slide active">
+        <img src="/img/qanda-1.png" class="slide">
+        <img src="/img/qanda-2.png" class="slide">
+      </div>
+    </div>
+
+  </div>
+  <div class="fifth_wrapper">
+
+    <h3 class="fifth_mini">안심 생식</h3>
+    <h1 class="fifth_text">✓ 음식 입력 하나만으로<strong> 믿고 먹이세요</strong></h1>
+    <h2 class="fifth_sub">농림축산식품부의 데이터를 바탕으로<br>엄선한 답변만 제공해드려요<br><br></h2>
+
+    <div class="mockup-container">
+      <img src="/img/pcmockupshadow.png" alt="MacBook Mockup" class="mockup-img">
+      <div class="screen-slider">
+        <img id="scrollable-image" src="/img/chatbot-0.png" class="slide active">
+        <img src="/img/chatbot-1.png" class="slide">
+        <img src="/img/chatbot-2.png" class="slide">
+      </div>
+    </div>
+
+  </div>
+  <div class="six_wrapper">
+    <h3 class="six_mini">장소 추천</h3>
+    <h1 class="six_text">✓ 반려동물과 <strong>함께하는 여행</strong></h1>
+    <h2 class="six_sub">우리집 반려동물과 어디로 떠나면 좋을지 추천해드려요</h2>
+
+    <div class="mockup-container">
+      <img src="/img/pcmockupshadow.png" alt="MacBook Mockup" class="mockup-img">
+      <div class="screen-slider">
+        <img id="scrollable-image" src="/img/vote-0.png" class="slide active">
+        <img src="/img/vote-1.png" class="slide">
+        <img src="/img/vote-2.png" class="slide">
+      </div>
+    </div>
+
+  </div>
+
+</div>
+<footer>
+  <div class="eight_wrapper">
+    <h1 class="eight__first">
+      반려동물과 함께하는 매일매일
+    </h1>
+    <div class="eight__second"><strong>유익한 정보로</strong> 알차게 채우세요</div>
+    <div class="eight__third">
+      <button onclick="window.location.href='/frontend/html/QA/question.html'">시작하기</button>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <h4 class="left">
+      La plata<br>
+      서울시 동작구 상도로 369(상도동, 숭실대학교)<br>
+      Copyright by La plata. All Rights Reserved.
+    </h4>
+    <h4 class="Rights">
+      <br>제안하기<br>
+      개인정보 취급방침
+    </h4>
+  </div>
+</footer>
+</div>
+<script>
+  setInterval(() => {
+    // 모든 슬라이더 컨테이너를 찾음
+    const allSliders = document.querySelectorAll('.screen-slider');
+
+    allSliders.forEach(slider => {
+      const slides = slider.querySelectorAll('.slide');
+      let currentIndex = Array.from(slides).findIndex(slide => slide.classList.contains('active'));
+
+      // 현재 active 제거
+      slides[currentIndex].classList.remove('active');
+
+      // 다음 인덱스로 이동
+      const nextIndex = (currentIndex + 1) % slides.length;
+      slides[nextIndex].classList.add('active');
+    });
+  }, 3000);
+</script>
   <div class="second_wrapper">
     <h2 class="copy1">찾기 어려운 반려동물 정보를 쉽게 찾으세요.<br>복잡했던 반려동물 라이프 스타일을<br>펫케어링에서 간편하게 바꿔보세요.</h2>
   </div>
@@ -154,34 +291,6 @@
 
 
 
-
-</div>
-<footer>
-
-  <div class="eight_wrapper">
-    <h1 class="eight__first">
-      반려동물과 함께하는 매일매일
-    </h1>
-    <div class="eight__second"><strong>유익한 정보로</strong> 알차게 채우세요</div>
-    <div class="eight__third">
-      <button onclick="window.location.href='/login.html'">시작하기</button>
-    </div>
-
-  </div>
-
-  <div class="footer">
-    <h4 class="left">
-      La plata<br>
-      서울시 동작구 상도로 369(상도동, 숭실대학교)<br>
-      Copyright by La plata. All Rights Reserved.
-    </h4>
-    <h4 class="Rights">
-      <br>제안하기<br>
-      개인정보 취급방침
-    </h4>
-  </div>
-</footer>
-</div>
 <script>
   document.getElementById("my-page").addEventListener("click", function() {
     event.preventDefault();
