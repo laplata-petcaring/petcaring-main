@@ -58,7 +58,5 @@ public class LoginCheckController {
         }
 
         return ResponseEntity.ok(response);
-    }
-
-}
+    }}
 

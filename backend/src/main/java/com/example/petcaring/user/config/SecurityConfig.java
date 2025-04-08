@@ -16,6 +16,8 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.SavedRequestAwareAuthenticationSuccessHandler;
 
+import static org.springframework.security.config.Customizer.withDefaults;
+
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
@@ -34,27 +36,27 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http, @Lazy CustomUserDetailsService customUserDetailsService) throws Exception {
         http.csrf(csrf -> csrf.disable()) // CSRF 보호 비활성화
-                .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/css/**", "/js/**", "/img/**").permitAll()  // static 파일 접근 허용
-                        .requestMatchers("/users/login","/users/sign_up").permitAll()
-                        .requestMatchers("/api/question/*/answer", "/api/question/*/answer/*").hasRole("ADMIN")  // 관리자 페이지는 ADMIN 권한 필요
-                        .requestMatchers("/api/question/**, /api/question/my ").hasAnyRole("USER","ADMIN") // 다른 페이지는 ROLE_USER 권한이 있어야 접근 가능
-                        .requestMatchers("/actuator/**").permitAll()
-                        .anyRequest().permitAll()
-                )
-                .exceptionHandling(exception -> exception
-                        .accessDeniedHandler(customAccessDeniedHandler) // 403 발생 시 이전 페이지로 리디렉트
-                )
-                .formLogin(formLogin -> formLogin
-                        .loginPage("/users/login") // 로그인 페이지 URL
-                        .loginProcessingUrl("/users/login") // 로그인 처리 URL
-                        .permitAll() // 로그인 페이지는 누구나 접근 가능
-                )
-                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
-                        .sessionFixation().migrateSession() // 세션 고정 보호
-                        .maximumSessions(1) // 최대 동시 로그인 수 (1로 설정)
-                        .expiredUrl("/users/login?expired")) // 세션 만료 시 이동할 URL
-                .userDetailsService(customUserDetailsService); // 설정 확인
+            .authorizeHttpRequests(auth -> auth
+                    .requestMatchers("/css/**", "/js/**", "/img/**").permitAll()  // static 파일 접근 허용
+                    .requestMatchers("/users/login","/users/sign_up").permitAll()
+                    .requestMatchers("/api/question/*/answer", "/api/question/*/answer/*").hasRole("ADMIN")  // 관리자 페이지는 ADMIN 권한 필요
+                    .requestMatchers("/api/question/**", "/api/question/my").hasAnyRole("USER","ADMIN") // 다른 페이지는 ROLE_USER 권한이 있어야 접근 가능
+                    .requestMatchers("/actuator/**").permitAll()
+                    .anyRequest().permitAll()
+            )
+            .exceptionHandling(exception -> exception
+                    .accessDeniedHandler(customAccessDeniedHandler) // 403 발생 시 이전 페이지로 리디렉트
+            )
+            .formLogin(formLogin -> formLogin
+                    .loginPage("/users/login") // 로그인 페이지 URL
+                    .loginProcessingUrl("/users/login") // 로그인 처리 URL
+                    .permitAll() // 로그인 페이지는 누구나 접근 가능
+            )
+            .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
+                    .sessionFixation().migrateSession() // 세션 고정 보호
+                    .maximumSessions(1) // 최대 동시 로그인 수 (1로 설정)
+                    .expiredUrl("/users/login?expired")) // 세션 만료 시 이동할 URL
+            .userDetailsService(customUserDetailsService); // 설정 확인
         return http.build();
     }
     @Bean
