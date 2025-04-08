@@ -56,7 +56,7 @@ window.onload = function () {
       return;
     }
 
-    fetch(`/api/questions/${questionId}`, {
+    fetch(`/api/question/${questionId}`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",

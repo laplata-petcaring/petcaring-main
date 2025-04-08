@@ -27,7 +27,7 @@ public class QuestionController {
 
     //전체 목록 조회
     @GetMapping("/api/questions")
-    public ResponseEntity<PageableResponseDto> getQuestions(@PageableDefault(page = 0, size = 10, sort = "modifiedAt", direction = Sort.Direction.DESC) Pageable pageable){
+    public ResponseEntity<PageableResponseDto> getQuestions(@PageableDefault(page = 0, size = 5, sort = "modifiedAt", direction = Sort.Direction.DESC) Pageable pageable){
         Page<QuestionResponseDto> questions = questionService.getQuestions(pageable);
         PageableResponseDto response = new PageableResponseDto(questions);
         return ResponseEntity.ok(response);
@@ -36,7 +36,7 @@ public class QuestionController {
     //category 필터링 조회
     @GetMapping("/api/questions/category/{categoryKey}")
     public ResponseEntity<PageableResponseDto> getQuestionByCategory(@PathVariable Integer categoryKey,
-                                                                         @PageableDefault(page = 0, size = 10, sort = "modifiedAt", direction = Sort.Direction.DESC) Pageable pageable){
+                                                                         @PageableDefault(page = 0, size = 5, sort = "modifiedAt", direction = Sort.Direction.DESC) Pageable pageable){
         Page<Question> questions = questionService.getQuestionByCategory(categoryKey, pageable);
         Page<QuestionResponseDto> responseDtos = questions.map(QuestionResponseDto::new);
         PageableResponseDto response = new PageableResponseDto(responseDtos);
