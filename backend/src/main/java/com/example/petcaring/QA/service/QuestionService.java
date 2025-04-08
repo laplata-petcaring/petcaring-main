@@ -7,6 +7,8 @@ import com.example.petcaring.QA.repository.QuestionRepository;
 import com.example.petcaring.user.dto.CustomUserDetails;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -25,13 +27,16 @@ public class QuestionService {
     private QuestionRepository questionRepository;
 
     @Transactional(readOnly = true)
-    public List<QuestionResponseDto> getQuestions() {
-        return questionRepository.findAllByOrderByModifiedAtDesc().stream().map(QuestionResponseDto::new).toList();
+    public Page<QuestionResponseDto> getQuestions(Pageable pageable) {
+        return questionRepository.findAll(pageable).map(QuestionResponseDto::new);
     }
 
     @Transactional
-    public List<Question> getQuestionByCategory(Integer categoryKey){
-        return questionRepository.findByCategoryKey(categoryKey);
+    public Page<Question> getQuestionByCategory(Integer categoryKey, Pageable pageable){
+        if(categoryKey==8){
+            return questionRepository.findAll(pageable);
+        }
+        return questionRepository.findByCategoryKey(categoryKey, pageable);
     }
 
     @Transactional

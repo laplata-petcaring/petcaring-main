@@ -1,6 +1,7 @@
 package com.example.petcaring.QA.service;
 
 import com.example.petcaring.QA.domain.Question;
+import com.example.petcaring.QA.dto.QuestionResponseDto;
 import com.example.petcaring.QA.repository.SearchRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;

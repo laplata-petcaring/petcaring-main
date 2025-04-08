@@ -1,9 +1,11 @@
 spring:
+  config:
+    use-legacy-processing: true
   datasource:
-      url: jdbc:mysql://localhost:3306/petcaring_db?useSSL=false&serverTimezone=Asia/Seoul&useLegacyDatetimeCode=false
-      driver-class-name: com.mysql.cj.jdbc.Driver
-      username: ##
-      password: ##
+    url: ${DATABASE_URL}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ${DATABASE_USERNAME}
+    password: ${DATABASE_PASSWORD}
   jpa:
     open-in-view: false
     hibernate:
@@ -17,10 +19,11 @@ spring:
       hibernate:
         format_sql: true
     show-sql: true
+    generate-ddl: false
   security:
     user:
-      name: yeeun
-      password: coco1118!!
+      name: admin
+      password: admin
 logging:
   thymeleaf:
     cache: false
@@ -30,24 +33,29 @@ logging:
     enabled: true
   level:
     org:
-      hibernate:
-#        orm:
-#          jdbc:
-#            bind: trace
-        #SQL:  DEBUG
       springframework:
         security: DEBUG
         jdbc: DEBUG
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    mappings:
+  security:
+    enabled: false
 server:
   servlet:
     session:
       timeout: 60m
   tomcat:
     keep-alive-timeout: 60m
-openai:
-  api:
-    key: ##
+    basedir: C:/tmp/tomcat
 google:
   gemini:
     api-url: https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent
-    api-key: ##
+    api-key: ${GEMINI_API_KEY}
+  endpoint:
+    health:
+      show-details: always

@@ -15,18 +15,18 @@ public class SpringConfig {
         return new RestTemplate();
     }
 
-    @Bean
-    public WebMvcConfigurer corsConfigurer() {
-        return new WebMvcConfigurer() {
-            @Override
-            public void addCorsMappings(CorsRegistry registry) {
-                registry.addMapping("/api/**")  // 모든 API에 대해 CORS 허용
-                        .allowedOrigins("*")  // 모든 도메인 허용 (보안 강화 필요)
-                        .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
-                        .allowedHeaders("*");
-            }
-        };
-    }
+//    @Bean
+//    public WebMvcConfigurer corsConfigurer() {
+//        return new WebMvcConfigurer() {
+//            @Override
+//            public void addCorsMappings(CorsRegistry registry) {
+//                registry.addMapping("/api/**")  // 모든 API에 대해 CORS 허용
+//                        .allowedOrigins("*")  // 모든 도메인 허용
+//                        .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
+//                        .allowedHeaders("*");
+//            }
+//        };
+//    }
 
     @Bean
     @Qualifier("geminiRestTemplate")

@@ -14,15 +14,18 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.SavedRequestAwareAuthenticationSuccessHandler;
 
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
     private final CustomUserDetailsService customUserDetailsService;
+    private final CustomAccessDeniedHandler customAccessDeniedHandler;
 
     @Autowired
-    public SecurityConfig(@Lazy CustomUserDetailsService customUserDetailsService) {
+    public SecurityConfig(@Lazy CustomUserDetailsService customUserDetailsService, CustomAccessDeniedHandler customAccessDeniedHandler) {
         this.customUserDetailsService = customUserDetailsService;
+        this.customAccessDeniedHandler = customAccessDeniedHandler;
     }
     @Bean
     public BCryptPasswordEncoder bcryptPasswordEncoder() {
@@ -34,14 +37,17 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/css/**", "/js/**", "/img/**").permitAll()  // static 파일 접근 허용
                         .requestMatchers("/users/login","/users/sign_up").permitAll()
-                        .requestMatchers("/admin/**").hasRole("ADMIN")  // 관리자 페이지는 ADMIN 권한 필요
-                        .requestMatchers("/**").hasRole("USER") // 다른 페이지는 ROLE_USER 권한이 있어야 접근 가능
-                        .anyRequest().authenticated()
+                        .requestMatchers("/api/question/*/answer", "/api/question/*/answer/*").hasRole("ADMIN")  // 관리자 페이지는 ADMIN 권한 필요
+                        .requestMatchers("/api/question/**, /api/question/my ").hasAnyRole("USER","ADMIN") // 다른 페이지는 ROLE_USER 권한이 있어야 접근 가능
+                        .requestMatchers("/actuator/**").permitAll()
+                        .anyRequest().permitAll()
+                )
+                .exceptionHandling(exception -> exception
+                        .accessDeniedHandler(customAccessDeniedHandler) // 403 발생 시 이전 페이지로 리디렉트
                 )
                 .formLogin(formLogin -> formLogin
                         .loginPage("/users/login") // 로그인 페이지 URL
                         .loginProcessingUrl("/users/login") // 로그인 처리 URL
-                        .defaultSuccessUrl("/main", true) // 로그인 성공 후 이동할 URL
                         .permitAll() // 로그인 페이지는 누구나 접근 가능
                 )
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)

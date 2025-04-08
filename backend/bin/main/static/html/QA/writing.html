@@ -28,7 +28,7 @@
             <div class="menus">
                 <li>
                     <a href="/html/QA/question.html" title="정보" class="inform">
-                        <span class="inform">정보 Q&A</span>
+                        <span class="inform">Q&A</span>
                     </a>
                 </li>
                 <li>
@@ -42,7 +42,7 @@
                     </a>
                 </li>
                 <li>
-                    <a href="/mypage.html" title="마이페이지" class="mypage">
+                    <a href="/html/mypage/mypage.html" title="마이페이지" class="mypage" id="my-page">
                         <span class="mypage">마이페이지</span>
                     </a>
                 </li>
@@ -76,5 +76,21 @@
 </div>
 
 <script src="/js/write.js"></script>
+<script>
+    document.getElementById("my-page").addEventListener("click", function() {
+        event.preventDefault();
+        fetch("/api/auth/check")
+            .then(response => response.json())
+            .then(data => {
+                if (!data.authenticated) {
+                    alert("로그인이 필요합니다!");
+                    window.location.href = "/users/login"; // 로그인 페이지로 이동
+                } else {
+                    window.location.href = "/html/mypage/mypage.html"; // 질문 작성 페이지로 이동
+                }
+            })
+            .catch(error => console.error("Error:", error));
+    });
+</script>
 </body>
 </html>
