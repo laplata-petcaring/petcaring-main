@@ -7,107 +7,9 @@
   <title>pet caring</title>
     <link href="/frontend/css/reset.css" rel="stylesheet" />
     <link href="/frontend/css/header.css" rel="stylesheet" />
+    <link href="/frontend/css/main.css" rel="stylesheet" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.10.1/lottie.min.js"></script>
-  <style>
-    * {
-      font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun gothic', 'Helvetica', 'Dotum', sans-serif;
-    }
-
-    /* 기본 스타일 */
-    .copy1 {
-      font-size: 2em;
-      font-weight: bold;
-      line-height: 1.5;
-      text-align: center;
-      opacity: 0;  /* 처음에는 보이지 않음 */
-      transition: opacity 1.5s ease-out;  /* opacity가 부드럽게 변하도록 설정 */
-    }
-
-    .scene-container{
-      height: 900px;
-    }
-
-    .first_wrapper{
-      height: 900px;
-    }
-
-    .six_wrapper ,.fourth_wrapper{
-      background-color: white;
-    }
-
-    
-        /* 사각형 first wrap 스타일 */
-    .square {
-      opacity: 0;  /* 처음에는 보이지 않음 */
-      transform: translateY(30px);  /* 처음에는 아래로 이동 */
-      transition: opacity 1s ease-out, transform 1s ease-out;  /* opacity와 transform을 부드럽게 변화 */
-    }
-
-    .square.show {
-      opacity: 1;  /* 화면에 나타날 때 opacity 1 */
-      transform: translateY(0);  /* 화면에 나타날 때 위로 올라옴 */
-    }
-
-  
-
-    .small_title{
-      color: #D9D9DE;
-    }
-
-    .square:hover h4{
-    /*box-shadow: 0 0 3px rgb(33, 33, 90);굳이 원형안의 글자까지 섀도우 안줘도 될 것 같아서 뺌 */
-    color: #A5A5A8;
-    }
-
-    .copy1 {
-  opacity: 0;
-  transform: translateY(30px);  /* 초기 위치 */
-  transition: opacity 1s ease-out, transform 1s ease-out;  /* 부드럽게 변화 */
-}
-
-.copy1.show {
-  opacity: 1;
-  transform: translateY(0);  /* 화면에 나타날 때 위로 올라옴 */
-}
-.fourth_wrapper h3, .fourth_wrapper h1, .fourth_wrapper h2, .fourth_wrapper .mockup-container {
-  opacity: 0;
-  transform: translateY(30px);  /* 아래에서 위로 나타나도록 설정 */
-  transition: opacity 1.5s ease-out, transform 1.5s ease-out;
-}
-
-.fourth_wrapper h3.show, .fourth_wrapper h1.show, .fourth_wrapper h2.show, .fourth_wrapper .mockup-container.show {
-  opacity: 1;
-  transform: translateY(0);  /* 올라오면서 나타남 */
-}
-
-.fifth_wrapper h3, .fifth_wrapper h1, .fifth_wrapper h2, .fifth_wrapper .mockup-container,
-.six_wrapper h3, .six_wrapper h1, .six_wrapper h2, .six_wrapper .mockup-container {
-  opacity: 0;
-  transform: translateY(30px);  /* 아래에서 위로 나타나도록 설정 */
-  transition: opacity 1.5s ease-out, transform 1.5s ease-out;
-}
-
-.fifth_wrapper h3.show, .fifth_wrapper h1.show, .fifth_wrapper h2.show, .fifth_wrapper .mockup-container,
-.six_wrapper h3.show, .six_wrapper h1.show, .six_wrapper h2.show, .six_wrapper .mockup-container {
-  opacity: 1;
-  transform: translateY(0);  /* 올라오면서 나타남 */
-}
-
-.eight__third button {
-  opacity: 0;
-  transform: translateY(20px);  /* 아래에서 위로 나타나도록 설정 */
-  transition: opacity 1.5s ease-out, transform 1.5s ease-out;
-}
-
-.eight__third button.show {
-  opacity: 1;
-  transform: translateY(0);  /* 올라오면서 나타남 */
-}
-
-  </style>
-  
 </head>
-<div id="wrap">
 
   <div class="header">
     <div class="menu">
@@ -144,12 +46,13 @@
   </div>
 
   
-    <div class="second_wrapper">
+<div class="second_wrapper">
       <h2 class="copy1">
         찾기 어려운 반려동물 정보를 쉽게 찾으세요.<br>복잡했던 반려동물 라이프 스타일을<br>펫케어링에서 간편하게 바꿔보세요.
       </h2>
-    </div>
+</div>
   
+<div id="wrap"> <!--*이게 있어야 중앙유지 가능함-->
  
     <div class="third_wrapper">
       <div class="first_square">
@@ -241,20 +144,22 @@
       
     </div>
 
-</div>
-    <footer>
-      <div class="eight_wrapper">
-        <h1 class="eight__first">
-          반려동물과 함께하는 매일매일
-        </h1>
-        <div class="eight__second"><strong>유익한 정보로</strong> 알차게 채우세요</div>
-        <div class="eight__third">
-          <button onclick="window.location.href='/frontend/html/QA/question.html'">시작하기</button>
-        </div>
+</div><!--wrap에 대한 -->
 
+    <div class="eight_wrapper">
+      <h1 class="eight__first">
+        반려동물과 함께하는 매일매일
+      </h1>
+      <div class="eight__second"><strong>유익한 정보로</strong> 알차게 채우세요</div>
+      <div class="eight__third">
+        <button onclick="window.location.href='/frontend/html/QA/question.html'">시작하기</button>
       </div>
 
-      <div class="footer">
+    </div>
+
+</div>
+    <footer>
+    <div class="footer">
         <h4 class="left">
           La plata<br>
           서울시 동작구 상도로 369(상도동, 숭실대학교)<br>
@@ -266,7 +171,7 @@
         </h4>
       </div>
     </footer>
-</div>
+
 </body>
 <script>
 setInterval(() => {

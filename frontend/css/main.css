@@ -1,0 +1,717 @@
+a {
+  text-decoration: none;
+}
+
+#wrap {
+  font-family: "Noto Sans KR";
+  width: 1200px;
+  margin: 0px auto;
+}
+
+.first_wrapper {
+  background-color: white;
+  margin-top: 100px;
+  height: 300px;
+}
+
+.title {
+  color: #0d0e3f;
+  font-weight: 900;
+  text-align: center;
+}
+.header__form {
+  display: flex;
+  margin-top: 50px;
+}
+.header__input--text {
+  border: 3px solid #0d0e3f;
+  border-radius: 122px 0px 0px 122px;
+  width: 505px;
+  height: 33px;
+  margin-left: 310px;
+  text-indent: 30px;
+  border-right: none;
+}
+
+.header__input--button {
+  border: 3px solid #0d0e3f;
+  border-radius: 0px 122px 122px 0px;
+  background-color: transparent;
+  border-left: none;
+  width: 70px;
+}
+
+.second_wrapper {
+  /*background: linear-gradient(#f2f2f7, white);*/
+  height: 550px;
+  margin-top: 260px;
+}
+
+.second_wrapper .copy1 {
+  color: #0d0e3f;
+  text-align: center;
+  text-shadow: #0d0e3f;
+  padding-top: 120px;
+}
+.third_wrapper {
+  background-color: rgb(255, 255, 255);
+  height: 900px;
+}
+.square {
+  background-color: #fff;
+  width: 380px;
+  height: 320px;
+  border-radius: 20px;
+  box-shadow: 0 0 3px rgb(184, 183, 183);
+  padding-left: 40px;
+  padding-top: 30px;
+  display: inline-block;
+  margin-left: 50px;
+  margin-bottom: 20px;
+}
+.square img {
+  width: 100px;
+  margin-top: 10px;
+}
+.square h4 {
+  background-color: #f2f2f7;
+  width: 60px;
+  height: 30px;
+  text-align: center;
+  padding-top: 5px;
+  border-radius: 122px;
+  font-weight: 400;
+  margin-bottom: 8px;
+  margin-top: 5px;
+}
+.square h1 {
+  color: #0d0e3f;
+  font-weight: 600;
+  line-height: 20px;
+}
+.square h3 {
+  color: #0d0e3f;
+  font-weight: 500;
+  line-height: 25px;
+}
+
+.first_square {
+  align-items: center;
+  margin-left: 95px;
+  margin-top: 100px;
+}
+.second_square {
+  align-items: center;
+}
+.square:hover {
+  box-shadow: 0 0 3px rgb(33, 33, 90);
+}
+/* 펫커어링 전담 수의사가 알려드려요요*/
+
+.fourth_wrapper {
+  background: #f7f7fd; /* 새로운 배경 색 */
+  height: 1150px;
+  padding-top: 80px;
+  margin-top: 80px;
+}
+.fourth_wrapper .fourth_text {
+  font-weight: 400;
+  color: #0d0e3f;
+  padding-left: 200px;
+}
+.fourth_sub {
+  font-weight: 300;
+  color: #2c2c2e;
+  padding-left: 200px;
+}
+
+.fourth_mini {
+  font-weight: 400;
+  color: #0d0e3f;
+  margin-left: 200px;
+  /*추가 코드입니다*/
+  background-color: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 0 2px rgb(184, 183, 183);
+  display: inline-block;
+  padding: 10px 20px;
+  margin-right: 200px;
+}
+
+.fourth_wrapper .fourth_text strong {
+  font-weight: 900;
+  color: #0d0e3f;
+}
+.imgwrap {
+  margin-top: 30px;
+  width: 790px;
+  height: 300px;
+  background-color: white;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 0 5px rgb(208, 208, 208);
+  margin-left: 200px;
+}
+
+.imgwrap img {
+  object-fit: cover;
+}
+.fourth_wrapper img {
+  overflow: hidden;
+}
+/* 알아볼 필요 없이이 믿고 구매하세요! */
+.fifth_wrapper {
+  background: #ffffff;
+  height: 1090px;
+  padding-top: 80px;
+  margin-top: 80px;
+  text-align: right;
+}
+.fifth_wrapper .fifth_text {
+  font-weight: 400;
+  color: #0d0e3f;
+  padding-right: 200px;
+}
+.fifth_wrapper .big_title {
+  color: #0d0e3f;
+  font-weight: 600;
+}
+.fifth_wrapper .big_title strong {
+  color: #0d0e3f;
+  font-weight: 800;
+}
+.fifth_wrapper .small_title {
+  color: #0d0e3f;
+  font-weight: 500;
+}
+
+.fifth_sub {
+  font-weight: 300;
+  color: #2c2c2e;
+  padding-right: 200px;
+}
+
+.fifth_mini {
+  font-weight: 400;
+  color: #0d0e3f;
+  padding-right: 200px;
+
+  /*추가 코드입니다*/
+  background-color: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 0 2px rgb(184, 183, 183);
+  display: inline-block;
+  padding: 10px 20px;
+  margin-right: 200px;
+}
+
+.fifth_wrapper .fifth_text strong {
+  font-weight: 900;
+  color: #0d0e3f;
+}
+
+.fifth_wrapper .imgwrap {
+  margin-top: 30px;
+  width: 790px;
+  height: 410px;
+  background-color: white;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 0 5px rgb(208, 208, 208);
+  margin-left: 200px;
+}
+
+/*견주, 집사들의 커뮤니티가 궁금해요*/
+.six_wrapper {
+  background: #f7f7fd;
+  height: 1090px;
+  padding-top: 80px;
+  margin-top: 80px;
+}
+
+.six_sub {
+  font-weight: 300;
+  color: #2c2c2e;
+  padding-left: 200px;
+  margin-bottom: 50px;
+}
+
+.six_text {
+  margin-left: 200px;
+  color: #0d0e3f;
+}
+.six_mini {
+  /*모두의 공간*/
+  font-weight: 400;
+  color: #0d0e3f;
+  margin-left: 200px;
+
+  /*추가 코드입니다*/
+  background-color: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 0 1px rgb(184, 183, 183);
+  display: inline-block;
+  padding: 10px 20px;
+}
+
+.six_wrapper .six_text strong {
+  font-weight: 900;
+  color: #0d0e3f;
+}
+
+.six_wrapper .commu__box {
+  width: 815px;
+  height: 575px;
+  background-color: white;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 0 5px rgb(208, 208, 208);
+  margin-top: 30px;
+}
+
+/* 반려동물과 함께 하는 여행 */
+.seven_wrapper {
+  background: #ffffff;
+  height: 1200px;
+  padding-top: 80px;
+  margin-top: 80px;
+  text-align: right;
+}
+.seven_wrapper .seven_text {
+  font-weight: 400;
+  color: #0d0e3f;
+  padding-right: 200px;
+}
+.seven_wrapper .big_title {
+  color: #0d0e3f;
+  font-weight: 600;
+}
+.seven_wrapper .big_title strong {
+  color: #0d0e3f;
+  font-weight: 800;
+}
+.seven_wrapper .small_title {
+  color: #0d0e3f;
+  font-weight: 500;
+}
+
+.seven_sub {
+  font-weight: 300;
+  color: #2e2d2c;
+  padding-right: 200px;
+  margin-bottom: 50px;
+}
+
+.seven_mini {
+  font-weight: 400;
+  color: #0d0e3f;
+  padding-right: 200px;
+
+  /*추가 코드입니다*/
+  background-color: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 0 2px rgb(184, 183, 183);
+  display: inline-block;
+  padding: 10px 20px;
+  margin-right: 200px;
+}
+
+.seven_wrapper .seven_text strong {
+  font-weight: 900;
+  color: #0d0e3f;
+}
+
+/*image seven*/
+.seven_wrapper .imgwrap {
+  margin-top: 30px;
+  width: 790px;
+  height: 950px;
+  background-color: white;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 0 5px rgb(208, 208, 208);
+  margin-left: 200px;
+}
+
+img {
+  display: inline-block;
+  /*width: 128px;
+    height: auto;*/
+}
+
+/* 마지막 소구 버튼 88 */
+.eight_wrapper {
+  width: 100%;
+  height: 800px;
+  background: linear-gradient(white, #f2f2f7);
+}
+
+.eight__first {
+  /*반려동물과 함께하는 매일매일*/
+  text-align: center;
+}
+.eight__second strong {
+  /*유익한 정보로*/
+  text-align: center;
+  color: #0d0e3f;
+  font-size: 1em;
+}
+
+.eight__second {
+  /*알차게 채우세요*/
+  text-align: center;
+  color: #0d0e3f;
+  font-size: 3em;
+  font-weight: 700;
+}
+.eight__third {
+  /* 시작하세요. */
+  text-align: center;
+  color: #0d0e3f;
+  font-size: 5em;
+  font-weight: 600;
+  margin-top: 80px;
+}
+
+.eight_wrapper button {
+  border: none;
+  background-color: #0d0e3f;
+  border-radius: 10px;
+  color: #fff;
+  width: 155px;
+  height: 75px;
+  font-size: 0.3em;
+  margin-top: 50px;
+}
+.eight_wrapper button:hover {
+  box-shadow: 1 0 5px rgb(21, 20, 33);
+  background-color: #ffffff;
+  border: #0d0e3f 2px solid;
+  color: #0d0e3f;
+}
+.eight_wrapper {
+  width: 100%;
+  height: 800px;
+  background: linear-gradient(white, #f2f2f7);
+}
+
+.eight__first {
+  /*반려동물과 함께하는 매일매일*/
+  text-align: center;
+  color: #0d0e3f;
+  margin-top: 300px;
+  font-size: 4em;
+}
+.eight__second strong {
+  /*유익한 정보로*/
+  text-align: center;
+  color: #0d0e3f;
+  font-size: 1em;
+}
+
+.eight__second {
+  /*알차게 채우세요*/
+  text-align: center;
+  color: #0d0e3f;
+  font-size: 3em;
+  font-weight: 700;
+}
+.eight__third {
+  /* 시작하세요. */
+  text-align: center;
+  color: #0d0e3f;
+  font-size: 5em;
+  font-weight: 600;
+  margin-top: 80px;
+}
+
+.eight_wrapper button {
+  border: none;
+  background-color: #0d0e3f;
+  border-radius: 10px;
+  color: #fff;
+  width: 155px;
+  height: 75px;
+  font-size: 0.3em;
+  margin-top: 50px;
+}
+.eight_wrapper button:hover {
+  box-shadow: 1 0 5px rgb(21, 20, 33);
+  background-color: #ffffff;
+  border: #0d0e3f 2px solid;
+  color: #0d0e3f;
+}
+
+/* 여기부터 커뮤니티 게시판입니다 */
+.search-bar {
+  padding: 20px;
+  background-color: #f9f9f9;
+  outline: none;
+  box-shadow: none; /* 클릭 시 그림자 제거 */
+}
+
+.search_commu {
+  margin-top: 150px;
+  margin-bottom: 100px;
+}
+
+.search-bar input {
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  outline: none; /* 클릭 시 검정색 라인 제거 */
+  box-shadow: none; /* 클릭 시 그림자 제거 */
+}
+
+.header__input--text {
+  border: 3px solid #0d0e3f; /* 기존 테두리 스타일 */
+  border-radius: 122px 0px 0px 122px;
+  width: 505px;
+  height: 33px;
+  margin-left: 310px;
+  text-indent: 30px;
+  border-right: none;
+  outline: none; /* 클릭 시 검정색 라인 제거 */
+  box-shadow: none; /* 클릭 시 그림자 제거 */
+}
+
+.section {
+  padding: 20px;
+  border-bottom: 1px solid #ddd;
+}
+
+.section h2 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.section ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.section ul li {
+  margin-bottom: 10px;
+  color: #1d1d1f;
+}
+.write-div {
+  margin-top: 50px;
+  margin-bottom: 200px;
+  position: relative;
+}
+.write-button {
+  position: absolute;
+  right: 0;
+  margin-bottom: 230px;
+  background-color: #0d0e3f;
+  color: #fff;
+  border: none;
+  border-radius: 30px;
+  width: 90px;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/*애니메이션 관련코드*/
+
+* {
+  font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun gothic",
+    "Helvetica", "Dotum", sans-serif;
+}
+
+/* 기본 스타일 */
+.copy1 {
+  font-size: 2.4em;
+  font-weight: bold;
+  line-height: 1.5;
+  text-align: center;
+  opacity: 0; /* 처음에는 보이지 않음 */
+  transition: opacity 1.5s ease-out; /* opacity가 부드럽게 변하도록 설정 */
+}
+
+.scene-container {
+  height: 900px;
+}
+
+.first_wrapper {
+  height: 900px;
+}
+
+.six_wrapper,
+.fourth_wrapper {
+  background-color: white;
+}
+
+/* 사각형 first wrap 스타일 */
+.square {
+  opacity: 0; /* 처음에는 보이지 않음 */
+  transform: translateY(30px); /* 처음에는 아래로 이동 */
+  transition: opacity 1s ease-out, transform 1s ease-out; /* opacity와 transform을 부드럽게 변화 */
+}
+
+.square.show {
+  opacity: 1; /* 화면에 나타날 때 opacity 1 */
+  transform: translateY(0); /* 화면에 나타날 때 위로 올라옴 */
+}
+
+.small_title {
+  color: #d9d9de;
+}
+
+.square:hover h4 {
+  /*box-shadow: 0 0 3px rgb(33, 33, 90);굳이 원형안의 글자까지 섀도우 안줘도 될 것 같아서 뺌 */
+  color: #a5a5a8;
+}
+
+.copy1 {
+  opacity: 0;
+  transform: translateY(30px); /* 초기 위치 */
+  transition: opacity 1s ease-out, transform 1s ease-out; /* 부드럽게 변화 */
+}
+
+.copy1.show {
+  opacity: 1;
+  transform: translateY(0); /* 화면에 나타날 때 위로 올라옴 */
+}
+.fourth_wrapper h3,
+.fourth_wrapper h1,
+.fourth_wrapper h2,
+.fourth_wrapper .mockup-container {
+  opacity: 0;
+  transform: translateY(30px); /* 아래에서 위로 나타나도록 설정 */
+  transition: opacity 1.5s ease-out, transform 1.5s ease-out;
+}
+
+.fourth_wrapper h3.show,
+.fourth_wrapper h1.show,
+.fourth_wrapper h2.show,
+.fourth_wrapper .mockup-container.show {
+  opacity: 1;
+  transform: translateY(0); /* 올라오면서 나타남 */
+}
+
+.fifth_wrapper h3,
+.fifth_wrapper h1,
+.fifth_wrapper h2,
+.fifth_wrapper .mockup-container,
+.six_wrapper h3,
+.six_wrapper h1,
+.six_wrapper h2,
+.six_wrapper .mockup-container {
+  opacity: 0;
+  transform: translateY(30px); /* 아래에서 위로 나타나도록 설정 */
+  transition: opacity 1.5s ease-out, transform 1.5s ease-out;
+}
+
+.fifth_wrapper h3.show,
+.fifth_wrapper h1.show,
+.fifth_wrapper h2.show,
+.fifth_wrapper .mockup-container,
+.six_wrapper h3.show,
+.six_wrapper h1.show,
+.six_wrapper h2.show,
+.six_wrapper .mockup-container {
+  opacity: 1;
+  transform: translateY(0); /* 올라오면서 나타남 */
+}
+
+.eight__third button {
+  opacity: 0;
+  transform: translateY(20px); /* 아래에서 위로 나타나도록 설정 */
+  transition: opacity 1.5s ease-out, transform 1.5s ease-out;
+}
+
+.eight__third button.show {
+  opacity: 1;
+  transform: translateY(0); /* 올라오면서 나타남 */
+}
+
+/*메인페이지 main.html의 mockup PC에 관한 css입니다 */
+
+/* 슬라이드 영역: 맥북 화면 위치에 맞게 조정 */
+.onthemain.screen-slider {
+  position: absolute;
+  top: 100px;
+  left: 80px;
+  width: 700px;
+  height: 520px;
+  overflow: hidden;
+  border-radius: 20px;
+  z-index: 1; /* 아래로 보내기 */
+  justify-content: center;
+}
+
+.onthemain .slide {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+  object-fit: cover;
+}
+
+.onthemain .slide.active {
+  opacity: 1;
+}
+
+.onthemain .mockup-container {
+  display: flex;
+  justify-content: center; /* 가로 가운데 정렬 */
+  align-items: center; /* 세로 가운데 정렬 (필요한 경우) */
+  position: relative;
+  width: 100%;
+  max-width: 3840px;
+  margin: 0 auto;
+}
+
+.onthemain.screen-slider {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  top: 235px;
+  left: 50%;
+  transform: translateX(-50%); /* 정확한 가운데 위치 */
+  width: 3460px;
+  height: 780px;
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* 맥북 이미지 */
+.onthemain .mockup-img {
+  width: 100%;
+  height: auto;
+  z-index: 2;
+  position: relative;
+  pointer-events: none;
+}
+
+/* 슬라이드 이미지 위치 */
+.onthemain .screen-slider {
+  position: absolute;
+  top: 93px; /* 맥북 화면의 위치에 따라 조정 (대략 중앙) */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 831px;
+  height: 557px;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* 슬라이드 이미지 스타일 */
+.onthemain .screen-slider img {
+  width: 100%;
+  object-fit: contain;
+}
