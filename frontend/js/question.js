@@ -17,13 +17,13 @@ document.addEventListener("DOMContentLoaded", function () {
     let endpoint = "";
 
     if (keyword) {
-      endpoint = `${BASE_URL}/questions/keyword?keyword=${encodeURIComponent(
+      endpoint = `/api/questions/keyword?keyword=${encodeURIComponent(
         keyword
       )}&page=${page}&size=${pageSize}`;
     } else if (category !== "8") {
-      endpoint = `${BASE_URL}/questions/category/${category}?&page=${page}`; //`${BASE_URL}/questions/category?category=${category}&page=${page}&size=${pageSize}`;
+      endpoint = `/api/questions/category/${category}?&page=${page}`; //`${BASE_URL}/questions/category?category=${category}&page=${page}&size=${pageSize}`;
     } else {
-      endpoint = `${BASE_URL}/question?page=${page}&size=${pageSize}`;
+      endpoint = `/api/questions?page=${page}&size=${pageSize}`;
     }
     // 콘솔 출력 추가
     console.log("📡 요청 URL:", endpoint);
@@ -66,13 +66,13 @@ document.addEventListener("DOMContentLoaded", function () {
       qEl.innerHTML = `
         <h3 class="question-title">${q.title}</h3>
         <p class="question-content">${q.content}</p>
-        <span class="source"><img src="/backend/src/main/resources/static/img/profile.png" alt="plus" class="icon" />${answerUser}</span>
+        <span class="source"><img src="/img/profile.png" alt="plus" class="icon" />${answerUser}</span>
         <p class="answer-content">${answerContent}</p> 
       `;
 
       qEl.setAttribute("data-category", q.currentCategoryKey);
       qEl.addEventListener("click", () => {
-        window.location.href = `/frontend/html/QA/answer.html?id=${q.questionKey}`;
+        window.location.href = `/html/QA/answer.html?id=${q.questionKey}`;
       });
 
       questionsContainer.appendChild(qEl);
