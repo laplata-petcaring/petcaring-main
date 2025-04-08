@@ -37,12 +37,14 @@ public class ChatController {
         if (nutrients.isEmpty()) {
             // 2. MySQL DB에서 데이터가 없으면 Google Gemini API에 요청
             String geminiResponse1 = geminiService.getGeminiResponse(keyword +
-                    "이 재료가 강아지와 고양이가 먹을 수 있는지 그리고 영양성분과 어디에 좋은지 5줄로 요약해서 알려줘.");
+                    "이 재료가 강아지와 고양이가 먹을 수 있는지 그리고 영양성분과 어디에 좋은지 5줄로 요약해서 알려줘." +
+                    "출처가 신뢰할 수 있는 정보만 알려줘야 해. 출처도 알려줘.");
             return ResponseEntity.ok(geminiResponse1);
         }
         else {
             String geminiResponse2 = geminiService.getGeminiResponse(nutrients + "이 영양성분표를 참고해서 " + keyword +
-                    "가 강아지와 고양이가 먹을 수 있는지 그리고 어디에 좋은지 3줄 요약해서 짧게 알려줘.");
+                    "가 강아지와 고양이가 먹을 수 있는지 그리고 어디에 좋은지 3줄 요약해서 짧게 알려줘." +
+                    "출처가 신뢰할 수 있는 정보만 알려줘야 해. 출처도 알려줘.");
             NutrientDto responseDto = new NutrientDto(nutrients, geminiResponse2);
             return ResponseEntity.ok(responseDto);
         }

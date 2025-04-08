@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>질문 수정</title>
+    <link href="/css/reset.css" rel="stylesheet" />
+    <link href="/css/header.css" rel="stylesheet" />
+    <style>
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        height: 100vh;
+        margin: 0;
+      }
+      .category.selected {
+        font-weight: bold;
+        color: navy;
+      }
+    </style>
+  </head>
+  <body>
+  <div class="header">
+    <div class="menu">
+      <div class="click">
+        <div class="logo">
+          <a href="/main">
+            <img src="/img/logo.png"/></a>
+        </div>
+        <div class="menus">
+          <li><a href="/html/QA/question.html">Q&A</a></li>
+          <li><a href="/html/chat/chatbot.html">챗봇 뭉치</a></li>
+          <li><a href="/vote">펫트래블</a></li>
+          <li><a href="/html/mypage/mypage.html" id="my-page">마이페이지</a></li>
+        </div>
+      </div>
+    </div>
+  </div>
+
+    <div class="ws-container">
+      <div class="category-container">
+        <p class="category-title">카테고리를 선택해주세요.</p>
+        <div class="categories">
+          <span class="category" data-id="1">질병</span>
+          <span class="category" data-id="2">치료</span>
+          <span class="category" data-id="3">의약품</span>
+          <span class="category" data-id="4">건강</span>
+          <span class="category" data-id="5">음식</span>
+          <span class="category" data-id="6">여행</span>
+          <span class="category" data-id="7">생활</span>
+        </div>
+      </div>
+      <div class="input-container">
+        <input type="text" id="titleInput" placeholder="제목을 입력하세요." />
+      </div>
+      <div class="input-container">
+        <textarea
+          id="contentTextarea"
+          placeholder="내용을 입력하세요."
+        ></textarea>
+      </div>
+      <div class="button-container">
+        <button class="button">
+          질문 수정
+          <img src="/img/pencle.png" />
+        </button>
+      </div>
+    </div>
+
+    <script src="/js/writingEdit.js"></script>
+  </body>
+</html>
