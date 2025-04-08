@@ -81,7 +81,7 @@ a {
 }
 
 .second_wrapper {
-  background: linear-gradient(#f2f2f7, white);
+  /*background: linear-gradient(#f2f2f7, white);*/
   height: 700px;
 }
 
