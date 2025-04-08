@@ -74,8 +74,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const editQuestionButton = document.createElement("button");
             editQuestionButton.textContent = "질문 수정";
-            editQuestionButton.onclick = () => editQuestion(post.questionKey);
-
+            editQuestionButton.onclick = () => {
+                // 로그인 확인 없이 바로 페이지 이동
+                window.location.href = `/html/QA/writingEdit.html?id=${post.questionKey}`;
+            };
             const deleteQuestionButton = document.createElement("button");
             deleteQuestionButton.textContent = "질문 삭제";
             deleteQuestionButton.onclick = () => deleteQuestion(post.questionKey);
@@ -104,19 +106,24 @@ document.addEventListener("DOMContentLoaded", () => {
             // 버튼 클릭 시 writing.html로 이동
 
             replyButton.addEventListener("click", () => {
-                fetch("/api/auth/check")
+                fetch("/api/auth/status")
                     .then(response => response.json())
                     .then(data => {
                         if (!data.authenticated) {
                             alert("로그인이 필요합니다!");
                             window.location.href = "/users/login"; // 로그인 페이지로 이동
                         } else {
-                            const urlParams = new URLSearchParams(window.location.search);
-                            const postId = urlParams.get("id"); // 현재 페이지의 id 값 가져오기
-                            if (postId) {
-                                window.location.href = `writingAnswer.html?id=${postId}`; // 답변 작성 페이지로 이동
-                            } else {
-                                alert("질문 ID를 찾을 수 없습니다.");
+                            const roles = data.roles || [];
+                            if (roles.includes("ADMIN")) {
+                                const postId = urlParams.get("id"); // 현재 페이지의 id 값 가져오기
+                                if (postId) {
+                                    window.location.href = `writingAnswer.html?id=${postId}`; // 답변 작성 페이지로 이동
+                                } else {
+                                    alert("질문 ID를 찾을 수 없습니다.");
+                                }
+                            }else {
+                                alert("권한이 없습니다.");
+                                window.history.back(); // 이전 페이지로 돌아감
                             }
                         }
                     })
@@ -187,17 +194,37 @@ document.addEventListener("DOMContentLoaded", () => {
 
     console.log(postId);
 
-    function editQuestion(questionKey) {
-        alert(`질문 수정 기능 - questionKey: ${questionKey}`);
-    }
-
     function deleteQuestion(questionKey) {
-        alert(`질문 삭제 기능 - questionKey: ${questionKey}`);
+        if (!confirm("정말 이 질문을 삭제하시겠습니까?")) return;
+
+        fetch(`/api/question/{questionKey}`, {
+            method: "DELETE",
+        })
+            .then((response) => {
+                if (!response.ok) throw new Error("질문 삭제 실패");
+                alert("질문이 삭제되었습니다.");
+                window.location.href = "question.html";
+            })
+            .catch((error) => {
+                console.error("질문 삭제 중 오류:", error.message);
+                alert("질문 삭제에 실패했습니다.");
+            });
     }
 
     function deleteAnswer(questionKey, answerKey) {
-        alert(
-            `답변 삭제 기능 - questionKey: ${questionKey}, answerKey: ${answerKey}`
-        );
+        if (!confirm("정말 이 답변을 삭제하시겠습니까?")) return;
+
+        fetch(`/api/question/{questionKey}/answer/{answerKey}`, {
+            method: "DELETE",
+        })
+            .then((response) => {
+                if (!response.ok) throw new Error("답변 삭제 실패");
+                alert("답변이 삭제되었습니다.");
+                location.reload();
+            })
+            .catch((error) => {
+                console.error("답변 삭제 중 오류:", error.message);
+                alert("답변 삭제에 실패했습니다.");
+            });
     }
 });
