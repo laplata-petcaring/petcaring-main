@@ -48,7 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
       content: answerContent,
     };
 
-    fetch(`/api/questions/${questionKey}/answer`, {
+    fetch(`/api/question/${questionKey}/answer`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

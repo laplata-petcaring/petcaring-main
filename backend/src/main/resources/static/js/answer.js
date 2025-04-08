@@ -107,7 +107,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 const urlParams = new URLSearchParams(window.location.search);
                 const postId = urlParams.get("id"); // 현재 페이지의 id 값 가져오기
                 if (postId) {
-                    window.location.href = `WritingAnswer.html?id=${postId}`;
+                    window.location.href = `writingAnswer.html?id=${postId}`;
                 } else {
                     alert("질문 ID를 찾을 수 없습니다.");
                 }

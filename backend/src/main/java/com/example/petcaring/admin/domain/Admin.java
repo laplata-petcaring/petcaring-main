@@ -11,7 +11,6 @@ import lombok.Setter;
 public class Admin {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "adminKey")
     private Integer adminKey;
 
