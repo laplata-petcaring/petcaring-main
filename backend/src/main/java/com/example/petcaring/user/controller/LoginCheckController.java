@@ -8,14 +8,16 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Collection;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 @RestController
-@CrossOrigin(origins = "http://localhost:8080")
 public class LoginCheckController {
 
     @GetMapping("/api/auth/check")
@@ -30,5 +32,33 @@ public class LoginCheckController {
 
         return ResponseEntity.ok(response);
     }
+
+    @GetMapping("/api/auth/status")
+    public ResponseEntity<Map<String, Object>> checkLoginAndRole() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+
+        boolean isAuthenticated = authentication != null &&
+                authentication.isAuthenticated() &&
+                !(authentication instanceof AnonymousAuthenticationToken);
+
+        Map<String, Object> response = new HashMap<>();
+        response.put("authenticated", isAuthenticated);
+
+        if (isAuthenticated) {
+            // 권한 목록 가져오기
+            Collection<? extends GrantedAuthority> authorities = authentication.getAuthorities();
+
+            // ROLE_ 접두어 제거해서 보냄
+            List<String> roles = authorities.stream()
+                    .map(GrantedAuthority::getAuthority)
+                    .map(role -> role.replace("ROLE_", ""))
+                    .toList();
+
+            response.put("roles", roles);
+        }
+
+        return ResponseEntity.ok(response);
+    }
+
 }
 
