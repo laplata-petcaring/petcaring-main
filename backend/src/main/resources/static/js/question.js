@@ -1,44 +1,60 @@
 document.addEventListener("DOMContentLoaded", function () {
-    const API_URL =
-        "/api/questions";
+    const BASE_URL =
+        "https://0401b385-b0f4-4305-b446-68b112427948.mock.pstmn.io/api";
     const searchInput = document.querySelector("input[type='text']");
     const searchButton = document.querySelector(".search-btn");
     const questionsContainer = document.querySelector(".questions");
     const categoryItems = document.querySelectorAll(".categories li");
 
-    let allQuestions = [];
-    let currentPage = 1;
+    let currentPage = 0;
     const pageSize = 5;
+    let totalPages = 1;
+    let currentSearchKeyword = "";
+    let currentCategoryKey = "8"; // 전체 보기 기본값
 
-    // 질문 목록 불러오기
-    function fetchQuestions() {
-        fetch(API_URL)
+    // 질문 가져오기
+    function fetchAndRenderQuestions(page = 0, keyword = "", category = "8") {
+        let endpoint = "";
+
+        if (keyword) {
+            endpoint = `/api/questions/keyword?keyword=${encodeURIComponent(
+                keyword
+            )}&page=${page}&size=${pageSize}`;
+        } else if (category !== "8") {
+            endpoint = `/api/questions/category/${category}?&page=${page}`; //`${BASE_URL}/questions/category?category=${category}&page=${page}&size=${pageSize}`;
+        } else {
+            endpoint = `/api/questions?page=${page}&size=${pageSize}`;
+        }
+        // 콘솔 출력 추가
+        console.log("📡 요청 URL:", endpoint);
+        console.log("🔍 현재 검색어:", keyword);
+        console.log("📂 현재 카테고리:", category);
+        console.log("📄 현재 페이지:", page);
+
+        fetch(endpoint)
             .then((response) => {
                 if (!response.ok) {
-                    throw new Error(`HTTP 오류! 상태 코드: ${response.status}`);
+                    throw new Error("서버 응답이 실패했습니다");
                 }
                 return response.json();
             })
             .then((data) => {
-                allQuestions = data.question || [];
-                renderPaginatedQuestions(allQuestions, 1);
+                console.log("✅ API 응답 데이터:", data);
+                const questions = data.content || data.question || [];
+                totalPages = data.totalPages || 1;
+                currentPage = data.pageable?.pageNumber || page;
+                renderQuestions(questions);
+                renderPagination();
             })
             .catch((error) => {
-                console.error("질문을 가져오는 중 오류 발생:", error);
-                questionsContainer.innerHTML =
-                    "<p>질문을 불러오는 데 문제가 발생했습니다.</p>";
+                console.error("❌ 질문을 가져오는 중 오류 발생:", error);
             });
     }
 
-    // 질문 렌더링 (페이지 단위)
-    function renderPaginatedQuestions(questions, page) {
-        currentPage = page;
-        questionsContainer.innerHTML = ""; // 초기화
+    function renderQuestions(questions) {
+        questionsContainer.innerHTML = "";
 
-        const start = (page - 1) * pageSize;
-        const paginated = questions.slice(start, start + pageSize);
-
-        paginated.forEach((q) => {
+        questions.forEach((q, index) => {
             const qEl = document.createElement("div");
             qEl.classList.add("question");
 
@@ -51,104 +67,93 @@ document.addEventListener("DOMContentLoaded", function () {
         <h3 class="question-title">${q.title}</h3>
         <p class="question-content">${q.content}</p>
         <span class="source"><img src="/img/profile.png" alt="plus" class="icon" />${answerUser}</span>
-
         <p class="answer-content">${answerContent}</p> 
-        `;
+      `;
 
-            qEl.setAttribute("data-category", q.categoryKey);
+            qEl.setAttribute("data-category", q.currentCategoryKey);
             qEl.addEventListener("click", () => {
                 window.location.href = `/html/QA/answer.html?id=${q.questionKey}`;
             });
 
             questionsContainer.appendChild(qEl);
-        });
 
-        renderPagination(questions.length);
+            // 콘솔로 질문 항목 확인
+            console.log(`📝 질문 ${index + 1}:`, q);
+        });
     }
 
-    // 페이지네이션 렌더링
-    function renderPagination(totalItems) {
-        const totalPages = Math.ceil(totalItems / pageSize);
+    function renderPagination() {
         const pagination = document.createElement("div");
         pagination.className = "pagination";
 
         const prevBtn = document.createElement("button");
         prevBtn.textContent = "이전";
-        prevBtn.disabled = currentPage === 1;
+        prevBtn.disabled = currentPage === 0;
         prevBtn.addEventListener("click", () =>
-            renderPaginatedQuestions(allQuestions, currentPage - 1)
+            fetchAndRenderQuestions(
+                currentPage - 1,
+                currentSearchKeyword,
+                currentCategoryKey
+            )
         );
-
-        const nextBtn = document.createElement("button");
-        nextBtn.textContent = "다음";
-        nextBtn.disabled = currentPage === totalPages;
-        nextBtn.addEventListener("click", () =>
-            renderPaginatedQuestions(allQuestions, currentPage + 1)
-        );
-
         pagination.appendChild(prevBtn);
 
-        for (let i = 1; i <= totalPages; i++) {
+        for (let i = 0; i < totalPages; i++) {
             const pageBtn = document.createElement("button");
-            pageBtn.textContent = i;
+            pageBtn.textContent = i + 1;
             if (i === currentPage) pageBtn.classList.add("active");
-            pageBtn.addEventListener("click", () =>
-                renderPaginatedQuestions(allQuestions, i)
-            );
+
+            (function (pageNumber) {
+                pageBtn.addEventListener("click", () =>
+                    fetchAndRenderQuestions(
+                        pageNumber,
+                        currentSearchKeyword,
+                        currentCategoryKey
+                    )
+                );
+            })(i);
+
             pagination.appendChild(pageBtn);
         }
 
+        const nextBtn = document.createElement("button");
+        nextBtn.textContent = "다음";
+        nextBtn.disabled = currentPage >= totalPages - 1;
+        nextBtn.addEventListener("click", () =>
+            fetchAndRenderQuestions(
+                currentPage + 1,
+                currentSearchKeyword,
+                currentCategoryKey
+            )
+        );
         pagination.appendChild(nextBtn);
 
-        // 기존 pagination 제거 후 다시 추가
         const oldPagination = document.querySelector(".pagination");
         if (oldPagination) oldPagination.remove();
+        questionsContainer.appendChild(pagination);
 
-        questionsContainer.appendChild(pagination); // 중앙 하단 위치
+        // 콘솔로 페이지네이션 상태 확인
+        console.log("📌 페이지네이션 렌더링 완료:", {
+            currentPage,
+            totalPages,
+        });
     }
 
-    // 검색 기능 (서버에서 검색 결과 가져오기)
     function fetchSearchResults() {
         const query = searchInput.value.trim();
-        if (query === "") return fetchQuestions();
-
-
-        const SEARCH_API = `/api/questions/keyword?keyword=${encodeURIComponent(
-            query
-        )}`;
-
-        fetch(SEARCH_API)
-            .then((response) => {
-                if (!response.ok)
-                    throw new Error(`HTTP 오류! 상태 코드: ${response.status}`);
-                return response.json();
-            })
-            .then((data) => {
-                allQuestions = data.content || [];
-                renderPaginatedQuestions(allQuestions, 1);
-            })
-            .catch((error) => {
-                console.error("검색 중 오류 발생:", error);
-                questionsContainer.innerHTML =
-                    "<p>검색 결과를 불러오는 데 문제가 발생했습니다.</p>";
-            });
+        currentSearchKeyword = query;
+        currentCategoryKey = "8"; // 검색 시 카테고리 필터 초기화
+        fetchAndRenderQuestions(0, query, currentCategoryKey);
     }
 
-    // 카테고리 필터링
     function filterByCategory(event) {
         const selectedCategory = event.target.dataset.category;
-        document.querySelectorAll(".question").forEach((question) => {
-            const questionCategory = question.getAttribute("data-category");
-            if (selectedCategory === "8" || questionCategory === selectedCategory) {
-                question.style.display = "block";
-            } else {
-                question.style.display = "none";
-            }
-        });
-
+        currentCategoryKey = selectedCategory;
+        currentSearchKeyword = ""; // 카테고리 선택 시 검색어 초기화
+        searchInput.value = "";
+        fetchAndRenderQuestions(0, "", currentCategoryKey);
     }
 
-    // 이벤트 등록
     categoryItems.forEach((item) => {
         item.addEventListener("click", filterByCategory);
     });
@@ -158,6 +163,5 @@ document.addEventListener("DOMContentLoaded", function () {
         if (e.key === "Enter") fetchSearchResults();
     });
 
-    // 초기 로딩
-    fetchQuestions();
+    fetchAndRenderQuestions();
 });

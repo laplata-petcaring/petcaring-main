@@ -9,6 +9,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/chat")
@@ -39,7 +40,7 @@ public class ChatController {
             String geminiResponse1 = geminiService.getGeminiResponse(keyword +
                     "이 재료가 강아지와 고양이가 먹을 수 있는지 그리고 영양성분과 어디에 좋은지 5줄로 요약해서 알려줘." +
                     "출처가 신뢰할 수 있는 정보만 알려줘야 해. 출처도 알려줘.");
-            return ResponseEntity.ok(geminiResponse1);
+            return ResponseEntity.ok(Map.of("geminiResponse", geminiResponse1));
         }
         else {
             String geminiResponse2 = geminiService.getGeminiResponse(nutrients + "이 영양성분표를 참고해서 " + keyword +
