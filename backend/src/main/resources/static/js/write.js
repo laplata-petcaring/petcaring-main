@@ -52,6 +52,8 @@ document.addEventListener("DOMContentLoaded", () => {
             contentInput.value = "";
             categories.forEach((c) => c.classList.remove("active"));
             selectedCategoryId = "";
+
+            window.location.href = "/html/QA/question.html"; // 게시글 목록으로 이동
         } catch (error) {
             alert("데이터 전송 중 오류 발생: " + error.message);
         }
