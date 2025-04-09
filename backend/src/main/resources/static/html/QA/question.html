@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko">
-<head>
+  <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>question</title>
@@ -8,91 +8,92 @@
     <link href="/css/header.css" rel="stylesheet" />
     <link href="/css/question.css" rel="stylesheet"/>
     <script defer src="/js/question.js"></script>
-</head>
+  </head>
 
-
-<body class="ququ">
-
-<div class="header">
-    <div class="menu">
+  <body class="ququ">
+    <div class="header">
+      <div class="menu">
         <div class="click">
-            <div class="logo">
-                <a href="/main">
-                    <img src="/img/logo.png"/></a>
-            </div>
-            <div class="menus">
-                <li><a href="/html/QA/question.html">Q&A</a></li>
-                <li><a href="/html/chat/chatbot.html">챗봇 뭉치</a></li>
-                <li><a href="/vote">펫트래블</a></li>
-                <li><a href="/html/mypage/mypage.html" id="my-page">마이페이지</a></li>
-            </div>
+          <div class="logo">
+            <a href="/main"> <img src="/img/logo.png" /></a>
+          </div>
+          <div class="menus">
+            <li><a href="/html/QA/question.html">Q&A</a></li>
+            <li><a href="/html/chat/chatbot.html">챗봇 뭉치</a></li>
+            <li><a href="/vote">펫트래블</a></li>
+            <li>
+              <a href="/html/mypage/mypage.html" id="my-page">마이페이지</a>
+            </li>
+          </div>
         </div>
+      </div>
     </div>
-</div>
 
-<div class="container">
-    <div class="search-notmove">
+    <div class="container">
+      <div class="search-notmove">
         <header>
-            <input type="text" placeholder="질문을 입력하세요" />
-            <button class="search-btn"><img src="/img/search.jpg" /></button>
+          <input type="text" placeholder="질문을 입력하세요" />
+          <button class="search-btn"><img src="/img/search.jpg" /></button>
         </header>
-    </div>
+      </div>
 
-    <main>
+      <main>
         <section class="questions"></section>
 
         <aside class="sidebar">
-            <aside class="categories">
-                <h3>카테고리</h3>
-                <ul class="categoriesul">
-                    <li data-category="8">전체</li>
-                    <li data-category="1">질병</li>
-                    <li data-category="2">치료</li>
-                    <li data-category="3">의약품</li>
-                    <li data-category="4">건강</li>
-                    <li data-category="5">음식</li>
-                    <li data-category="6">여행</li>
-                    <li data-category="7">생활</li>
-                </ul>
-            </aside>
+          <aside class="categories">
+            <h3>카테고리</h3>
+            <ul class="categoriesul">
+              <li data-category="8">전체</li>
+              <li data-category="1">질병</li>
+              <li data-category="2">치료</li>
+              <li data-category="3">의약품</li>
+              <li data-category="4">건강</li>
+              <li data-category="5">음식</li>
+              <li data-category="6">여행</li>
+              <li data-category="7">생활</li>
+            </ul>
+          </aside>
 
-            <div class="button-container">
-                <button class="button" id="ask-question-btn">
-                    질문하기 <img src="/img/pencle.png" />
-                </button>
-            </div>
+          <div class="button-container">
+            <button class="button" id="ask-question-btn">
+              질문하기 <img src="/img/pencle.png" />
+            </button>
+          </div>
         </aside>
-    </main>
-</div>
+      </main>
+    </div>
 
-<script>
-    document.getElementById("ask-question-btn").addEventListener("click", function() {
-        fetch("/api/auth/check")
-            .then(response => response.json())
-            .then(data => {
-                if (!data.authenticated) {
+    <script>
+      document
+        .getElementById("ask-question-btn")
+        .addEventListener("click", function () {
+          fetch("/api/auth/check")
+            .then((response) => response.json())
+            .then((data) => {
+              if (!data.authenticated) {
                 alert("로그인이 필요합니다!");
                 window.location.href = "/users/login"; // 로그인 페이지로 이동
-            } else {
+              } else {
                 window.location.href = "/html/QA/writing.html"; // 질문 작성 페이지로 이동
+              }
+            })
+            .catch((error) => console.error("Error:", error));
+        });
+      document.getElementById("my-page").addEventListener("click", function () {
+        event.preventDefault();
+        fetch("/api/auth/check")
+          .then((response) => response.json())
+          .then((data) => {
+            if (!data.authenticated) {
+              alert("로그인이 필요합니다!");
+              window.location.href = "/users/login"; // 로그인 페이지로 이동
+            } else {
+              window.location.href = "/html/mypage/mypage.html"; // 질문 작성 페이지로 이동
             }
-        })
-        .catch(error => console.error("Error:", error));
-    });
-    document.getElementById("my-page").addEventListener("click", function() {
-    event.preventDefault();
-    fetch("/api/auth/check")
-    .then(response => response.json())
-    .then(data => {
-        if (!data.authenticated) {
-        alert("로그인이 필요합니다!");
-        window.location.href = "/users/login"; // 로그인 페이지로 이동
-    } else {
-        window.location.href = "/html/mypage/mypage.html"; // 질문 작성 페이지로 이동
-    }
-    })
-        .catch(error => console.error("Error:", error));
-    });
-</script>
-</body>
+          })
+          .catch((error) => console.error("Error:", error));
+      });
+    </script>
+  </body>
 </html>

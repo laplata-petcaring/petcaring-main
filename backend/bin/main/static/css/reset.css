@@ -176,6 +176,7 @@
   font-weight: 300;
   font-size: 1.3em;
   margin-top: 20px; /*내용 부분*/
+  white-space: pre-line;
 }
 
 .answer .date {
