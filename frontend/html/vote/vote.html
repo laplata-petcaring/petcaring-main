@@ -199,6 +199,19 @@
       button:hover {
         box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
       }
+
+      .dog img {
+        width: 300px;
+        height: 300px;
+        align-items: center;
+        align-content: center;
+      }
+
+      .dog {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
     </style>
   </head>
   <body>
@@ -223,6 +236,10 @@
     <div class="container">
       <h4>반려동물과 어디로 갈지 고민된다면 투표하세요</h4>
       <h1>오늘 어디로 놀러가지?</h1>
+
+      <div class="dog">
+        <img src="/backend/src/main/resources/static/img/dog.gif" />
+      </div>
 
       <!-- 질문 1-2 -->
       <div id="question1" class="question active">
