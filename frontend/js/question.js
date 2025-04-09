@@ -22,7 +22,7 @@ document.addEventListener("DOMContentLoaded", function () {
       )}&page=${page}&size=${pageSize}`;
     } else if (category !== "8") {
       endpoint = `${BASE_URL}/questions/category/${category}?&page=${page}`; //`${BASE_URL}/questions/category?category=${category}&page=${page}&size=${pageSize}`;
-    } else {
+    } else {           ///api/questions/category/{categoryKey}
       endpoint = `${BASE_URL}/question?page=${page}&size=${pageSize}`;
     }
     // 콘솔 출력 추가
