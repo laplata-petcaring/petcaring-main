@@ -31,19 +31,34 @@ public class ChatController {
 
     @GetMapping("/search/{keyword}")
     public ResponseEntity<?> chatWithGemini(@PathVariable String keyword) {
+        String food = geminiService.getGeminiResponse(
+                keyword + "라는 문장에서 식재료 키워드 딱 한단어만 추출해주세요. " +
+                        "추출할 키워드가 없으면 없습니다.라고 출력해주세요."
+        );
+
+        // 불필요한 공백, 특수문자 제거
+        food = food.trim().replaceAll("[^가-힣a-zA-Z0-9]", "");
+
+        System.out.println("정제된 추출 키워드: " + food);
+
+        if ("없습니다".equals(food)) {
+            String geminiResponse3 = geminiService.getGeminiResponse(keyword +
+                    "에 대한 출처가 신뢰할 수 있는 정보만 알려줘야 해. 출처도 알려줘.");
+            return ResponseEntity.ok(Map.of("geminiResponse", geminiResponse3));
+        }
         //System.out.println("Keyword: " + keyword);
         // 1. MySQL DB에서 해당 키워드를 포함한 데이터를 검색
-        List<Nutrient> nutrients = nutrientService.searchNutrientByName(keyword);
+        List<Nutrient> nutrients = nutrientService.searchNutrientByName(food);
         //System.out.println("검색된 데이터 개수: " + nutrients.size());
         if (nutrients.isEmpty()) {
             // 2. MySQL DB에서 데이터가 없으면 Google Gemini API에 요청
-            String geminiResponse1 = geminiService.getGeminiResponse(keyword +
+            String geminiResponse1 = geminiService.getGeminiResponse(food +
                     "이 재료가 강아지와 고양이가 먹을 수 있는지 그리고 영양성분과 어디에 좋은지 5줄로 요약해서 알려줘." +
                     "출처가 신뢰할 수 있는 정보만 알려줘야 해. 출처도 알려줘.");
             return ResponseEntity.ok(Map.of("geminiResponse", geminiResponse1));
         }
         else {
-            String geminiResponse2 = geminiService.getGeminiResponse(nutrients + "이 영양성분표를 참고해서 " + keyword +
+            String geminiResponse2 = geminiService.getGeminiResponse(nutrients + "이 영양성분표를 참고해서 " + food +
                     "가 강아지와 고양이가 먹을 수 있는지 그리고 어디에 좋은지 3줄 요약해서 짧게 알려줘." +
                     "출처가 신뢰할 수 있는 정보만 알려줘야 해. 출처도 알려줘.");
             NutrientDto responseDto = new NutrientDto(nutrients, geminiResponse2);
