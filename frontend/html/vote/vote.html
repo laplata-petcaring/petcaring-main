@@ -94,7 +94,7 @@
         box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
         */
         border-radius: 20px;
-        margin-top: 200px;
+        margin-top: 100px;
       }
 
       h1 {
@@ -130,6 +130,7 @@
         text-align: center;
         margin: 0 auto;
         height: 250px;
+        margin-bottom: 100px;
         width: 410px;
       }
 
@@ -193,11 +194,25 @@
         font-size: 1.1rem;
         text-align: left;
 
-        padding-bottom: 150px;
+        padding-bottom: 100px;
+        margin-bottom: 100px;
       }
 
       button:hover {
         box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .dog img {
+        width: 300px;
+        height: 300px;
+        align-items: center;
+        align-content: center;
+      }
+
+      .dog {
+        display: flex;
+        justify-content: center;
+        align-items: center;
       }
     </style>
   </head>
@@ -223,6 +238,10 @@
     <div class="container">
       <h4>반려동물과 어디로 갈지 고민된다면 투표하세요</h4>
       <h1>오늘 어디로 놀러가지?</h1>
+
+      <div class="dog">
+        <img src="/backend/src/main/resources/static/img/dog.gif" />
+      </div>
 
       <!-- 질문 1-2 -->
       <div id="question1" class="question active">

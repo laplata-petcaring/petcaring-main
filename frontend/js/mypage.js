@@ -76,7 +76,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     questions.forEach((q) => {
       const li = document.createElement("li");
-      li.textContent = `${q.title} - ${q.content}`;
+
+      li.innerHTML = `<strong>${q.title}</strong> <br> ${q.content}`;
+
       li.addEventListener("click", () => {
         window.location.href = `/frontend/html/QA/answer.html?id=${q.questionKey}`;
       });
@@ -91,7 +93,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     answers.forEach((a) => {
       const li = document.createElement("li");
-      li.textContent = `질문 ${a.question}: ${a.content}`;
+      li.textContent = `${a.content}`;
       li.addEventListener("click", () => {
         window.location.href = `/frontend/html/QA/answer.html?id=${a.question}`;
       });

@@ -10,7 +10,6 @@
     <link href="/frontend/css/main.css" rel="stylesheet" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.10.1/lottie.min.js"></script>
 </head>
-
   <div class="header">
     <div class="menu">
       <div class="click">
@@ -57,7 +56,7 @@
     <div class="third_wrapper">
       <div class="first_square">
         <div class="square">
-          <div class="square1">
+          <div class="square1" onclick="window.location.href='/frontend/html/QA/question.html'">
             <img src="/backend/src/main/resources/static/img/icon_message.png">
             <h4 class="small_title">질문</h4>
             <h1 class="service_name">펫케어링</h1>
@@ -65,7 +64,7 @@
           </div>
         </div>
         <div class="square">
-          <div class="square2">
+          <div class="square2" onclick="window.location.href='/frontend/html/chat/chatbot.html'">
             <img src="/backend/src/main/resources/static/img/icon_shop.png">
             <h4 class="small_title">챗봇</h4>
             <h1 class="service_name">뭉치</h1>
@@ -73,7 +72,7 @@
               펫케어링 AI 챗봇</h3>
           </div>
         </div>
-        <div class="second_square">
+        <div class="second_square" onclick="window.location.href='/frontend/html/mypage/mypage.html'">
           <div class="square">
             <div class="square3">
               <img src="/backend/src/main/resources/static/img/icon_commu.png">
@@ -85,7 +84,7 @@
             </div>
           </div>
           <div class="square">
-            <div class="square4">
+            <div class="square4" onclick="window.location.href='/frontend/html/vote/vote.html'">
               <img src="/backend/src/main/resources/static/img/icon_map.png">
               <h4 class="small_title">여행</h4>
               <h1 class="service_name">펫트래블</h1>
@@ -129,10 +128,15 @@
       
     </div>
     <div class="six_wrapper">
+      <div class="left">
       <h3 class="six_mini">장소 추천</h3>
       <h1 class="six_text">✓ 반려동물과 <strong>함께하는 여행</strong></h1>
       <h2 class="six_sub">우리집 반려동물과 어디로 떠나면 좋을지 추천해드려요</h2>
-      
+      </div>
+      <div class="Rights">
+        
+      </div>
+        
       <div class="mockup-container">
         <img src="/backend/src/main/resources/static/img/pcmockupshadow.png" alt="MacBook Mockup" class="mockup-img">
         <div class="screen-slider">
@@ -146,13 +150,17 @@
 
 </div><!--wrap에 대한 -->
 
+   
+    <div class="black"><!--추후 내용 추가 예정-->
+      <img src="/backend/src/main/resources/static/img/subscribe.jpg">
+    </div>
     <div class="eight_wrapper">
       <h1 class="eight__first">
         반려동물과 함께하는 매일매일
       </h1>
       <div class="eight__second"><strong>유익한 정보로</strong> 알차게 채우세요</div>
       <div class="eight__third">
-        <button onclick="window.location.href='/frontend/html/QA/question.html'">시작하기</button>
+          <button onclick="window.location.href='/frontend/html/QA/question.html'">시작하기</button>
       </div>
 
     </div>
