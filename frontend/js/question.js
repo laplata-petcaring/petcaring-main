@@ -1,6 +1,5 @@
 document.addEventListener("DOMContentLoaded", function () {
-  const BASE_URL =
-    "https://0401b385-b0f4-4305-b446-68b112427948.mock.pstmn.io/api";
+  const BASE_URL = "https://0401b385-b0f4-4305-b446-68b112427948.mock.pstmn.io";
   const searchInput = document.querySelector("input[type='text']");
   const searchButton = document.querySelector(".search-btn");
   const questionsContainer = document.querySelector(".questions");
@@ -31,7 +30,7 @@ document.addEventListener("DOMContentLoaded", function () {
     console.log("📂 현재 카테고리:", category);
     console.log("📄 현재 페이지:", page);
 
-    fetch(endpoint)
+    fetch(BASE_URL + endpoint)
       .then((response) => {
         if (!response.ok) {
           throw new Error("서버 응답이 실패했습니다");
@@ -64,7 +63,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const answerUser = hasAnswer ? answerList[0].userId : "없음";
 
       qEl.innerHTML = `
-        <h3 class="question-title">${q.title}</h3>
+        <h3 class="question-title">Q. ${q.title}</h3>
         <p class="question-content">${q.content}</p>
         <span class="source"><img src="/img/profile.png" alt="plus" class="icon" />${answerUser}</span>
         <p class="answer-content">${answerContent}</p> 
