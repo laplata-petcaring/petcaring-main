@@ -15,41 +15,27 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // 로그아웃 요청
   logoutButton.addEventListener("click", function () {
-    const accessToken = localStorage.getItem("access_token"); // 저장된 토큰 가져오기
-
-    if (!accessToken) {
-      alert("로그인 상태가 아닙니다.");
-      return;
-    }
-
-    fetch("/api/auth/logout", {
-      method: "POST",
-      credentials: "include", // 쿠키 인증을 사용할 경우 포함
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${accessToken}`, // 토큰 포함
-      },
-    })
-      .then((response) => {
-        if (response.ok) {
-          return response.json();
-        } else {
-          return response.json().then((data) => {
-            throw new Error(data.message || "로그아웃 실패");
-          });
-        }
-      })
-      .then((data) => {
-        if (data.message === "Logged out successfully") {
-          alert("로그아웃 되었습니다.");
-          localStorage.removeItem("access_token"); // 토큰 삭제
-          window.location.href = "/html/main/main.html"; // 메인 페이지로 이동
-        }
-      })
-      .catch((error) => {
-        console.error("Logout error:", error);
-        alert("로그아웃에 실패했습니다. 다시 시도해주세요.");
-      });
+    fetch("/logout", {
+      method: "POST", headers: {
+        "Content-Type": "application/x-www-form-urlencoded",
+        //"X-CSRF-TOKEN": getCsrfToken() // CSRF 토큰이 필요할 수 있음
+      }})
+        .then((response) => {
+          if (response.redirected) {
+            // 서버가 리다이렉트 응답을 보낸 경우
+            window.location.href = response.url;
+          } else if (response.ok) {
+            // 리다이렉트가 없지만 성공적인 경우 (fallback)
+            alert("로그아웃 되었습니다.");
+            window.location.href = "/main";
+          } else {
+            throw new Error("로그아웃 실패");
+          }
+        })
+        .catch((error) => {
+          console.error("Logout error:", error);
+          alert("로그아웃에 실패했습니다. 다시 시도해주세요.");
+        });
   });
 
   // 질문 및 답변 목록 불러오기
@@ -76,7 +62,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     questions.forEach((q) => {
       const li = document.createElement("li");
-      li.textContent = `<strong>${q.title}</strong> <br> ${q.content}`;
+      li.innerHTML = `<strong>${q.title}</strong> <br> ${q.content}`;
       li.addEventListener("click", () => {
         window.location.href = `/html/QA/answer.html?id=${q.questionKey}`;
       });

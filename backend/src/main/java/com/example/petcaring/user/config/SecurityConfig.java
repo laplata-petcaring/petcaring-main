@@ -52,6 +52,12 @@ public class SecurityConfig {
                     .loginProcessingUrl("/users/login") // 로그인 처리 URL
                     .permitAll() // 로그인 페이지는 누구나 접근 가능
             )
+            .logout(logout -> logout
+                    .logoutUrl("/logout")  // 클라이언트가 호출할 로그아웃 URL
+                    .logoutSuccessUrl("/main")  // 로그아웃 후 리다이렉트할 URL
+                    .invalidateHttpSession(true)       // 세션 무효화
+                    .deleteCookies("JSESSIONID")       // 쿠키 삭제
+            )
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
                     .sessionFixation().migrateSession() // 세션 고정 보호
                     .maximumSessions(1) // 최대 동시 로그인 수 (1로 설정)
