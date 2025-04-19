@@ -52,10 +52,6 @@ test {
 tasks.withType(JavaCompile) {
     options.compilerArgs << "-parameters"
 }
-
-bootRun {
-    systemProperty "java.io.tmpdir", "/tmp"
-}
 jar {
     archiveBaseName = 'backend'
 }
