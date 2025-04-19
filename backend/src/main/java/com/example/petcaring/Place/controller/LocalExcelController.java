@@ -1,6 +1,6 @@
 package com.example.petcaring.Place.controller;
 
-import com.example.petcaring.Place.service.ExcelService;
+import com.example.petcaring.Place.service.LocalExcelService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -12,18 +12,18 @@ import java.io.IOException;
 
 @RestController
 @RequestMapping("/place/excel")
-public class ExcelController {
+public class LocalExcelController {
 
-    private final ExcelService excelService;
+    private final LocalExcelService localExcelService;
 
-    public ExcelController(ExcelService excelService) {
-        this.excelService = excelService;
+    public LocalExcelController(LocalExcelService localExcelService) {
+        this.localExcelService = localExcelService;
     }
 
     @PostMapping("/upload")
     public ResponseEntity<String> uploadExcel(@RequestParam("file") MultipartFile file) {
         try {
-            excelService.saveExcelData(file);
+            localExcelService.saveExcelData(file);
             return ResponseEntity.ok("엑셀 데이터가 성공적으로 저장되었습니다.");
         } catch (IOException e) {
             return ResponseEntity.status(500).body("파일 처리 중 오류 발생: " + e.getMessage());

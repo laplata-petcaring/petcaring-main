@@ -40,7 +40,7 @@ public class SecurityConfig {
                     .requestMatchers("/css/**", "/js/**", "/img/**").permitAll()  // static 파일 접근 허용
                     .requestMatchers("/users/login","/users/sign_up").permitAll()
                     .requestMatchers("/api/question/*/answer", "/api/question/*/answer/*").hasRole("ADMIN")  // 관리자 페이지는 ADMIN 권한 필요
-                    .requestMatchers("/api/question/**", "/api/question/my").hasAnyRole("USER","ADMIN") // 다른 페이지는 ROLE_USER 권한이 있어야 접근 가능
+                    .requestMatchers("/api/question/**", "/api/question/my", "/html/mypage/mypage.html").hasAnyRole("USER","ADMIN") // 다른 페이지는 ROLE_USER 권한이 있어야 접근 가능
                     .requestMatchers("/actuator/**").permitAll()
                     .anyRequest().permitAll()
             )

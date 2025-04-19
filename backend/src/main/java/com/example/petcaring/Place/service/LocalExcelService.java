@@ -15,11 +15,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Service
-public class ExcelService {
+public class LocalExcelService {
 
     private final LocalRepository localRepository;
 
-    public ExcelService(LocalRepository localRepository) {
+    public LocalExcelService(LocalRepository localRepository) {
         this.localRepository = localRepository;
     }
 
@@ -34,17 +34,12 @@ public class ExcelService {
 
                 Local local = new Local();
 
-                // localName (String)
-                local.setLocalName(getCellValueAsString(row.getCell(0)));
-
-                // placeName (String)
-                local.setPlaceName(getCellValueAsString(row.getCell(1)));
-
-                // address (String)
+                local.setName(getCellValueAsString(row.getCell(0)));
+                local.setCategory(getCellValueAsString(row.getCell(1)));
                 local.setAddress(getCellValueAsString(row.getCell(2)));
-
-                // url (String)
                 local.setUrl(getCellValueAsString(row.getCell(3)));
+                local.setLocalName(getCellValueAsString(row.getCell(4)));
+                local.setNumber(getCellValueAsInt(row.getCell(5)));
 
                 locals.add(local);
             }
@@ -56,11 +51,35 @@ public class ExcelService {
     // 문자열(String) 변환 (널 체크 포함)
     private String getCellValueAsString(Cell cell) {
         if (cell == null) return "";
-        return switch (cell.getCellType()) {
-            case STRING -> cell.getStringCellValue();
-            case NUMERIC -> String.valueOf(cell.getNumericCellValue()); // 숫자 → 문자열 변환
-            case BOOLEAN -> String.valueOf(cell.getBooleanCellValue());
-            default -> "";
-        };
+        try {
+            switch (cell.getCellType()) {
+                case STRING:
+                    return cell.getStringCellValue();
+                case NUMERIC:
+                    return String.valueOf((int) cell.getNumericCellValue()); // 소수점 제거
+                case BOOLEAN:
+                    return String.valueOf(cell.getBooleanCellValue());
+                case FORMULA:
+                    return cell.getCellFormula();
+                default:
+                    return "";
+            }
+        } catch (Exception e) {
+            return "";
+        }
     }
+
+    private int getCellValueAsInt(Cell cell) {
+        if (cell == null) return 0;
+        try {
+            return switch (cell.getCellType()) {
+                case NUMERIC -> (int) cell.getNumericCellValue();
+                case STRING -> Integer.parseInt(cell.getStringCellValue().trim());
+                default -> 0;
+            };
+        } catch (NumberFormatException e) {
+            return 0;
+        }
+    }
+
 }

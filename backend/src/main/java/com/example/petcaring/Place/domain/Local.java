@@ -17,14 +17,17 @@ public class Local {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
-    @Column(name = "localName")
-    private String localName;
-    @Column(name = "placeName")
-    private String placeName;
+    @Column(name = "name")
+    private String name;
+    @Column(name = "category")
+    private String category;
     @Column(name = "address")
     private String address;
     @Column(name = "url")
     private String url;
-
+    @Column(name = "localName")
+    private String localName;
+    @Column(name = "number")
+    private Integer number;
 }
 

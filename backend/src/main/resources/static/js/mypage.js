@@ -18,7 +18,6 @@ document.addEventListener("DOMContentLoaded", function () {
     fetch("/logout", {
       method: "POST", headers: {
         "Content-Type": "application/x-www-form-urlencoded",
-        //"X-CSRF-TOKEN": getCsrfToken() // CSRF 토큰이 필요할 수 있음
       }})
         .then((response) => {
           if (response.redirected) {
@@ -29,7 +28,7 @@ document.addEventListener("DOMContentLoaded", function () {
             alert("로그아웃 되었습니다.");
             window.location.href = "/main";
           } else {
-            throw new Error("로그아웃 실패");
+            window.location.href = "/users/login";
           }
         })
         .catch((error) => {
