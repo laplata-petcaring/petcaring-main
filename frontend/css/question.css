@@ -24,6 +24,7 @@
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   margin-top: 100px;
   border: 3px solid #0d0e3f;
+  margin-bottom: 25px;
 }
 
 .ququ input[type="text"] {
@@ -133,7 +134,7 @@
 }
 
 .ququ .answer-content {
-  color: #0d023f;
+  color: #4a4a4a;
 }
 
 .ququ .source {
@@ -173,4 +174,22 @@
   opacity: 0.5;
   pointer-events: none;
   cursor: default;
+}
+
+.answer-content {
+  background-color: rgb(247, 247, 247);
+  margin: 10px;
+  padding: 10px;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  max-height: 2.8em; /* 최대 높이만 설정 */
+  line-height: 1.6; /* 줄 간격 */
+
+  border-radius: 10px;
 }
