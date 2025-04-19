@@ -4,7 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const sendButton = document.getElementById("sendButton");
 
   const MOCK_SERVER_URL =
-    "https://0e1a3935-c8d9-4c46-86bd-dcc08ca1357e.mock.pstmn.io"; // ㅣ이것만 실제 서버 url로 바꿔주세요!!
+    "https://ca373687-94cf-4671-9415-a8847d6f93c1.mock.pstmn.io"; // ㅣ이것만 실제 서버 url로 바꿔주세요!!
 
   sendButton.addEventListener("click", sendMessage);
   userInput.addEventListener("keypress", (event) => {
