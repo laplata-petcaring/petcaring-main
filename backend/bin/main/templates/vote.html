@@ -201,6 +201,19 @@
         button:hover {
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
         }
+
+        .dog img {
+            width: 300px;
+            height: 300px;
+            align-items: center;
+            align-content: center;
+        }
+
+        .dog {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
     </style>
 </head>
 <body>
@@ -213,12 +226,12 @@
             <div class="menus">
                 <li>
                     <a href="/html/QA/question.html" title="정보" class="inform">
-                        <span class="inform">정보 Q&A</span>
+                        <span class="inform">Q&A</span>
                     </a>
                 </li>
                 <li>
                     <a href="/html/chat/chatbot.html" title="쇼핑" class="shop">
-                        <span class="shop">질문하기 사료</span>
+                        <span class="shop">챗봇 뭉치</span>
                     </a>
                 </li>
                 <li>
@@ -237,9 +250,11 @@
 </div>
 
 <div class="container">
-    <h4>반려동물과 어디로 갈지 고민된다면 투표하세요</h4>
+    <h4>반려동물과 어디로 갈지 고민될 때 추천받으세요</h4>
     <h1>오늘 어디로 놀러가지?</h1>
-
+    <div class="dog">
+        <img src="/img/dog.gif" />
+    </div>
     <!-- 질문 1-2 -->
     <div id="question1" class="question active">
         <div class="button-container">
