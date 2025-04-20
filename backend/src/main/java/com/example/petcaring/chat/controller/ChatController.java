@@ -36,31 +36,45 @@ public class ChatController {
                         "추출할 키워드가 없으면 없습니다.라고 출력해주세요."
         );
 
-        // 불필요한 공백, 특수문자 제거
         food = food.trim().replaceAll("[^가-힣a-zA-Z0-9]", "");
 
         System.out.println("정제된 추출 키워드: " + food);
 
         if ("없습니다".equals(food)) {
             String geminiResponse3 = geminiService.getGeminiResponse(keyword +
-                    "에 대한 출처가 신뢰할 수 있는 정보만 알려줘야 해. 출처도 알려줘.");
+                    "에 대한 출처가 신뢰할 수 있는 정보만 정확하게 알려줘야 해. 당신은 반려동물 전문가이며" +
+                    "실제 반려동물 전문가나 수의사처럼 알려줘." + "내용은 사람들이 이해하기 쉽게 글을 나열하지 말고 " +
+                    "가독성이 좋은 방식을 사용해서 총 3줄 요약해줘. 각 문장은 문단으로 나눠줘."
+            );
             return ResponseEntity.ok(Map.of("geminiResponse", geminiResponse3));
         }
         //System.out.println("Keyword: " + keyword);
-        // 1. MySQL DB에서 해당 키워드를 포함한 데이터를 검색
+        // DB에서 해당 키워드를 포함한 데이터를 검색
         List<Nutrient> nutrients = nutrientService.searchNutrientByName(food);
         //System.out.println("검색된 데이터 개수: " + nutrients.size());
         if (nutrients.isEmpty()) {
-            // 2. MySQL DB에서 데이터가 없으면 Google Gemini API에 요청
+            // DB에서 데이터가 없으면 API에 요청
             String geminiResponse1 = geminiService.getGeminiResponse(food +
-                    "이 재료가 강아지와 고양이가 먹을 수 있는지 그리고 영양성분과 어디에 좋은지 5줄로 요약해서 알려줘." +
-                    "출처가 신뢰할 수 있는 정보만 알려줘야 해. 출처도 알려줘.");
+                    "이 재료가 강아지와 고양이가 먹을 수 있는지 그리고 영양성분과 어디에 좋은지 " +
+                    "당신은 반려동물 전문가로서 실제 반려동물 전문가나 수의사처럼 알려줘. " +
+                    "위험하거나 먹지 않는 것이 좋은 재료인 경우에 가장 먼저 나오는 식재료 이름 한개만 빨간색으로 해줘." +
+                    "먹어도 괜찮다면 반려동물에게 가장 적합한 종류와 조리방법을 추천해줘! " +
+                    "위 추천 식재료 단어만 글씨색깔을 남색으로 해줘. " +
+                    "내용은 사람들이 이해하기 쉽게  글을 나열하지 말고 " +
+                    "가독성이 좋은 방식을 사용해서 총 5줄 요약하고 각 문장은 문단으로 나눠줘."
+            );
             return ResponseEntity.ok(Map.of("geminiResponse", geminiResponse1));
         }
         else {
-            String geminiResponse2 = geminiService.getGeminiResponse(nutrients + "이 영양성분표를 참고해서 " + food +
-                    "가 강아지와 고양이가 먹을 수 있는지 그리고 어디에 좋은지 3줄 요약해서 짧게 알려줘." +
-                    "출처가 신뢰할 수 있는 정보만 알려줘야 해. 출처도 알려줘.");
+            String geminiResponse2 = geminiService.getGeminiResponse(nutrients +
+                    "이 영양성분표의 각 영야성분의 수치를 반려동물 전문가의 역할로서 분석하고 " +
+                    "위험하거나 먹지 않는 것이 좋은 재료인 경우에 가장 먼저 나오는 식재료 이름 한개만 빨간색으로 해줘." +
+                    "먹어도 괜찮다면 영양 성분표에 나온 종류와 조리 방법을 보고 반려동물에게 가장 적합한 종류와 조리방법을 추천해줘! " +
+                    "반려동물에게 가장 적합한 종류와 조리방법을 표현한 단어만 글씨색깔을 남색으로 해줘. 이 내용은 문단을 나눠줘. 그리고 " +
+                    food + "가 강아지와 고양이가 먹을 수 있는지 그리고 어디에 좋은지 " +
+                    "당신은 반려동물 전문가로서 실제 반려동물 전문가나 수의사처럼 알려줘. " +
+                    "내용은 사람들이 이해하기 쉽게  글을 나열하지 말고 " +
+                    "가독성이 좋은 방식을 사용해서 총 3줄로 요약하고 각 문장은 문단으로 나눠줘.");
             NutrientDto responseDto = new NutrientDto(nutrients, geminiResponse2);
             return ResponseEntity.ok(responseDto);
         }

@@ -17,7 +17,7 @@ public class WebConfig implements WebMvcConfigurer {
     @Override
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/**")
-                .allowedOrigins("http://localhost:8080", "http://localhost:3000", "http://15.164.166.39:8080")
+                .allowedOrigins("http://localhost:8080", "http://localhost:3000", "http://43.202.9.123", "http://petcaring.site")
                 .allowedMethods("GET", "POST", "PUT", "DELETE") // 허용할 HTTP method
                 .allowCredentials(true); // 쿠키 인증 요청 // 클라이언트 도메인
     }

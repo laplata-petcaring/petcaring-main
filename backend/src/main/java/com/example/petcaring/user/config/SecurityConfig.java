@@ -50,6 +50,7 @@ public class SecurityConfig {
             .formLogin(formLogin -> formLogin
                     .loginPage("/users/login") // 로그인 페이지 URL
                     .loginProcessingUrl("/users/login") // 로그인 처리 URL
+                    .defaultSuccessUrl("/main", true)
                     .permitAll() // 로그인 페이지는 누구나 접근 가능
             )
             .logout(logout -> logout
