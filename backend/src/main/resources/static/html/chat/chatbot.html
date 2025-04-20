@@ -110,7 +110,7 @@
                 </li>
                 <li>
                     <a href="/html/mypage/mypage.html" title="마이페이지" class="mypage" id="my-page">
-                        <span class="mypage">마이페이지</span>
+                        <span class="mypage" id="my-page-label">마이페이지</span>
                     </a>
                 </li>
             </div>
@@ -135,19 +135,29 @@
     </div>
 </div>
 <script>
-    document.getElementById("my-page").addEventListener("click", function() {
-        event.preventDefault();
+    // 페이지 로딩 시 로그인 상태 확인
+    window.addEventListener("DOMContentLoaded", function () {
         fetch("/api/auth/check")
             .then(response => response.json())
             .then(data => {
-                if (!data.authenticated) {
-                    alert("로그인이 필요합니다!");
-                    window.location.href = "/users/login"; // 로그인 페이지로 이동
+                const label = document.getElementById("my-page-label");
+                const myPageLink = document.getElementById("my-page");
+
+                if (data.authenticated) {
+                    label.textContent = "마이페이지";
+                    myPageLink.onclick = function (event) {
+                        event.preventDefault();
+                        window.location.href = "/html/mypage/mypage.html";
+                    };
                 } else {
-                    window.location.href = "/html/mypage/mypage.html"; // 질문 작성 페이지로 이동
+                    label.textContent = "로그인";
+                    myPageLink.onclick = function (event) {
+                        event.preventDefault();
+                        window.location.href = "/users/login";
+                    };
                 }
             })
-            .catch(error => console.error("Error:", error));
+            .catch((error) => console.error("Error:", error));
     });
 </script>
 </body>

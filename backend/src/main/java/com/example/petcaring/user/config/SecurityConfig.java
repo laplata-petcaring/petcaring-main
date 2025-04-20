@@ -23,6 +23,8 @@ import static org.springframework.security.config.Customizer.withDefaults;
 public class SecurityConfig {
     private final CustomUserDetailsService customUserDetailsService;
     private final CustomAccessDeniedHandler customAccessDeniedHandler;
+    @Autowired
+    private CustomLoginSuccessHandler customLoginSuccessHandler;
 
     @Autowired
     public SecurityConfig(@Lazy CustomUserDetailsService customUserDetailsService, CustomAccessDeniedHandler customAccessDeniedHandler) {
@@ -50,7 +52,7 @@ public class SecurityConfig {
             .formLogin(formLogin -> formLogin
                     .loginPage("/users/login") // 로그인 페이지 URL
                     .loginProcessingUrl("/users/login") // 로그인 처리 URL
-                    .defaultSuccessUrl("/main", true)
+                    .successHandler(customLoginSuccessHandler)
                     .permitAll() // 로그인 페이지는 누구나 접근 가능
             )
             .logout(logout -> logout
