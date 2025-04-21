@@ -40,6 +40,25 @@
                 Copyright by La plata. All Rights Reserved.
             </div>
         </div>
-        
     </body>
+    <script>
+        // 주소창에서 redirect 파라미터 추출
+        const params = new URLSearchParams(window.location.search);
+        const redirect = params.get("redirect");
+
+        // hidden input에 추가
+        if (redirect) {
+            const input = document.createElement("input");
+            input.type = "hidden";
+            input.name = "redirect";
+            input.value = redirect;
+
+            // 로그인 form에 삽입
+            const form = document.querySelector("form");
+            if (form) {
+                form.appendChild(input);
+            }
+        }
+    </script>
+
 </html>
