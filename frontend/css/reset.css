@@ -436,3 +436,7 @@
 .mypage #answer-list li:hover {
   background: #f4f4f4;
 }
+#regionSelect {
+  margin: 10px 0;
+  padding: 6px;
+}

@@ -5,216 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>반려동물 장소 추천</title>
     <link href="/frontend/css/reset.css" rel="stylesheet" />
-    <style>
-      /*헤더 부분 */
-      a {
-        text-decoration: none; /* 밑줄 제거 */
-        color: inherit; /* 부모 요소의 색상 상속 */
-      }
-
-      a:visited {
-        color: inherit; /* 방문한 링크 색상도 상속 */
-      }
-
-      a:hover,
-      a:focus {
-        text-decoration: none; /* 호버 및 포커스 시 밑줄 제거 */
-      }
-
-      .header {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        background-color: #fff;
-        box-shadow: 0 0 3px rgb(202, 202, 202);
-        align-items: center;
-        justify-content: space-between;
-        padding-left: 16px;
-        padding-right: 16px;
-        margin-left: auto;
-        margin-right: auto;
-        min-width: 1172px;
-        height: 70px;
-      }
-      .click {
-        display: flex;
-        margin-top: 25px;
-      }
-      .menus {
-        width: 400px;
-      }
-      .nav {
-        display: inline-block;
-        text-shadow: #eaeaea;
-      }
-      .nav__wrapper {
-        background-color: #f8f8f8;
-        list-style: none;
-      }
-      .menu {
-        display: flex;
-        margin-left: 18vw;
-      }
-      .menus {
-        margin-left: 35vw;
-        color: #0d0e3f;
-      }
-      .click li {
-        display: inline-block;
-        margin-left: 10px;
-        font-size: 100%;
-      }
-      .click li :hover {
-        color: #6da9df;
-        text-shadow: rgb(227, 227, 227) 1px 0 10px;
-      }
-
-      @media screen and (max-width: 480px) {
-        .click .menus {
-          font-display: none;
-        }
-      }
-
-      /* 투표 부분 */
-      body {
-        font-family: Arial, sans-serif;
-        background-color: #ffffff; /* 배경을 흰색으로 */
-        margin: 0;
-        padding: 0;
-        color: #0d0e3f; /* 남색 */
-      }
-
-      .container {
-        width: 55%;
-        margin: 0 auto;
-        padding: 0px;
-        /*
-        background-color: #f9f9f9; /* 흰색 배경
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        */
-        border-radius: 20px;
-        margin-top: 100px;
-      }
-
-      h1 {
-        text-align: center;
-        font-size: 3rem;
-        color: #0d0e3f;
-      }
-
-      h4 {
-        text-align: center;
-        font-weight: 600;
-        color: #0d0e3f;
-      }
-      h5 {
-        font-weight: 400;
-      }
-      .question {
-        margin-bottom: 20px;
-        display: none; /* 기본적으로 질문 숨김 */
-      }
-
-      .question.active {
-        display: block; /* active 클래스를 추가한 질문만 표시 */
-      }
-
-      #recommendationResult {
-        margin-top: 20px;
-        padding: 50px;
-        background-color: #f2f2f7; /* 추천 결과 배경색 */
-        display: none; /* 기본적으로 숨김 */
-        border-radius: 10px;
-        font-size: 1.2rem;
-        text-align: center;
-        margin: 0 auto;
-        height: 250px;
-        margin-bottom: 100px;
-        width: 410px;
-      }
-
-      .button-container {
-        display: flex;
-        justify-content: space-between;
-        gap: 10px;
-      }
-
-      .button-container button {
-        width: 48%; /* 버튼 크기 조정 */
-      }
-      .dasi {
-        width: 160px;
-        height: 50px;
-        margin: auto 0;
-        text-align: center;
-        padding: 3px;
-        display: inline;
-        text-decoration-line: underline;
-        margin-top: 10px;
-      }
-
-      .dasi:hover {
-        box-shadow: none;
-      }
-      @media (max-width: 768px) {
-        .container {
-          width: 90%;
-        }
-        button {
-          padding-bottom: 10px;
-        }
-      }
-
-      #recommendationResult h2 {
-        text-align: left;
-      }
-
-      #recommendationResult #result {
-        text-align: left;
-      }
-
-      .highlight {
-        font-size: 20px;
-        font-weight: bold;
-        color: #ff6600; /* 원하는 색상으로 변경 가능 */
-      }
-
-      button {
-        background-color: #f2f2f7; /* 흰색 배경 */
-        color: rgb(0, 0, 0);
-        padding: 15px 30px;
-        border: none;
-        cursor: pointer;
-        width: 100%;
-        height: 220px;
-        margin-top: 10px;
-        border-radius: 10px; /* 직사각형 디자인 */
-        overflow: hidden;
-        font-size: 1.1rem;
-        text-align: left;
-
-        padding-bottom: 100px;
-        margin-bottom: 100px;
-      }
-
-      button:hover {
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-      }
-
-      .dog img {
-        width: 300px;
-        height: 300px;
-        align-items: center;
-        align-content: center;
-      }
-
-      .dog {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-      }
-    </style>
+    <link href="/frontend/css/vote.css" rel="stylesheet" />
   </head>
   <body>
     <div class="header">
@@ -243,15 +34,15 @@
         <img src="/backend/src/main/resources/static/img/dog.gif" />
       </div>
 
-      <div id="app">
+      <div id="sdata-container">
         <div class="question" id="question"></div>
         <div class="options" id="options"></div>
+
         <div class="result" id="result"></div>
       </div>
+
       <!-- 추천 결과 -->
       <div id="recommendationResult">
-        <h2>추천 장소는 ( •_•)?</h2>
-        <p id="result"></p>
         <div class="dasi">
           <button class="dasi" onclick="window.location.reload();">
             다시하기
@@ -335,7 +126,7 @@
 
       const resultData = {
         해수욕장: {
-          img: "/images/propose_1.png",
+          img: "images/propose__1.png",
           desc: "햇살 가득한 바닷가에서 멍멍이와 일광욕을 즐겨보세요!",
           info: "모래사장에서는 리드줄을 꼭 챙기세요.",
         },
@@ -414,6 +205,65 @@
       let currentNode = tree;
       let question = "어떤 장소가 좋나요?";
       let history = [];
+      let selectedRegionNumber = 0;
+
+      function sdataChange() {
+        const regionSelect = document.getElementById("regionSelect");
+        selectedRegionNumber = parseInt(regionSelect.value);
+
+        const resultTitle = document.querySelector("#result h2");
+        if (resultTitle) {
+          const categoryText = resultTitle.textContent.replace(
+            "추천 장소: ",
+            ""
+          );
+          const category = categoryText;
+          const number = selectedRegionNumber;
+          const currentPage = 0;
+
+          const url = `https://6519e736-f2e5-4aef-a096-c0dc2ee95436.mock.pstmn.io/api/localInfo?category=${encodeURIComponent(
+            category
+          )}&number=${number}&page=${currentPage}`;
+
+          console.log("API 요청 URL:", url);
+
+          fetch(url)
+            .then((res) => res.json())
+            .then((response) => {
+              const localInfos = response.list || [];
+              const localInfoContainer =
+                document.getElementById("localInfoContainer");
+              localInfoContainer.innerHTML = ""; // 초기화
+
+              const infoHTML = localInfos
+                .map((info) => {
+                  return `
+                    <div class="local-item">
+                      <h3>${info.name}</h3>
+                      <p><strong>위치:</strong> ${info.address}</p>
+                      ${
+                        info.url
+                          ? `<p><a href="${info.url}" target="_blank">자세히 보기</a></p>`
+                          : ""
+                      }
+                    </div>
+                  `;
+                })
+                .join("");
+
+              localInfoContainer.innerHTML = `
+                <h3>📍 ${category} 관련 지역 정보</h3>
+                ${infoHTML || "<p>관련 지역 정보가 없습니다.</p>"}
+              `;
+            })
+            .catch((error) => {
+              console.error("API 요청 실패:", error);
+              document.getElementById(
+                "localInfoContainer"
+              ).innerHTML = `<p>추가 정보를 불러오는 데 실패했어요 🥲</p>`;
+            });
+        }
+      }
 
       function renderQuestion() {
         const questionDiv = document.getElementById("question");
@@ -438,7 +288,10 @@
 
         const nextNode = currentNode[question][answer];
         if (typeof nextNode === "string") {
-          showResult(nextNode);
+          //만약 선택지가 스트링이면 마지막 질문을 의미하므로로
+          showResult(nextNode); //결과값을 보여줘라
+          const optionsDiv = document.getElementById("options");
+          optionsDiv.style.display = "none"; //옵션 클래스값을 안보임 처리리
         } else {
           question = Object.keys(nextNode)[0];
           currentNode = nextNode;
@@ -446,18 +299,148 @@
         }
       }
 
+      let currentPage = 0; // 0부터 시작
+
       function showResult(resultKey) {
         const resultDiv = document.getElementById("result");
         const data = resultData[resultKey];
-        resultDiv.innerHTML = `
-        <h2>추천 장소: ${resultKey}</h2>
-        <img src="${data.img}" alt="${resultKey}">
-        <p><strong>${data.desc}</strong></p>
-        <p>${data.info}</p>
-      `;
 
-        document.getElementById("question").textContent = "";
-        document.getElementById("options").innerHTML = "";
+        resultDiv.innerHTML = `
+    <h2>추천 장소: ${resultKey}</h2>
+    <img src="${data.img}" alt="${resultKey}">
+    <p><strong>${data.desc}</strong></p>
+    <p><strong>Tip:</strong>${data.info}</p>
+    
+    <label for="regionSelect">지역 선택: </label>
+    <select id="regionSelect">
+      <option value="0">전체</option>
+      <option value="1">경기도</option>
+      <option value="2">서울특별시</option>
+      <option value="3">인천광역시</option>
+      <option value="4">강원도</option>
+      <option value="5">대전광역시</option>
+      <option value="6">세종특별자치시</option>
+      <option value="7">충청북도</option>
+      <option value="8">광주광역시</option>
+      <option value="9">전라도</option>
+      <option value="10">울산광역시</option>
+      <option value="11">충청남도</option>
+      <option value="12">부산광역시</option>
+      <option value="13">제주특별자치도</option>
+    </select>
+    <div id="localInfoContainer">지역 정보를 불러오는 중...</div>
+    <div id="pagination" style="margin-top: 10px; display: flex; gap: 5px; align-items: center;">
+    <button id="prevBtn">이전</button>
+    <div id="pageNumbers" style="display: flex; gap: 5px;"></div>
+    <button id="nextBtn">다음</button>
+
+    <button class="dasi" onclick="window.location.reload();">
+            다시하기
+    </button>
+    </div>
+
+  
+    <div id="pageNumbers" style="margin-top: 10px;"></div>
+  `;
+
+        const regionSelect = document.getElementById("regionSelect");
+        const prevBtn = document.getElementById("prevBtn");
+        const nextBtn = document.getElementById("nextBtn");
+
+        regionSelect.addEventListener("change", () => {
+          currentPage = 0;
+          fetchLocalInfo(resultKey, regionSelect.value);
+        });
+
+        prevBtn.addEventListener("click", () => {
+          if (currentPage > 0) {
+            currentPage--;
+            fetchLocalInfo(resultKey, regionSelect.value);
+          }
+        });
+
+        nextBtn.addEventListener("click", () => {
+          currentPage++;
+          fetchLocalInfo(resultKey, regionSelect.value);
+        });
+
+        fetchLocalInfo(resultKey, 0);
+      }
+
+      function fetchLocalInfo(category, regionNumber) {
+        const container = document.getElementById("localInfoContainer");
+        const pageIndicator = document.getElementById("pageIndicator");
+        const prevBtn = document.getElementById("prevBtn");
+        const nextBtn = document.getElementById("nextBtn");
+        const pageNumbersDiv = document.getElementById("pageNumbers");
+
+        const url = `https://6519e736-f2e5-4aef-a096-c0dc2ee95436.mock.pstmn.io/api/localInfo?category=${encodeURIComponent(
+          category
+        )}&number=${regionNumber}&page=${currentPage}`;
+
+        fetch(url)
+          .then((res) => res.json())
+          .then((response) => {
+            const items = response.list;
+            const totalPages = response.totalPages;
+            const current = response.pageable.pageNumber;
+            const isLast = response.last;
+
+            if (!items || items.length === 0) {
+              container.innerHTML = "<p>표시할 데이터가 없습니다.</p>";
+              pageIndicator.textContent = "";
+              prevBtn.disabled = true;
+              nextBtn.disabled = true;
+              pageNumbersDiv.innerHTML = "";
+              return;
+            }
+
+            // 리스트 출력
+            container.innerHTML = items
+              .map(
+                (item) => `
+            <div class="local-item">
+              <h3>${item.name}</h3>
+              <p><strong>주소:</strong> ${item.address}</p>
+              ${
+                item.url
+                  ? `<p><a href="${item.url}" target="_blank">자세히 보기</a></p>`
+                  : ""
+              }
+            </div>
+          `
+              )
+              .join("");
+
+            // 페이지 표시
+            //pageIndicator.textContent = `페이지 ${current + 1} / ${totalPages}`;
+
+            // 버튼 활성/비활성
+            prevBtn.disabled = current === 0;
+            nextBtn.disabled = isLast;
+
+            // 숫자 페이지 버튼 생성
+            pageNumbersDiv.innerHTML = "";
+            for (let i = 0; i < totalPages; i++) {
+              const pageBtn = document.createElement("button");
+              pageBtn.textContent = i + 1;
+              pageBtn.style.margin = "0 3px";
+              if (i === current) {
+                pageBtn.style.fontWeight = "bold";
+                pageBtn.disabled = true;
+              }
+              pageBtn.addEventListener("click", () => {
+                currentPage = i;
+                fetchLocalInfo(category, regionNumber);
+              });
+              pageNumbersDiv.appendChild(pageBtn);
+            }
+          })
+          .catch((error) => {
+            console.error("데이터 로드 실패:", error);
+            container.innerHTML = "<p>데이터를 불러오는 데 실패했습니다.</p>";
+          });
+        //optionsDiv.style.display = "none"; // 이 줄만 추가하면 끝!
       }
 
       // 시작 시 질문 렌더링

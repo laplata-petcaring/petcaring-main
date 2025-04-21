@@ -22,7 +22,11 @@
         <li><a href="/html/QA/question.html">Q&A</a></li>
         <li><a href="/html/chat/chatbot.html">챗봇 뭉치</a></li>
         <li><a href="/vote">펫트래블</a></li>
-        <li><a href="/html/mypage/mypage.html">마이페이지</a></li>
+        <li>
+          <a href="/html/mypage/mypage.html" title="마이페이지" class="mypage" id="my-page">
+            <span class="mypage" id="my-page-label">마이페이지</span>
+          </a>
+        </li>
       </div>
     </div>
   </div>
@@ -258,5 +262,29 @@
     //path: '/json/Home_Scene.json' // JSON 경로
   });
 
+  // 페이지 로딩 시 로그인 상태 확인
+  window.addEventListener("DOMContentLoaded", function () {
+    fetch("/api/auth/check")
+            .then(response => response.json())
+            .then(data => {
+              const label = document.getElementById("my-page-label");
+              const myPageLink = document.getElementById("my-page");
+
+              if (data.authenticated) {
+                label.textContent = "마이페이지";
+                myPageLink.onclick = function (event) {
+                  event.preventDefault();
+                  window.location.href = "/html/mypage/mypage.html";
+                };
+              } else {
+                label.textContent = "로그인";
+                myPageLink.onclick = function (event) {
+                  event.preventDefault();
+                  window.location.href = "/users/login";
+                };
+              }
+            })
+            .catch((error) => console.error("Error:", error));
+  });
 </script>
 </html>
