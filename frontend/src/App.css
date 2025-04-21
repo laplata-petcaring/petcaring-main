@@ -1,38 +1,484 @@
-.App {
+/*헤더 부분 */
+a {
+  text-decoration: none; /* 밑줄 제거 */
+  color: inherit; /* 부모 요소의 색상 상속 */
+}
+
+a:visited {
+  color: inherit; /* 방문한 링크 색상도 상속 */
+}
+
+a:hover,
+a:focus {
+  text-decoration: none; /* 호버 및 포커스 시 밑줄 제거 */
+}
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: #fff;
+  box-shadow: 0 0 3px rgb(202, 202, 202);
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 16px;
+  padding-right: 16px;
+  margin-left: auto;
+  margin-right: auto;
+  min-width: 1172px;
+  height: 70px;
+}
+.click {
+  display: flex;
+  margin-top: 25px;
+}
+.menus {
+  width: 400px;
+}
+.nav {
+  display: inline-block;
+  text-shadow: #eaeaea;
+}
+.nav__wrapper {
+  list-style: none;
+}
+.menu {
+  display: flex;
+  margin-left: 18vw;
+}
+.menus {
+  margin-left: 35vw;
+  color: #0d0e3f;
+}
+.click li {
+  display: inline-block;
+  margin-left: 10px;
+  font-size: 100%;
+}
+.click li :hover {
+  color: #6da9df;
+  text-shadow: rgb(227, 227, 227) 1px 0 10px;
+}
+
+@media screen and (max-width: 480px) {
+  .click .menus {
+    font-display: none;
+  }
+}
+
+/* 투표 부분 */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #ffffff; /* 배경을 흰색으로 */
+  margin: 0;
+  padding: 0;
+  color: #0d0e3f; /* 남색 */
+}
+
+.container {
+  margin: 0 auto;
+  padding: 0px;
+  /*
+        background-color: #f9f9f9; /* 흰색 배경
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        */
+  border-radius: 20px;
+  margin-top: 100px;
+  text-align: center;
+  width: 55%;
+}
+.reco {
+  font-size: 2em;
+  text-align: left;
+  margin-left: 10%;
+  margin-bottom: -85px;
+  padding-top: 100px;
+  color: #9dcce0;
+  text-shadow: #a4a6d3;
+}
+
+h1 {
+  text-align: center;
+  font-size: 3.5rem;
+  color: #8989b5;
+}
+h2 {
+  font-size: 4em;
+  text-align: left;
+  margin-left: 10%;
+  color: #3f6383;
+}
+h4 {
+  text-align: center;
+  font-weight: 600;
+  color: #55a7c9;
+  font-size: 3em;
+}
+h5 {
+  font-weight: 400;
+}
+.question {
+  margin-bottom: 20px;
+  display: none; /* 기본적으로 질문 숨김 */
+}
+
+.question.active {
+  display: block; /* active 클래스를 추가한 질문만 표시 */
+}
+
+#recommendationResult {
+  margin-top: 20px;
+  padding: 50px;
+  background-color: #f2f2f7; /* 추천 결과 배경색 */
+  display: none; /* 기본적으로 숨김 */
+  border-radius: 10px;
+  font-size: 1.2rem;
+  text-align: center;
+  margin: 0 auto;
+  height: 250px;
+  margin-bottom: 100px;
+  width: 410px;
+}
+
+.button-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 10em;
+}
+
+.button-container button {
+  width: 48%; /* 버튼 크기 조정 */
+}
+.dasi {
+  width: 160px;
+  height: 50px;
+  margin: auto 0;
+  text-align: center;
+  padding: 3px;
+  display: inline;
+  text-decoration-line: underline;
+  margin-top: 10px;
+}
+
+.dasi:hover {
+  box-shadow: none;
+}
+@media (max-width: 768px) {
+  .container {
+    width: 90%;
+  }
+  button {
+    padding-bottom: 10px;
+  }
+}
+
+#recommendationResult h2 {
+  text-align: left;
+}
+
+#recommendationResult #result {
+  text-align: left;
+}
+
+.highlight {
+  font-size: 20px;
+  font-weight: bold;
+  color: #ff6600; /* 원하는 색상으로 변경 가능 */
+}
+
+button {
+  background-color: #f2f2f7; /* 흰색 배경 */
+  color: rgb(0, 0, 0);
+  padding: 15px 30px;
+  border: none;
+  cursor: pointer;
+  width: 50%;
+  height: 220px;
+  margin-top: 10px;
+  border-radius: 10px; /* 직사각형 디자인 */
+  overflow: hidden;
+  font-size: 1.1rem;
+  text-align: center;
+  align-items: center;
+  padding-bottom: 100px;
+  margin-bottom: 100px;
+}
+
+button:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/*추가한 코드*/
+
+/* 이전 질문은 숨기고 결과만 보이게 */
+.history-box {
+  margin-bottom: 30px;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.history-entry {
+  display: none; /* 이전 질문은 숨깁니다. */
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+/* 결과가 나온 경우에만 표시 */
+.result-box {
+  margin-bottom: 30px;
+  background-color: #ffffff;
+  padding: 15px;
+  border-radius: 12px;
+}
+.result-heading {
+  font-size: 22px; /* 결과 제목 크기 더 크게 */
+  font-weight: bold;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.result-heading {
+  background: linear-gradient(
+    90deg,
+    rgba(219, 255, 241, 1) 0%,
+    rgba(219, 255, 241, 1) 20%,
+    rgba(173, 217, 255, 0.33) 100%
+  );
+  height: 400px;
+  border-radius: 1cqi;
+  margin: 120px;
+}
+.result-details {
+  margin-top: 15px;
+}
+
+.result-img-container {
+  width: 100%;
+  max-width: 800px; /* 이미지 크기 키움 */
+  margin: 0 auto;
+}
+
+.result-img {
+  width: 100%;
+  height: auto;
+  border-radius: 50px;
+}
+
+.result-desc,
+.result-info {
+  margin-top: 10px;
+  font-size: 18px; /* 텍스트 크기 조금 더 크게 */
+}
+
+/* 현재 질문만 보이게 */
+.current-question {
+  margin-top: 30px;
+  display: block;
+}
+
+.current-question .question-box {
+  font-size: 24px; /* 질문 크기 더 크게 */
+}
+
+.option-buttons {
+  margin-top: 30px;
+}
+
+.option-button {
+  margin: 10px;
+  padding: 15px;
+  font-size: 2em; /* 버튼 텍스트 크기 더 크게 */
+  cursor: pointer;
+  color: #221d60;
+}
+
+.option-button:disabled {
+  background-color: #ddd;
+}
+
+.reset-button-container {
+  margin-top: 130px;
+  margin: 0 auto;
+  width: 800px;
+}
+
+.reset-button {
+  padding: 15px;
+  font-size: 2em; /* 리셋 버튼 크기 더 크게 */
+  cursor: pointer;
+  font-weight: 300;
+}
+
+.region-box-box {
+  height: 400px;
+  border-radius: 1cqi;
+  margin: 120px;
+  text-size-adjust: 5em;
+}
+
+/* 버튼 컨테이너 스타일 */
+.region-box-box {
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  flex-wrap: wrap; /* 버튼을 여러 줄로 정렬 */
+  justify-content: center; /* 중앙 정렬 */
+  gap: 10px; /* 버튼 간격 */
+  margin-top: 220px;
+}
+
+/* 각 버튼 스타일 */
+.location-button {
+  background-color: #dbfff1; /* 기본 배경색 */
+  color: #474747; /* 글자 색 */
+  padding: 8px 16px; /* 여백을 좀 더 크게 설정 */
+  border: none; /* 테두리 제거 */
+  border-radius: 5px; /* 둥근 모서리 */
+  font-size: 32px; /* 글씨 크기 키우기 */
+  cursor: pointer; /* 클릭 커서 */
+  transition: background-color 0.3s, transform 0.2s; /* 애니메이션 효과 */
+  width: 200px; /* 버튼 크기 제한 */
+}
+
+.location-button:hover {
+  background-color: #bdf8e1; /* hover 시 배경색 */
+  transform: scale(1.05); /* hover시 살짝 커지는 효과 */
+}
+
+.location-button:active {
+  background-color: #bdf8e1; /* 클릭 시 배경색 */
+  transform: scale(1); /* 클릭시 크기 원래대로 */
+}
+
+.location-button:focus {
+  outline: none; /* 클릭 후 focus 스타일 제거 */
+}
+
+.location-button:disabled {
+  background-color: #ccc; /* 비활성화 버튼 색상 */
+  cursor: not-allowed; /* 비활성화시 커서 변경 */
+}
+
+.place-card {
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  margin-bottom: 24px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.place-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.place-card h2 {
+  font-size: 24px;
+  font-weight: 800;
+  color: #2c3e50;
+  margin-bottom: 16px;
+}
+
+.place-card h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #34495e;
+  margin-bottom: 12px;
+}
+
+.place-card p {
+  font-size: 15px;
+  color: #555;
+  margin: 6px 0;
+  line-height: 1.5;
+}
+
+.place-card strong {
+  color: #222;
+  font-weight: 600;
+}
+
+.place-card a {
+  color: #3498db;
+  font-weight: 500;
+  transition: color 0.2s ease, text-decoration 0.2s ease;
+}
+
+.place-card a:hover {
+  color: #1d6fa5;
+  text-decoration: underline;
+}
+
+/* 버튼이 들어가는 wrapper가 있다면 같이 개선해줘도 좋아 */
+.btn-wrapper {
+  margin-top: 12px;
+}
+
+.btn-wrapper {
+  margin-top: 10px;
+}
+
+.link-button {
+  display: inline-block;
+  padding: 8px 16px;
+  background-color: #3182f6;
+  color: #fff;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 14px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.link-button:hover {
+  background-color: #1f64e0;
+  transform: translateY(-2px);
+}
+
+.link-button:active {
+  background-color: #184fb8;
+  transform: scale(0.98);
+}
+.pagination {
+  margin-top: 2rem;
+  display: flex;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  gap: 0.5rem;
+}
+
+.pagination button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 12px;
+  background-color: #f5f5f5;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.pagination button:hover {
+  background-color: #e0e0e0;
+}
+
+.pagination button.active {
+  background-color: #3182f6;
   color: white;
+  font-weight: bold;
 }
 
-.App-link {
-  color: #61dafb;
+.option-button {
+  background-color: #f2f2f7;
+  color: rgb(0, 0, 0);
+  padding: 15px 30px;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+  margin-top: 10px;
+  border-radius: 10px;
+  overflow: hidden;
+  font-size: 2.1rem;
+  text-align: center;
+  padding-bottom: 150px;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.option-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
 }

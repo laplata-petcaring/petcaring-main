@@ -1,4 +1,19 @@
-import logo from './logo.svg';
+import React from "react";
+import RecommendationPage from "./chat/RecommendationPage";
+
+import "./App.css"; // CSS 파일 import
+
+function App() {
+  return (
+    <div className="App">
+      <RecommendationPage />
+    </div>
+  );
+}
+
+export default App;
+
+/*import logo from './logo.svg';
 import './App.css';
 
 function App() {
@@ -23,3 +38,4 @@ function App() {
 }
 
 export default App;
+*/
