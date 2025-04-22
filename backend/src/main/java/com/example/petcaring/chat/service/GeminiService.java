@@ -12,6 +12,7 @@ import org.springframework.web.client.RestTemplate;
 @Service
 @RequiredArgsConstructor
 public class GeminiService {
+    private final PetService petService;
 
     @Value("${google.gemini.api-url}")
     private String geminiApiUrl;
@@ -32,5 +33,13 @@ public class GeminiService {
         String message = response.getCandidates().get(0).getContent().getParts().get(0).getText().toString();
 
         return message;
+    }
+    public String getGeminiResponseWithPet(String userId, String userMessage) {
+        String petPrompt = petService.buildPromptFromPets(userId);
+
+        String prompt = petPrompt + "\n\n" +
+                "사용자 질문: " + userMessage;
+
+        return getGeminiResponse(prompt);  // 기존 메서드 재사용
     }
 }
