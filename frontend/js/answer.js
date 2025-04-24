@@ -5,6 +5,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const urlParams = new URLSearchParams(window.location.search);
   const postId = urlParams.get("id");
 
+  console.log("Post ID:", postId); // 값 확인
+
   if (!postContainer) {
     console.error("오류: my_posts-container 요소를 찾을 수 없음!");
     return;
