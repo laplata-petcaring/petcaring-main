@@ -225,17 +225,14 @@ button:hover {
   opacity: 0.6;
 }
 
-/* Add this CSS rule to hide the options when recommendationResult is shown */
 #recommendationResult {
   display: none;
 }
 
-/* When recommendationResult is visible, hide the options */
 #recommendationResult.visible ~ #sdata-container .options {
   display: none;
 }
 
-/* Optional: Style for buttons */
 button {
   cursor: pointer;
   padding: 10px 20px;
@@ -248,7 +245,6 @@ button:hover {
   background-color: #ccc;
 }
 
-/* Additional styles */
 #result {
   margin-top: 20px;
 }
