@@ -27,12 +27,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
     try {
       // `questionKey`를 URL 경로 안에 포함
+
       const url = `${MOCK_SERVER_URL}/api/chat/search/${encodeURIComponent(
         messageText
       )}`;
       console.log(`요청 URL: ${url}`); // 디버깅용
 
-      const response = await fetch(url, { method: "GET" });
+      const response = await fetch(
+        `${MOCK_SERVER_URL}/api/chat/search?keyword=${encodeURIComponent(
+          messageText
+        )}`
+      );
+
+      // const response = await fetch(url, { method: "GET" });
 
       if (!response.ok) throw new Error("서버 응답 오류");
 
@@ -45,7 +52,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       // geminiResponse 내용 가져오기
       let responseText =
-        data.geminiResponse || "서버에서 응답을 받지 못했습니다.";
+        data.geminiresponse || "서버에서 응답을 받지 못했습니다.";
 
       // nutrients 데이터 추가 출력
       if (
@@ -68,6 +75,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       // `<br>` 태그를 사용해 줄바꿈 처리!
       botMessage.innerHTML = responseText.replace(/\n/g, "<br>");
+
       chatBox.appendChild(botMessage);
     } catch (error) {
       console.error("Error fetching chat response:", error);

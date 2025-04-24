@@ -82,6 +82,30 @@
         height: 400px;
       }
     }
+
+    .bot-message {
+      display: flex;
+      align-items: flex-start;
+      align-self: flex-start;
+      margin-bottom: 10px;
+      position: relative;
+      margin-left: 50px; /* 이미지와 텍스트 간의 간격 */
+    }
+
+    .bot-message::before {
+      content: "";
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-image: url("/backend/src/main/resources/static/img/chatbot.png"); /* 이미지 URL */
+      background-color: #010110;
+      position: absolute;
+      left: -45px; /*이미지 위치*/
+      background-size: cover;
+      background-position: center;
+    }
   </style>
   <body>
     <div class="header">
