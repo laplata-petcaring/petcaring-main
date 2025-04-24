@@ -10,22 +10,27 @@
     <link href="/frontend/css/main.css" rel="stylesheet" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.10.1/lottie.min.js"></script>
 </head>
-  <div class="header">
-    <div class="menu">
-      <div class="click">
-        <div class="logo">
-          <a href="/frontend/html/main/main.html">
-          <img src="/backend/src/main/resources/static/img/logo.png"/></a>
-        </div>
-        <div class="menus">
-          <li><a href="/frontend/html/QA/question.html">Q&A</a></li>
-          <li><a href="/frontend/html/chat/chatbot.html">챗봇 뭉치</a></li>
-          <li><a href="/frontend/html/vote/vote.html">펫트래블</a></li>
-          <li><a href="/frontend/html/mypage/mypage.html">마이페이지</a></li>
-        </div>
-      </div>
+<div class="menu">
+  <div class="click">
+    <div class="logo">
+      <a href="/frontend/html/main/main.html">
+        <img src="/backend/src/main/resources/static/img/logo.png" />
+      </a>
     </div>
+
+    <!-- 햄버거 아이콘 -->
+    <div class="hamburger" onclick="toggleMenu()">&#9776;</div>
+
+    <!-- 메뉴 항목 -->
+    <ul class="menus">
+      <li><a href="/frontend/html/QA/question.html">커뮤니티</a></li>
+      <li><a href="/frontend/html/chat/chatbot.html">AI 뭉치</a></li>
+      <li><a href="/frontend/html/vote/vote.html">펫트래블</a></li>
+      <li><a href="/frontend/html/mypage/mypage.html">마이페이지</a></li>
+    </ul>
   </div>
+</div>
+</div>
 
   <body class="onthemain">
 
@@ -179,6 +184,7 @@
         </h4>
       </div>
     </footer>
+    <script src="/frontend/js/header.js"></script>
 
 </body>
 <script>
