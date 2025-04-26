@@ -37,7 +37,7 @@ public class PetService {
                     .append(", 나이: ").append(pet.getAge()).append("세")
                     .append(", 질병: ").append(pet.getDisease()== null ? "없음" : pet.getDisease()).append("\n");
         }
-        petInfo.append("이 반려동물 정보를 참고해서 적절한 맞춤형 조언을 해주세요. 반려동물의 이름을 사용하여 설명해주세요.\n");
+        petInfo.append("이 반려동물 정보를 참고하세요. 반려동물의 이름을 사용하여 설명해주세요.\n");
         return petInfo.toString();
     }
     @Transactional
