@@ -4,12 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>My Page</title>
-    <link rel="stylesheet" href="/frontend/css/header.css" />
-    <link rel="stylesheet" href="/frontend/css/reset.css" />
+    <link href="/frontend/css/reset.css" rel="stylesheet" />
+    <link href="/frontend/css/header.css" rel="stylesheet" />
   </head>
   <style></style>
   <body>
     <div class="mypage">
+      <!--mypage위에 div는 살리고 header 바꿔야함-->
       <div class="header">
         <div class="menu">
           <div class="click">
@@ -18,14 +19,19 @@
                 <img src="/backend/src/main/resources/static/img/logo.png" />
               </a>
             </div>
-            <div class="menus">
-              <li><a href="/frontend/html/QA/question.html">Q&A</a></li>
-              <li><a href="/frontend/html/chat/chatbot.html">챗봇 뭉치</a></li>
+
+            <!-- 햄버거 아이콘 -->
+            <div class="hamburger" onclick="toggleMenu()">&#9776;</div>
+
+            <!-- 메뉴 항목 -->
+            <ul class="menus">
+              <li><a href="/frontend/html/QA/question.html">커뮤니티</a></li>
+              <li><a href="/frontend/html/chat/chatbot.html">AI 뭉치</a></li>
               <li><a href="/frontend/html/vote/vote.html">펫트래블</a></li>
               <li>
                 <a href="/frontend/html/mypage/mypage.html">마이페이지</a>
               </li>
-            </div>
+            </ul>
           </div>
         </div>
       </div>
@@ -45,6 +51,7 @@
             나의 질문
           </button>
           <button class="tab-button" data-tab="my-answers">나의 답변</button>
+          <button class="tab-button" data-tab="my-infomation">나의 정보</button>
         </section>
 
         <section id="my-questions" class="tab-content active">
@@ -56,6 +63,7 @@
         </section>
       </main>
 
+      <script src="/frontend/js/header.js"></script>
       <script src="/frontend/js/mypage.js"></script>
     </div>
   </body>

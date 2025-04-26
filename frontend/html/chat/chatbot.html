@@ -82,6 +82,30 @@
         height: 400px;
       }
     }
+
+    .bot-message {
+      display: flex;
+      align-items: flex-start;
+      align-self: flex-start;
+      margin-bottom: 10px;
+      position: relative;
+      margin-left: 50px; /* 이미지와 텍스트 간의 간격 */
+    }
+
+    .bot-message::before {
+      content: "";
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-image: url("/backend/src/main/resources/static/img/chatbot.png"); /* 이미지 URL */
+      background-color: #010110;
+      position: absolute;
+      left: -45px; /*이미지 위치*/
+      background-size: cover;
+      background-position: center;
+    }
   </style>
   <body>
     <div class="header">
@@ -89,15 +113,20 @@
         <div class="click">
           <div class="logo">
             <a href="/frontend/html/main/main.html">
-              <img src="/backend/src/main/resources/static/img/logo.png"
-            /></a>
+              <img src="/backend/src/main/resources/static/img/logo.png" />
+            </a>
           </div>
-          <div class="menus">
-            <li><a href="/frontend/html/QA/question.html">Q&A</a></li>
-            <li><a href="/frontend/html/chat/chatbot.html">챗봇 뭉치</a></li>
+
+          <!-- 햄버거 아이콘 -->
+          <div class="hamburger" onclick="toggleMenu()">&#9776;</div>
+
+          <!-- 메뉴 항목 -->
+          <ul class="menus">
+            <li><a href="/frontend/html/QA/question.html">커뮤니티</a></li>
+            <li><a href="/frontend/html/chat/chatbot.html">AI 뭉치</a></li>
             <li><a href="/frontend/html/vote/vote.html">펫트래블</a></li>
             <li><a href="/frontend/html/mypage/mypage.html">마이페이지</a></li>
-          </div>
+          </ul>
         </div>
       </div>
     </div>
@@ -118,7 +147,7 @@
         <button id="sendButton">➤</button>
       </div>
     </div>
-
+    <script src="/frontend/js/header.js"></script>
     <script src="/frontend/js/chatbot.js"></script>
   </body>
 </html>
