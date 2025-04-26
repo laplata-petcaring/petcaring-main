@@ -87,10 +87,13 @@ a:focus {
     display: flex;
     margin-left: 18vw;
 }
+
 .menus {
+    display: flex;
     margin-left: 35vw;
     color: #0d0e3f;
-    margin-top: 0px;
+    margin-top: 0;
+    list-style: none;
 }
 .click li {
     display: inline-block;
@@ -102,9 +105,57 @@ a:focus {
     text-shadow: rgb(227, 227, 227) 1px 0 10px;
 }
 
-@media screen and (max-width: 480px) {
-    .click .menus {
-        font-display: none;
+.click {
+    display: flex;
+    align-items: center;
+    margin-top: 25px;
+}
+
+.hamburger {
+    display: none;
+    font-size: 24px;
+    cursor: pointer;
+    margin-right: 35px;
+}
+
+/* 모바일용 미디어 쿼리 */
+@media screen and (max-width: 500px) {
+    .header {
+        min-width: 100%;
+    }
+
+    .menus {
+        display: none;
+        flex-direction: column;
+        background-color: #f8f8f8;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 55%;
+        text-align: center;
+    }
+
+    .menus.show {
+        display: flex;
+    }
+
+    .click {
+        flex-direction: row;
+        justify-content: space-between;
+        width: 100%;
+    }
+
+    .click li {
+        display: block;
+        margin: 15px;
+        margin-left: 2px;
+    }
+
+    .click li:hover {
+        color: #6da9df;
+    }
+    .hamburger {
+        display: block;
     }
 }
 
