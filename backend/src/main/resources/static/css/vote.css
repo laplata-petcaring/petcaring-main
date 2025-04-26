@@ -1,0 +1,250 @@
+a {
+  text-decoration: none; /* 밑줄 제거 */
+  color: inherit; /* 부모 요소의 색상 상속 */
+}
+
+a:visited {
+  color: inherit; /* 방문한 링크 색상도 상속 */
+}
+
+a:hover,
+a:focus {
+  text-decoration: none; /* 호버 및 포커스 시 밑줄 제거 */
+}
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: #fff;
+  box-shadow: 0 0 3px rgb(202, 202, 202);
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 16px;
+  padding-right: 16px;
+  margin-left: auto;
+  margin-right: auto;
+  min-width: 1172px;
+  height: 70px;
+}
+.click {
+  display: flex;
+  margin-top: 25px;
+}
+.menus {
+  width: 400px;
+}
+.nav {
+  display: inline-block;
+  text-shadow: #eaeaea;
+}
+.nav__wrapper {
+  background-color: #f8f8f8;
+  list-style: none;
+}
+.menu {
+  display: flex;
+  margin-left: 18vw;
+}
+.menus {
+  margin-left: 35vw;
+  color: #0d0e3f;
+}
+.click li {
+  display: inline-block;
+  margin-left: 10px;
+  font-size: 100%;
+}
+.click li :hover {
+  color: #6da9df;
+  text-shadow: rgb(227, 227, 227) 1px 0 10px;
+}
+
+@media screen and (max-width: 480px) {
+  .click .menus {
+    font-display: none;
+  }
+}
+
+/* 투표 부분 */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #ffffff; /* 배경을 흰색으로 */
+  margin: 0;
+  padding: 0;
+  color: #0d0e3f; /* 남색 */
+}
+.options {
+  width: 75%;
+  position: relative;
+  align-items: center;
+  margin: 0 auto;
+}
+.container {
+  width: 55%;
+  margin: 0 auto;
+  padding: 0px;
+  /*
+    background-color: #f9f9f9; /* 흰색 배경
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    */
+  border-radius: 20px;
+  margin-top: 100px;
+}
+
+h1 {
+  text-align: center;
+  font-size: 3rem;
+  color: #0d0e3f;
+}
+
+h4 {
+  text-align: center;
+  font-weight: 600;
+  color: #0d0e3f;
+}
+h5 {
+  font-weight: 400;
+}
+.question {
+  margin-bottom: 20px;
+  display: none; /* 기본적으로 질문 숨김 */
+}
+
+.question.active {
+  display: block; /* active 클래스를 추가한 질문만 표시 */
+}
+
+.button-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.button-container button {
+  width: 48%; /* 버튼 크기 조정 */
+}
+
+.dasi:hover {
+  box-shadow: none;
+}
+@media (max-width: 768px) {
+  .container {
+    width: 90%;
+  }
+  button {
+    padding-bottom: 10px;
+  }
+}
+
+#recommendationResult h2 {
+  text-align: left;
+}
+
+#recommendationResult #result {
+  text-align: left;
+}
+
+.highlight {
+  font-size: 20px;
+  font-weight: bold;
+  color: #ff6600; /* 원하는 색상으로 변경 가능 */
+}
+
+.options button {
+  background-color: #f2f2f7; /* 흰색 배경 */
+  color: rgb(0, 0, 0);
+  padding: 15px 30px;
+  border: none;
+  cursor: pointer;
+  width: 42%;
+  margin-left: 5%;
+  height: 120px;
+  margin-top: 10px;
+  border-radius: 10px; /* 직사각형 디자인 */
+  overflow: hidden;
+  font-size: 1.1rem;
+  text-align: center;
+
+  margin-bottom: 100px;
+}
+
+button:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.dog img {
+  width: 300px;
+  height: 300px;
+  align-items: center;
+  align-content: center;
+}
+
+.dog {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.result img {
+  width: 200px;
+  height: 200px;
+}
+#pageNumbers {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.page-btn {
+  padding: 6px 12px;
+  border: 1px solid #ccc;
+  background-color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  font-size: 14px;
+}
+
+.page-btn:hover {
+  background-color: #f0f0f0;
+}
+
+.page-btn.active {
+  background-color: #007bff;
+  color: white;
+  font-weight: bold;
+  border-color: #007bff;
+  cursor: default;
+}
+
+.page-btn:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+#recommendationResult {
+  display: none;
+}
+
+#recommendationResult.visible ~ #sdata-container .options {
+  display: none;
+}
+
+button {
+  cursor: pointer;
+  padding: 10px 20px;
+  background-color: #f0f0f0;
+  border: none;
+  font-size: 16px;
+}
+
+button:hover {
+  background-color: #ccc;
+}
+
+#result {
+  margin-top: 20px;
+}

@@ -24,8 +24,6 @@ document.addEventListener("DOMContentLoaded", () => {
             return response.json();
         })
         .then((data) => {
-            console.log("받은 데이터:", data);
-
             if (!data || !data.question || data.question.length === 0) {
                 postContainer.innerHTML = "해당 게시글을 찾을 수 없습니다.";
                 return;

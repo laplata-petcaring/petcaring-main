@@ -43,6 +43,7 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-validation'
     implementation 'org.apache.poi:poi-ooxml:5.2.3'
     implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    implementation 'com.google.auth:google-auth-library-oauth2-http:1.33.1'
 }
 
 test {
@@ -51,6 +52,7 @@ test {
 
 tasks.withType(JavaCompile) {
     options.compilerArgs << "-parameters"
+    options.compilerArgs << "-Xlint:deprecation"
 }
 jar {
     archiveBaseName = 'backend'
