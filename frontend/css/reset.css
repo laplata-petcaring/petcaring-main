@@ -436,6 +436,40 @@
 .mypage #answer-list li:hover {
   background: #f4f4f4;
 }
+
+/* ul 기본 스타일 제거 */
+#pet-list {
+  list-style: none; /* 동그라미 없애기 */
+  padding: 0;
+  margin: 0;
+}
+
+/* li 하나하나 카드처럼 */
+.mypage #pet-list li {
+  background: white;
+  margin: 20px 0;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
+  text-align: left;
+  font-size: 16px;
+  color: #0d0e3f;
+}
+.mypage .edit-btn {
+  padding: 5px 20px;
+  border: solid 1px #0d0e3f;
+  background-color: #ffffff;
+  color: #0d0e3f;
+  font-size: 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+.mypage .edit-btn:hover {
+  background-color: #e6e6e6;
+}
 #regionSelect {
   margin: 10px 0;
   padding: 6px;
