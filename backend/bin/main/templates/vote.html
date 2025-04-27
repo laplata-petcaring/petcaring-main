@@ -1,352 +1,55 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>반려동물 장소 추천</title>
-    <link href="/css/reset.css" rel="stylesheet" />
-
-    <style>
-        /*헤더 부분 */
-        a {
-            text-decoration: none; /* 밑줄 제거 */
-            color: inherit; /* 부모 요소의 색상 상속 */
-        }
-
-        a:visited {
-            color: inherit; /* 방문한 링크 색상도 상속 */
-        }
-
-        a:hover,
-        a:focus {
-            text-decoration: none; /* 호버 및 포커스 시 밑줄 제거 */
-        }
-
-        .header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            background-color: #fff;
-            box-shadow: 0 0 3px rgb(202, 202, 202);
-            align-items: center;
-            justify-content: space-between;
-            padding-left: 16px;
-            padding-right: 16px;
-            margin-left: auto;
-            margin-right: auto;
-            min-width: 1172px;
-            height: 70px;
-        }
-        .click {
-            display: flex;
-            margin-top: 25px;
-        }
-        .menus {
-            width: 400px;
-        }
-        .nav {
-            display: inline-block;
-            text-shadow: #eaeaea;
-        }
-        .nav__wrapper {
-            background-color: #f8f8f8;
-            list-style: none;
-        }
-        .menu {
-            display: flex;
-            margin-left: 18vw;
-        }
-        .menus {
-            margin-left: 35vw;
-            color: #0d0e3f;
-        }
-        .click li {
-            display: inline-block;
-            margin-left: 10px;
-            font-size: 100%;
-        }
-        .click li :hover {
-            color: #6da9df;
-            text-shadow: rgb(227, 227, 227) 1px 0 10px;
-        }
-
-        @media screen and (max-width: 480px) {
-            .click .menus {
-                font-display: none;
-            }
-        }
-
-        /* 투표 부분 */
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #ffffff; /* 배경을 흰색으로 */
-            margin: 0;
-            padding: 0;
-            color: #0d0e3f; /* 남색 */
-        }
-
-        .container {
-            width: 55%;
-            margin: 0 auto;
-            padding: 0px;
-            /*
-            background-color: #f9f9f9; /* 흰색 배경
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            */
-            border-radius: 20px;
-            margin-top: 200px;
-        }
-
-        h1 {
-            text-align: center;
-            font-size: 3rem;
-            color: #0d0e3f;
-        }
-
-        h4 {
-            text-align: center;
-            font-weight: 600;
-            color: #0d0e3f;
-        }
-        h5 {
-            font-weight: 400;
-        }
-        .question {
-            margin-bottom: 20px;
-            display: none; /* 기본적으로 질문 숨김 */
-        }
-
-        .question.active {
-            display: block; /* active 클래스를 추가한 질문만 표시 */
-        }
-
-        #recommendationResult {
-            margin-top: 20px;
-            padding: 50px;
-            background-color: #f2f2f7; /* 추천 결과 배경색 */
-            display: none; /* 기본적으로 숨김 */
-            border-radius: 10px;
-            font-size: 1.2rem;
-            text-align: center;
-            margin: 0 auto;
-            height: 250px;
-            width: 410px;
-        }
-
-        .button-container {
-            display: flex;
-            justify-content: space-between;
-            gap: 10px;
-        }
-
-        .button-container button {
-            width: 48%; /* 버튼 크기 조정 */
-        }
-        .dasi {
-            width: 160px;
-            height: 50px;
-            margin: auto 0;
-            text-align: center;
-            padding: 3px;
-            display: inline;
-            text-decoration-line: underline;
-            margin-top: 10px;
-        }
-
-        .dasi:hover {
-            box-shadow: none;
-        }
-        @media (max-width: 768px) {
-            .container {
-                width: 90%;
-            }
-            button {
-                padding-bottom: 10px;
-            }
-        }
-
-        #recommendationResult h2 {
-            text-align: left;
-        }
-
-        #recommendationResult #result {
-            text-align: left;
-        }
-
-        .highlight {
-            font-size: 20px;
-            font-weight: bold;
-            color: #ff6600; /* 원하는 색상으로 변경 가능 */
-        }
-
-        button {
-            background-color: #f2f2f7; /* 흰색 배경 */
-            color: rgb(0, 0, 0);
-            padding: 15px 30px;
-            border: none;
-            cursor: pointer;
-            width: 100%;
-            height: 100%;
-            margin-top: 10px;
-            border-radius: 10px; /* 직사각형 디자인 */
-            overflow: hidden;
-            font-size: 1.1rem;
-            text-align: left;
-
-            padding-bottom: 150px;
-        }
-
-        button:hover {
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        }
-
-        .dog img {
-            width: 300px;
-            height: 300px;
-            align-items: center;
-            align-content: center;
-        }
-
-        .dog {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-    </style>
+    <link href="/css/vote.css" rel="stylesheet" />
+    <link href="/css/header.css" rel="stylesheet" />
+    <script src="/js/header.js"></script>
 </head>
+<style></style>
 <body>
 <div class="header">
     <div class="menu">
         <div class="click">
             <div class="logo">
-                <a href="/main"><img src="/img/logo.png" /></a>
+                <a href="/main"> <img src="/img/logo.png" /></a>
             </div>
-            <div class="menus">
-                <li>
-                    <a href="/html/QA/question.html" title="정보" class="inform">
-                        <span class="inform">Q&A</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="/html/chat/chatbot.html" title="쇼핑" class="shop">
-                        <span class="shop">챗봇 뭉치</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="/vote" title="펫트래블" class="map">
-                        <span class="vote">펫트래블</span>
-                    </a>
-                </li>
+
+            <!-- 햄버거 아이콘 -->
+            <div class="hamburger" onclick="toggleMenu()">&#9776;</div>
+
+            <ul class="menus">
+                <li><a href="/html/QA/question.html">커뮤니티</a></li>
+                <li><a href="/html/chat/chatbot.html">AI 뭉치</a></li>
+                <li><a href="/vote">펫트래블</a></li>
                 <li>
                     <a href="/html/mypage/mypage.html" title="마이페이지" class="mypage" id="my-page">
                         <span class="mypage" id="my-page-label">마이페이지</span>
                     </a>
                 </li>
-            </div>
+            </ul>
         </div>
     </div>
 </div>
-
 <div class="container">
     <h4>반려동물과 어디로 갈지 고민될 때 추천받으세요</h4>
     <h1>오늘 어디로 놀러가지?</h1>
+
     <div class="dog">
         <img src="/img/dog.gif" />
     </div>
-    <!-- 질문 1-2 -->
-    <div id="question1" class="question active">
-        <div class="button-container">
-            <button onclick="nextQuestion('q1', 'q2', '실내')">
-                <h2>실내 🏠</h2>
-                <h5>
-                    비오는 날, 흐릿한 날에는<br />
-                    따듯한 실내가 좋아요.<br /><br />#아늑한_실내<br /><br />
-                </h5>
-            </button>
-            <button onclick="nextQuestion('q1', 'q2', '실외')">
-                <h2>실외 🌳</h2>
-                <h5>
-                    활기차고<br />
-                    생동감 있는 실외가 좋아요.<br /><br />#역동성_있는_실외<br /><br />
-                </h5>
-            </button>
-        </div>
-    </div>
-    <div id="question2" class="question">
-        <div class="button-container">
-            <button onclick="nextQuestion('q2', 'q3', '대중교통')">
-                <h2>대중교통 🚋</h2>
-                <h5>
-                    나는 뚜벅이!
-                    <br />
-                    대중교통을 이용하고 싶어요.<br /><br />#접근성_좋은_장소<br /><br />
-                </h5>
-            </button>
-            <button onclick="nextQuestion('q2', 'q3', '차')">
-                <h2>자차 🚗</h2>
-                <h5>
-                    자동차가 있어 전국 어디로든 떠날 수 있어요!
-                    <br />
-                    반려동물과 함께 하기 좋은 곳이면 어디든 좋아요.
-                    <br /><br />#부릉부릉_운전하러_가볼까~<br /><br />
-                </h5>
-            </button>
-        </div>
-    </div>
 
-    <!-- 질문 3-4 -->
-    <div id="question3" class="question">
-        <div class="button-container">
-            <button onclick="nextQuestion('q3', 'q4', '조용한 곳')">
-                <h2>조용한 공간 🧘‍♂️</h2>
-                <h5>
-                    힐링하기 좋은 곳으로,
-                    <br />
-                    반려동물과 함께 떠나고 싶어요!
-                    <br /><br />#시끄러운_곳은_기빨려요..<br /><br />
-                </h5>
-            </button>
-            <button onclick="nextQuestion('q3', 'q4', '활기찬 곳')">
-                <h2>활기찬 공간 🎶</h2>
-                <h5>
-                    반려동물도 주인도 E성향!
-                    <br />
-                    사람이 많은 곳, 오히려 좋아요.
-                    <br /><br />#사람_좋아<br /><br />
-                </h5>
-            </button>
-        </div>
-    </div>
+    <div id="sdata-container">
+        <div class="question" id="question"></div>
+        <div class="options" id="options"></div>
 
-    <div id="question4" class="question">
-        <div class="button-container">
-            <button onclick="showRecommendation('쇼핑')">
-                <h2>쇼핑 🛍️</h2>
-                <h5>
-                    반려동물도 주인도 트렌드세터!
-                    <br />
-                    쇼핑도 함께하면 더 즐겁죠?
-                    <br /><br />#핫플_탐방러_쇼핑_필수<br /><br />
-                </h5>
-            </button>
-            <button onclick="showRecommendation('산책')">
-                <h2>산책 🌿</h2>
-                <h5>
-                    반려동물도 주인도 자연러버!
-                    <br />
-                    한적한 곳에서 여유롭게~
-                    <br /><br />#힐링_산책_자연_좋아<br /><br />
-                </h5>
-            </button>
-        </div>
+        <div class="result" id="result"></div>
     </div>
 
     <!-- 추천 결과 -->
     <div id="recommendationResult">
-        <h2>추천 장소는 ( •_•)?</h2>
-        <p id="result"></p>
         <div class="dasi">
             <button class="dasi" onclick="window.location.reload();">
                 다시하기
@@ -381,175 +84,399 @@
     });
 </script>
 <script>
-    let userChoices = []; // 사용자가 선택한 답을 저장
+    const tree = {
+        "어떤 장소가 좋나요?": {
+            실외: {
+                "어떤 하루를 보내고 싶나요?": {
+                    "여유있는 하루": {
+                        "어떤것이 더 좋나요?": {
+                            물: {
+                                "어떤 활동이 더 좋나요?": {
+                                    일광욕: "해수욕장",
+                                    산책: "저수지",
+                                },
+                            },
+                            나무: {
+                                "어떤 향이 더 좋나요?": {
+                                    "숲속의 우디향": "산림욕장",
+                                    "푸릇푸릇한 풀향": "공원",
+                                },
+                            },
+                        },
+                    },
+                    "신나는 하루": {
+                        "어디가 좋나요?": {
+                            "강아지가 많은 곳": "반려견놀이터",
+                            "사람이 많은 곳": {
+                                "어떤 감정을 느끼고 싶나요?": {
+                                    "설레는 느낌": {
+                                        "어떤 활동이 좋나요?": {
+                                            "크고 할 것 많은 곳": "테마파크",
+                                            "작지만 알찬 곳": "유원지",
+                                        },
+                                    },
+                                    "여행가는 느낌": "관광지",
+                                },
+                            },
+                        },
+                    },
+                },
+            },
+            실내: {
+                "어떤 하루를 보내고 싶나요?": {
+                    "여유있는 하루": {
+                        "어떤것이 더 좋나요?": {
+                            일박이일: "펜션",
+                            당일치기: {
+                                "어떤 것이 더 좋나요?": {
+                                    "오늘은 댕댕이를 위한 날": "애견스파",
+                                    "댕댕이랑 노는 날": "찜질방",
+                                },
+                            },
+                        },
+                    },
+                    "신나는 하루": {
+                        "어떤게 더 좋나요?": {
+                            "인생샷 찍기": {
+                                "어떤 게 더 좋나요?": {
+                                    "피드용 사진": "애견사진관",
+                                    "스토리용 사진": "애견동반파티룸",
+                                },
+                            },
+                            "브이로그 찍기": {
+                                "어떤 것이 더 좋나요?": {
+                                    "지상에서 놀기": "애견카페",
+                                    "물에서 놀기": "실내수영장",
+                                },
+                            },
+                        },
+                    },
+                },
+            },
+        },
+    };
 
-    // 사용자가 선택한 값 저장하고, 다음 질문으로 넘어가는 함수
-    function nextQuestion(current, next, choice) {
-        userChoices.push(choice); // 선택한 값 저장
-        // 현재 질문 숨기기
-        document
-            .getElementById("question" + current.charAt(1))
-            .classList.remove("active");
-        // 다음 질문 보이기
-        document
-            .getElementById("question" + next.charAt(1))
-            .classList.add("active");
+    const resultData = {
+        해수욕장: {
+            img: "/img/propose__1.png",
+            desc: "햇살 가득한 바닷가에서 멍멍이와 일광욕을 즐겨보세요!",
+            info: "모래사장에서는 리드줄을 꼭 챙기세요.",
+        },
+        저수지: {
+            img: "/img/propose_2.png",
+            desc: "넓은 저수지 주변 산책로에서 조용한 산책을 즐겨요.",
+            info: "자전거도로가 있는 곳은 사람과 함께 이용하는 점을 주의하세요",
+        },
+        산림욕장: {
+            img: "/img/propose_3.png",
+            desc: "맑은 공기 가득한 숲에서 힐링타임을 즐겨요.",
+            info: "벌레 퇴치제와 간식, 물은 필수로 챙겨주세요.",
+        },
+        공원: {
+            img: "/img/propose_4.png",
+            desc: "자연을 느낄 수 있는 가까운 공원에서 가볍게 산책해요.",
+            info: "잔디밭에서 뛰놀기 좋아요! 배변봉투는 꼭 챙기세요.",
+        },
+        반려견놀이터: {
+            img: "/img/propose_5.png",
+            desc: "리드줄 없이 뛰어놀 수 있는 자유로운 공간!",
+            info: "강아지가 마음껏 놀 수 있는 넓은 공간이에요.",
+        },
+        테마파크: {
+            img: "/img/propose_6.png",
+            desc: "댕댕이랑랑 특별한 추억을 남기고 싶다면 여기!",
+            info: "테마파크에서 사진을 여러장 남겨보세요.",
+        },
+        유원지: {
+            img: "/img/propose_7.png",
+            desc: "사람도 강아지도 신나는 레저 공간이에요!",
+            info: "주말엔 사람이 많으니 평일 방문을 추천해요.",
+        },
+        관광지: {
+            img: "/img/propose_8.png",
+            desc: "춘천의 강변을 따라 산책하며 힐링해요.",
+            info: "물놀이나 보트도 가능한지 확인해보세요.",
+        },
+        펜션: {
+            img: "/img/propose_9.png",
+            desc: "펜션에서 바베큐를 즐겨요",
+            info: "마당에서는 뛰어놀고 잠도 댕댕이와 함께 자요",
+        },
+        애견스파: {
+            img: "/img/propose_10.png",
+            desc: "미용과 힐링이 함께하는 럭셔리 애견 스파에요",
+            info: "예약은 필수로 반려견의 피부 상태에 따라 상담 할 수 있어요.",
+        },
+        찜질방: {
+            img: "/img/propose_11.png",
+            desc: "색다른 장소에서 반려견과 함께 쉬어가세요",
+            info: "아직은 경기도와 서울에서만 강아지와 동반입장이 가능한 찜질방이 있어요.",
+        },
+        애견사진관: {
+            img: "/img/propose_12.png",
+            desc: "항상 갖고다닐 강아지 고양이 증명사진을 찍어보세요",
+            info: "특별한 반려동물 증명사진을 찍어보세요.",
+        },
+        애견동반파티룸: {
+            img: "/img/propose_13.png",
+            desc: "귀엽고 감성 넘치는 테마룸에서 인생샷 찰칵!",
+            info: "촬영 소품이나 간식도 함께 준비해보세요.",
+        },
+        애견카페: {
+            img: "/img/propose_14.png",
+            desc: "다양한 친구들과 어울릴 수 있는 애견카페에요!",
+            info: "카페 규칙을 잘 숙지하고 가는 것이 중요해요.",
+        },
+        실내수영장: {
+            img: "/img/propose_15.png",
+            desc: "실내에서 안전하게 즐기는 멍멍이 수영타임을 가져보세요",
+            info: "겨울이여도 따듯한 실내에서 수영을 즐길 수 있어요!",
+        },
+    };
+
+    let currentNode = tree;
+    let question = "어떤 장소가 좋나요?";
+    let history = [];
+    let selectedRegionNumber = 0;
+
+    function sdataChange() {
+        const regionSelect = document.getElementById("regionSelect");
+        selectedRegionNumber = parseInt(regionSelect.value);
+
+        const resultTitle = document.querySelector("#result h2");
+        if (resultTitle) {
+            const categoryText = resultTitle.textContent.replace(
+                "추천 장소: ",
+                ""
+            );
+            const category = categoryText;
+            const number = selectedRegionNumber;
+            const currentPage = 0;
+
+            const url = `/api/localInfo?category=${encodeURIComponent(
+                category
+            )}&number=${number}&page=${currentPage}`;
+
+            console.log("API 요청 URL:", url);
+
+            fetch(url)
+                .then((res) => res.json())
+                .then((response) => {
+                    const localInfos = response.list || [];
+                    const localInfoContainer =
+                        document.getElementById("localInfoContainer");
+                    localInfoContainer.innerHTML = ""; // 초기화
+
+                    const infoHTML = localInfos
+                        .map((info) => {
+                            return `
+                    <div class="local-item">
+                      <h3>${info.name}</h3>
+                      <p><strong>위치:</strong> ${info.address}</p>
+                      ${
+                                info.url
+                                    ? `<p><a href="${info.url}" target="_blank">자세히 보기</a></p>`
+                                    : ""
+                            }
+                    </div>
+                  `;
+                        })
+                        .join("");
+
+                    localInfoContainer.innerHTML = `
+                <h3>📍 ${category} 관련 지역 정보</h3>
+                ${infoHTML || "<p>관련 지역 정보가 없습니다.</p>"}
+              `;
+                })
+                .catch((error) => {
+                    console.error("API 요청 실패:", error);
+                    document.getElementById(
+                        "localInfoContainer"
+                    ).innerHTML = `<p>추가 정보를 불러오는 데 실패했어요 🥲</p>`;
+                });
+        }
     }
 
-    // 추천 장소를 보여주는 함수
-    function showRecommendation(finalChoice) {
-        // 모든 질문 숨기기
-        let questions = document.querySelectorAll(".question");
-        questions.forEach(function (question) {
-            question.style.display = "none"; // 모든 질문 숨김
+    function renderQuestion() {
+        const questionDiv = document.getElementById("question");
+        const optionsDiv = document.getElementById("options");
+        const resultDiv = document.getElementById("result");
+
+        questionDiv.textContent = question;
+        optionsDiv.innerHTML = "";
+        resultDiv.innerHTML = "";
+
+        const options = Object.keys(currentNode[question]);
+        options.forEach((option) => {
+            const button = document.createElement("button");
+            button.textContent = option;
+            button.onclick = () => handleAnswer(option);
+            optionsDiv.appendChild(button);
+        });
+    }
+
+    function handleAnswer(answer) {
+        history.push({ question, answer });
+
+        const nextNode = currentNode[question][answer];
+        if (typeof nextNode === "string") {
+            //만약 선택지가 스트링이면 마지막 질문을 의미하므로로
+            showResult(nextNode); //결과값을 보여줘라
+            const optionsDiv = document.getElementById("options");
+            optionsDiv.style.display = "none"; //옵션 클래스값을 안보임 처리리
+        } else {
+            question = Object.keys(nextNode)[0];
+            currentNode = nextNode;
+            renderQuestion();
+        }
+    }
+
+    let currentPage = 0; // 0부터 시작
+
+    function showResult(resultKey) {
+        const resultDiv = document.getElementById("result");
+        const data = resultData[resultKey];
+
+        resultDiv.innerHTML = `
+    <h2>추천 장소: ${resultKey}</h2>
+    <img src="${data.img}" alt="${resultKey}">
+    <p><strong>${data.desc}</strong></p>
+    <p><strong>Tip:</strong>${data.info}</p>
+
+    <label for="regionSelect">지역 선택: </label>
+    <select id="regionSelect">
+      <option value="0">전체</option>
+      <option value="1">경기도</option>
+      <option value="2">서울특별시</option>
+      <option value="3">인천광역시</option>
+      <option value="4">강원도</option>
+      <option value="5">대전광역시</option>
+      <option value="6">세종특별자치시</option>
+      <option value="7">충청북도</option>
+      <option value="8">광주광역시</option>
+      <option value="9">전라도</option>
+      <option value="10">울산광역시</option>
+      <option value="11">충청남도</option>
+      <option value="12">부산광역시</option>
+      <option value="13">제주특별자치도</option>
+    </select>
+    <div id="localInfoContainer">지역 정보를 불러오는 중...</div>
+    <div id="pagination" style="margin-top: 10px; display: flex; gap: 5px; align-items: center;">
+    <button id="prevBtn">이전</button>
+    <div id="pageNumbers" style="display: flex; gap: 5px;"></div>
+    <button id="nextBtn">다음</button>
+
+    <button class="dasi" onclick="window.location.reload();">
+            다시하기
+    </button>
+    </div>
+
+
+    <div id="pageNumbers" style="margin-top: 10px;"></div>
+  `;
+
+        const regionSelect = document.getElementById("regionSelect");
+        const prevBtn = document.getElementById("prevBtn");
+        const nextBtn = document.getElementById("nextBtn");
+
+        regionSelect.addEventListener("change", () => {
+            currentPage = 0;
+            fetchLocalInfo(resultKey, regionSelect.value);
         });
 
-        // 추천 결과 표시
-        document.getElementById("recommendationResult").style.display = "block";
+        prevBtn.addEventListener("click", () => {
+            if (currentPage > 0) {
+                currentPage--;
+                fetchLocalInfo(resultKey, regionSelect.value);
+            }
+        });
 
-        // 추천 장소 내용
-        let recommendationText = getRecommendation(userChoices, finalChoice);
-        document.getElementById("result").innerText = recommendationText;
+        nextBtn.addEventListener("click", () => {
+            currentPage++;
+            fetchLocalInfo(resultKey, regionSelect.value);
+        });
+
+        fetchLocalInfo(resultKey, 0);
     }
 
-    function getRecommendation(choices, finalChoice) {
-        let location = "";
+    function fetchLocalInfo(category, regionNumber) {
+        const container = document.getElementById("localInfoContainer");
+        const pageIndicator = document.getElementById("pageIndicator");
+        const prevBtn = document.getElementById("prevBtn");
+        const nextBtn = document.getElementById("nextBtn");
+        const pageNumbersDiv = document.getElementById("pageNumbers");
 
-        // 16개의 조건에 맞춰 결과를 도출
-        if (
-            choices[0] === "실내" &&
-            choices[1] === "대중교통" &&
-            choices[2] === "조용한 곳" &&
-            finalChoice === "쇼핑"
-        ) {
-            location = document.getElementById("result").innerHTML =
-                "실내 쇼핑몰 🏬\n\n 여의도 IFC몰은 대중교통으로 접근이 편하고 반려동물과 함께 실내 쇼핑몰을 즐길 수 있어요!";
-        } else if (
-            choices[0] === "실내" &&
-            choices[1] === "대중교통" &&
-            choices[2] === "조용한 곳" &&
-            finalChoice === "산책"
-        ) {
-            location =
-                "카페 ☕\n\n 강남 펫타리움 등 도심에 위치한 실내 카페는 비가와도 반려동물과 즐길 수 있어요!";
-        } else if (
-            choices[0] === "실내" &&
-            choices[1] === "대중교통" &&
-            choices[2] === "활기찬 곳" &&
-            finalChoice === "쇼핑"
-        ) {
-            location =
-                "실내 쇼핑몰 🏷️\n\n 스타필드 하남은 다양한 쇼핑 브랜드와 편의시설이 있어요!";
-        } else if (
-            choices[0] === "실내" &&
-            choices[1] === "대중교통" &&
-            choices[2] === "활기찬 곳" &&
-            finalChoice === "산책"
-        ) {
-            location =
-                "카페 ☕\n\n 여의도 IFC몰 안 카페는 활기찬 분위기에서 반려동물과 함께 시간을 보낼 수 있어요!";
-        } else if (
-            choices[0] === "실내" &&
-            choices[1] === "차" &&
-            choices[2] === "조용한 곳" &&
-            finalChoice === "쇼핑"
-        ) {
-            location =
-                "프리미엄 아울렛 🏷️\n\n 롯데프리미엄 아울렛 기흥은 자차로 편하게 쇼핑할 수 있어요!";
-        } else if (
-            choices[0] === "실내" &&
-            choices[1] === "차" &&
-            choices[2] === "조용한 곳" &&
-            finalChoice === "산책"
-        ) {
-            location =
-                "한옥 숙소 🏡\n\n 한옥 숙소에서 반려동물과 조용한 산책을 즐길 수 있어요!";
-        } else if (
-            choices[0] === "실내" &&
-            choices[1] === "차" &&
-            choices[2] === "활기찬 곳" &&
-            finalChoice === "쇼핑"
-        ) {
-            location =
-                "프리미엄 아울렛 🏬\n\n 현대프리미엄 아울렛 기흥은 자차로 쇼핑과 다양한 활동을 할 수 있어요!";
-        } else if (
-            choices[0] === "실내" &&
-            choices[1] === "차" &&
-            choices[2] === "활기찬 곳" &&
-            finalChoice === "산책"
-        ) {
-            location =
-                "카페 ☕\n\n 스타필드 하남 카페는 반려동물과 활기찬 산책을 할 수 있어요!";
-        } else if (
-            choices[0] === "실외" &&
-            choices[1] === "대중교통" &&
-            choices[2] === "조용한 곳" &&
-            finalChoice === "쇼핑"
-        ) {
-            location =
-                "자연 휴양림 🌳\n\n 대중교통으로 가는 자연휴양림에서 쇼핑도 함께 즐길 수 있어요!";
-        } else if (
-            choices[0] === "실외" &&
-            choices[1] === "대중교통" &&
-            choices[2] === "조용한 곳" &&
-            finalChoice === "산책"
-        ) {
-            location =
-                "자연휴양림 ⛺\n\n 대중교통으로 쉽게 가는 자연휴양림에서 반려동물과 산책을 즐길 수 있어요!";
-        } else if (
-            choices[0] === "실외" &&
-            choices[1] === "대중교통" &&
-            choices[2] === "활기찬 곳" &&
-            finalChoice === "쇼핑"
-        ) {
-            location =
-                "운동장 ⚽\n\n 대중교통으로 가는 운동장에서 쇼핑도 함께 즐길 수 있어요!";
-        } else if (
-            choices[0] === "실외" &&
-            choices[1] === "대중교통" &&
-            choices[2] === "활기찬 곳" &&
-            finalChoice === "산책"
-        ) {
-            location =
-                "반려동물 놀이터 🐕‍🦺\n\n 대중교통으로 가는 반려동물 놀이터에서 활기찬 산책을 즐길 수 있어요!";
-        } else if (
-            choices[0] === "실외" &&
-            choices[1] === "차" &&
-            choices[2] === "조용한 곳" &&
-            finalChoice === "쇼핑"
-        ) {
-            location =
-                "탐방로 🐾\n\n 자차로 탐방로로 가서 쇼핑도 즐길 수 있어요!";
-        } else if (
-            choices[0] === "실외" &&
-            choices[1] === "차" &&
-            choices[2] === "조용한 곳" &&
-            finalChoice === "산책"
-        ) {
-            location =
-                "캠핑장 ⛺\n\n 자차로 가는 캠핑장에서 반려동물과 조용히 산책할 수 있어요!";
-        } else if (
-            choices[0] === "실외" &&
-            choices[1] === "차" &&
-            choices[2] === "활기찬 곳" &&
-            finalChoice === "쇼핑"
-        ) {
-            location =
-                "미온수 수영장 🏊‍♂️\n\n 자차로 미온수 수영장에 가서 쇼핑도 즐길 수 있어요!";
-        } else if (
-            choices[0] === "실외" &&
-            choices[1] === "차" &&
-            choices[2] === "활기찬 곳" &&
-            finalChoice === "산책"
-        ) {
-            location =
-                "반려동물 놀이터 🐕‍🦺\n\n 자차로 가는 반려동물 놀이터에서 활기찬 산책을 즐길 수 있어요!";
-        } else {
-            location = "반려동물 놀이터";
-        }
+        const url = `/api/localInfo?category=${encodeURIComponent(
+            category
+        )}&number=${regionNumber}&page=${currentPage}`;
 
-        return location;
+        fetch(url)
+            .then((res) => res.json())
+            .then((response) => {
+                const items = response.list;
+                const totalPages = response.totalPages;
+                const current = response.pageable.pageNumber;
+                const isLast = response.last;
+
+                if (!items || items.length === 0) {
+                    container.innerHTML = "<p>표시할 데이터가 없습니다.</p>";
+                    pageIndicator.textContent = "";
+                    prevBtn.disabled = true;
+                    nextBtn.disabled = true;
+                    pageNumbersDiv.innerHTML = "";
+                    return;
+                }
+
+                // 리스트 출력
+                container.innerHTML = items
+                    .map(
+                        (item) => `
+            <div class="local-item">
+              <h3>${item.name}</h3>
+              <p><strong>주소:</strong> ${item.address}</p>
+              ${
+                            item.url
+                                ? `<p><a href="${item.url}" target="_blank">자세히 보기</a></p>`
+                                : ""
+                        }
+            </div>
+          `
+                    )
+                    .join("");
+
+                // 페이지 표시
+                //pageIndicator.textContent = `페이지 ${current + 1} / ${totalPages}`;
+
+                // 버튼 활성/비활성
+                prevBtn.disabled = current === 0;
+                nextBtn.disabled = isLast;
+
+                // 숫자 페이지 버튼 생성
+                pageNumbersDiv.innerHTML = "";
+                for (let i = 0; i < totalPages; i++) {
+                    const pageBtn = document.createElement("button");
+                    pageBtn.textContent = i + 1;
+                    pageBtn.style.margin = "0 3px";
+                    if (i === current) {
+                        pageBtn.style.fontWeight = "bold";
+                        pageBtn.disabled = true;
+                    }
+                    pageBtn.addEventListener("click", () => {
+                        currentPage = i;
+                        fetchLocalInfo(category, regionNumber);
+                    });
+                    pageNumbersDiv.appendChild(pageBtn);
+                }
+            })
+            .catch((error) => {
+                console.error("데이터 로드 실패:", error);
+                container.innerHTML = "<p>데이터를 불러오는 데 실패했습니다.</p>";
+            });
+        //optionsDiv.style.display = "none"; // 이 줄만 추가하면 끝!
     }
+
+    // 시작 시 질문 렌더링
+    renderQuestion();
 </script>
 </body>
 </html>

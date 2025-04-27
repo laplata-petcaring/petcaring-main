@@ -29,7 +29,11 @@ document.addEventListener("DOMContentLoaded", () => {
             )}`;
             console.log(`요청 URL: ${url}`); // 디버깅용
 
-            const response = await fetch(url, { method: "GET" });
+            const response = await fetch(
+                `/api/chat/search?keyword=${encodeURIComponent(
+                    messageText
+                )}`
+            );
 
             if (!response.ok) throw new Error("서버 응답 오류");
 
