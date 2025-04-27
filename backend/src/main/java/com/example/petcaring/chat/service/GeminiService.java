@@ -1,17 +1,30 @@
 package com.example.petcaring.chat.service;
 
-import com.example.petcaring.chat.dto.ChatRequest;
-import com.example.petcaring.chat.dto.ChatResponse;
+import com.example.petcaring.chat.domain.Message;
+import com.example.petcaring.chat.repository.MessageRepository;
+import com.example.petcaring.nutrient.domain.Nutrient;
+import com.example.petcaring.nutrient.dto.NutrientDto;
+import com.example.petcaring.nutrient.service.NutrientService;
+import com.fasterxml.jackson.databind.JsonNode;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestTemplate;
+
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
 public class GeminiService {
+    private final PetService petService;
+    private final NutrientService nutrientService;
+    private final MessageRepository messageRepository;
+    private final RestTemplate restTemplate;
+    private final MessageService messageService;
 
     @Value("${google.gemini.api-url}")
     private String geminiApiUrl;
@@ -19,18 +32,159 @@ public class GeminiService {
     @Value("${google.gemini.api-key}")
     private String geminiApiKey;
 
-    @Qualifier("geminiRestTemplate")
-    private final RestTemplate restTemplate;
 
-    public String getGeminiResponse(String userMessage) {
+    public String getGeminiResponse(String prompt) {
         // Gemini에 요청 전송
         String requestUrl = geminiApiUrl + "?key=" + geminiApiKey;
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
 
-        ChatRequest request = new ChatRequest(userMessage);
-        ChatResponse response = restTemplate.postForObject(requestUrl, request, ChatResponse.class);
+        String requestBody = String.format("{\"contents\": [{\"parts\": [{\"text\": \"%s\"}]}]}", prompt);
+        HttpEntity<String> requestEntity = new HttpEntity<>(requestBody, headers);
 
-        String message = response.getCandidates().get(0).getContent().getParts().get(0).getText().toString();
+        try {
+            JsonNode responseJson = restTemplate.postForObject(requestUrl, requestEntity, JsonNode.class);
+            if (responseJson != null && responseJson.has("candidates") && responseJson.get("candidates").isArray() &&
+                    !responseJson.get("candidates").isEmpty() && responseJson.get("candidates").get(0).has("content") &&
+                    responseJson.get("candidates").get(0).get("content").has("parts") &&
+                    responseJson.get("candidates").get(0).get("content").get("parts").isArray() &&
+                    !responseJson.get("candidates").get(0).get("content").get("parts").isEmpty() &&
+                    responseJson.get("candidates").get(0).get("content").get("parts").get(0).has("text")) {
+                return responseJson.get("candidates").get(0).get("content").get("parts").get(0).get("text").asText();
+            }
+        } catch (HttpClientErrorException e) {
+            System.err.println("Gemini API 호출 에러: " + e.getRawStatusCode() + " " + e.getResponseBodyAsString());
+            throw e;
+        }
+        return null;
+    }
+    public String getGeminiResponseWithPet(String userId, String userMessage) {
+        String petPrompt = petService.buildPromptFromPets(userId);
 
-        return message;
+        String prompt = petPrompt + "\n\n" +
+                "사용자 질문: " + userMessage;
+
+        return getGeminiResponse(prompt);  // 기존 메서드 재사용
+    }
+    public String getResponseHowToProvide(String userId, String keyword){
+        List<Nutrient> nutrient = nutrientService.searchNutrientByName(keyword);
+        String prompt = nutrient + "를 참고하여" + keyword + "은 껍질을 벗기거나 씨를 제거하는 등과 같이 제공 방법에 대해" +
+                " 2문장 이내로 간략하게 알려주세요.";
+        String response = getGeminiResponseWithPet(userId, prompt);
+        return response;
+    }
+    public Object getGeminiResponseWithSave(String userId, String keyword) {
+        String food = getGeminiResponse(
+                keyword + "라는 문장에서 식재료 키워드 딱 한단어만 추출해주세요. " +
+                        "추출할 키워드가 없으면 없습니다.라고 출력해주세요."
+        );
+        String eat = getGeminiResponse(
+                keyword + "라는 문장이 '그럼 뭘 먹여야 하나요?'라는 문장과 같은 의미나 맥락이라면 맞아요.를 출력하고, " +
+                        "다른 맥락이라면 없습니다.를 출력해주세요."
+        );
+
+        food = food.trim().replaceAll("[^가-힣a-zA-Z0-9]", "");
+        eat = eat.trim().replaceAll("[^가-힣a-zA-Z0-9]", "");
+        System.out.println("푸드: " +food);
+        System.out.println("잇: " +eat);
+        String prompt;
+        String response;
+
+        if ("없습니다".equals(food) && "없습니다".equals(eat)) {
+            prompt = "이번 질문은: " + """
+            당신은 반려동물 전문가입니다. 아래는 사용자가 궁금해하는 사항입니다.
+
+            궁금한 사항: """ + keyword + """          
+                추가 조건:
+                - 분석 결과는 사람도 쉽게 이해할 수 있게 작성하세요.
+                - 각 문장은 별도의 문단으로 구분하고, 총 2줄로 요약하세요.
+            """;
+            response = getGeminiResponseWithPet(userId, prompt);
+            return response;
+        }
+
+        Message message = new Message();
+        message.setUserId(userId);
+        message.setMessage(keyword);
+        messageRepository.save(message); // ID 자동 생성됨
+
+        if ("없습니다".equals(food)) {
+            String previousNutrientName = messageService.extractNutrientName(userId);
+            System.out.println("영양성분 이름: " +previousNutrientName);
+            prompt = "이번 질문은: " + """
+            당신은 반려동물 전문가입니다. 아래는 사용자의 반려동물이 먹지 못하는 식재료입니다.
+            식재료명: """ + previousNutrientName + """
+            분석 기준:
+            1. 입력된 식재료와 유사한 식재료가 있다면, 사용자의 반려동물의 견종, 나이, 질병을 고려하여 1개 추천해 주세요. 위 내용은 총 3줄로 알려주세요.
+                - 단, 가장 적합한 하나의 식재료만 색상 강조해 주세요.
+                - 강아지에게 적합하지 않은 경우, 강아지가 먹을 수 있는 것으로 추천해주세요.
+                - 고양이에게 적합하지 않은 경우, 고양이가 먹을 수 있는 것으로 추천해주세요.
+                - 강아지는 잡식성이지만 고양이는 육식성입니다.
+                - 고양이는 타우린 성분이 꼭 필요하며, 주된 에너지원은 반드시 육식성 단백질과 지방과입니다. 탄수화물이 적은 것이 좋습니다.
+                - 고양이는  비타민 A를 꼭 보충해주어야 합니다.
+                - 강아지는 나트륨 함량이 낮은 것이 좋습니다.
+        
+            추가 조건:
+                - 분석 결과는 사람도 쉽게 이해할 수 있게 작성하세요.
+                - 각 문장은 별도의 문단으로 구분하고, 총 2줄로 요약하세요.
+        """;
+            response = getGeminiResponseWithPet(userId, prompt);
+            message.setResponse(response);
+            messageRepository.save(message);
+
+            return response;
+        } else {
+            List<Nutrient> nutrients = nutrientService.searchNutrientByName(food);
+            if (nutrients.isEmpty()) {
+                String contextPrompt = messageService.buildContextualPrompt(food, userId);
+                System.out.println("프롬프트: " +contextPrompt);
+                prompt = contextPrompt + "의 내용을 응답의 가장 앞에 적어주세요."
+                        + "이번 질문은: " + """
+                    당신은 반려동물 영양학 전문가입니다. 아래는 사용자가 입력한 식재료입니다.
+
+                    식재료명: """ + food + """           
+            분석 기준:
+            1. 사용자의 반려동물의 견종, 나이, 질병을 고려하여 위험하거나 섭취하지 않는 것이 좋을 경우, 해당 식재료명을 **가장 먼저** 언급하고, 이름에 <span style='color:red'>색상 강조</span>를 적용하세요. 위 내용은 총 3줄로 알려주세요.
+                - 강아지는 잡식성이지만 고양이는 육식성입니다.
+                - 고양이는 타우린 성분이 꼭 필요하며, 주된 에너지원은 반드시 육식성 단백질과 지방과입니다. 탄수화물이 적은 것이 좋습니다.
+                - 고양이는  비타민 A를 꼭 보충해주어야 합니다.
+                - 강아지는 나트륨 함량이 낮은 것이 좋습니다.
+            추가 조건:
+            - 분석 결과는 사람도 쉽게 이해할 수 있게 작성하세요.
+            - 각 문장은 별도의 문단으로 구분하고, 총 2줄로 요약하세요.
+            """;
+                response = getGeminiResponseWithPet(userId, prompt);
+                message.setResponse(response);
+                messageRepository.save(message);
+
+                return response;
+            } else {
+                String contextPrompt = messageService.buildContextualPrompt(food, userId);
+                System.out.println("프롬프트: " +contextPrompt);
+                prompt = contextPrompt + "의 내용을 응답의 가장 앞에 적어주세요."
+                    + "이번 질문은: " + """
+                    당신은 반려동물 영양학 전문가입니다. 아래는 사용자가 입력한 식재료와 그에 대한 영양성분 정보입니다.
+
+                    식재료명: """ + food + """
+            영양성분표:
+            """ + nutrients + """
+
+            분석 기준:
+            사용자의 반려동물의 견종, 나이, 질병을 고려하여 위험하거나 섭취하지 않는 것이 좋을 경우, 해당 식재료명을 **가장 먼저** 언급하고, 이름에 <span style='color:red'>색상 강조</span>를 적용하세요. 위 내용은 총 4줄을 넘기지 마세요. 
+                - 강아지는 잡식성이지만 고양이는 육식성입니다.
+                - 고양이는 타우린 성분이 꼭 필요하며, 주된 에너지원은 반드시 육식성 단백질과 지방과입니다. 탄수화물이 적은 것이 좋습니다.
+                - 고양이는  비타민 A를 꼭 보충해주어야 합니다.
+                - 강아지는 나트륨 함량이 낮은 것이 좋습니다.
+            추가 조건:
+            - 분석 결과는 사람도 쉽게 이해할 수 있게 작성하세요.
+            - 반려동물 정보를 참고해서 적절한 맞춤형 조언을 해주세요.
+            """;
+                response = getGeminiResponseWithPet(userId, prompt);
+                message.setResponse(response);
+                messageRepository.save(message);
+                NutrientDto responseDto = new NutrientDto(nutrients, response);
+                return responseDto;
+            }
+        }
     }
 }

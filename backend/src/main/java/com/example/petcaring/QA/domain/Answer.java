@@ -15,7 +15,7 @@ import java.time.LocalDateTime;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-@Table(name = "Answer")
+@Table(name = "answer")
 @SequenceGenerator(name = "answer_generator", sequenceName = "Answer")
 public class Answer {
 
