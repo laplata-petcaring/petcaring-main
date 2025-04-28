@@ -61,10 +61,14 @@ document.addEventListener("DOMContentLoaded", function () {
       fetch(
         "https://23a14b5a-ec65-4d38-ba5e-63d426d1e563.mock.pstmn.io/api/answer/my"
       ).then((response) => response.json()), // 실제 API 엔드포인트 사용
+      fetch(
+        "https://12bd2556-816f-4d01-b9dc-2eb337f4d255.mock.pstmn.io/api/pet"
+      ).then((response) => response.json()), // 실제 API 엔드포인트 사용
     ])
-      .then(([questionsData, answersData]) => {
+      .then(([questionsData, answersData, petData]) => {
         renderQuestions(questionsData.question);
         renderAnswers(answersData);
+        renderPet(petData);
       })
       .catch((error) => console.error("Error fetching data:", error));
   }
@@ -98,6 +102,32 @@ document.addEventListener("DOMContentLoaded", function () {
         window.location.href = `/frontend/html/QA/answer.html?id=${a.question}`;
       });
       answerList.appendChild(li);
+    });
+  }
+
+  function renderPet(pets) {
+    const petList = document.getElementById("pet-list");
+    petList.innerHTML = "";
+
+    pets.forEach((p) => {
+      const li = document.createElement("li");
+      li.innerHTML = `
+        이름: <strong>${p.petName} </strong><br>
+        품종: <strong>${p.breed} </strong><br>
+        나이: <strong>${p.age}살</strong> <br>
+        질병: <strong>${p.disease}</strong><br>
+        
+        <button class="edit-btn">수정</button>  <!-- 여기에 수정 버튼을 추가 -->
+      `;
+
+      // 수정 버튼 클릭 시 페이지 이동
+      const editButton = li.querySelector(".edit-btn");
+      editButton.onclick = () => {
+        // 페이지 이동
+        window.location.href = `editmypage.html?id=${p.petId}`;
+      };
+
+      petList.appendChild(li);
     });
   }
 

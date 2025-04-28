@@ -161,23 +161,6 @@ document.addEventListener("DOMContentLoaded", () => {
       postContainer.innerHTML = "게시글을 불러오는 데 문제가 발생했습니다.";
     });
 
-  function deleteQuestion(questionKey) {
-    if (!confirm("정말 이 질문을 삭제하시겠습니까?")) return;
-
-    fetch(`${API_URL}/api/question/${questionKey}`, {
-      method: "DELETE",
-    })
-      .then((response) => {
-        if (!response.ok) throw new Error("질문 삭제 실패");
-        alert("질문이 삭제되었습니다.");
-        window.location.href = "question.html";
-      })
-      .catch((error) => {
-        console.error("질문 삭제 중 오류:", error.message);
-        alert("질문 삭제에 실패했습니다.");
-      });
-  }
-
   function deleteAnswer(questionKey, answerKey) {
     if (!confirm("정말 이 답변을 삭제하시겠습니까?")) return;
 
