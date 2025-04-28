@@ -53,7 +53,7 @@ public class GeminiService {
                 return responseJson.get("candidates").get(0).get("content").get("parts").get(0).get("text").asText();
             }
         } catch (HttpClientErrorException e) {
-            System.err.println("Gemini API 호출 에러: " + e.getRawStatusCode() + " " + e.getResponseBodyAsString());
+            System.err.println("Gemini API 호출 에러: " + e.getStatusCode() + " " + e.getResponseBodyAsString());
             throw e;
         }
         return null;
