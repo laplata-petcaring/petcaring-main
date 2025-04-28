@@ -338,7 +338,13 @@
         const data = resultData[resultKey];
 
         resultDiv.innerHTML = `
-    <h2>추천 장소: ${resultKey}</h2>
+    <h1>추천 장소는 ${resultKey}입니다</h1>
+    <div class=dasis>
+      <button class="dasi" onclick="window.location.reload();">
+            다시하기
+    </button>
+    </div>
+
     <img src="${data.img}" alt="${resultKey}">
     <p><strong>${data.desc}</strong></p>
     <p><strong>Tip:</strong>${data.info}</p>
@@ -366,13 +372,10 @@
     <div id="pageNumbers" style="display: flex; gap: 5px;"></div>
     <button id="nextBtn">다음</button>
 
-    <button class="dasi" onclick="window.location.reload();">
-            다시하기
-    </button>
     </div>
 
 
-    <div id="pageNumbers" style="margin-top: 10px;"></div>
+    <div id="pageNumbers></div>
   `;
 
         const regionSelect = document.getElementById("regionSelect");
@@ -429,21 +432,24 @@
 
                 // 리스트 출력
                 container.innerHTML = items
-                    .map(
-                        (item) => `
-            <div class="local-item">
-              <h3>${item.name}</h3>
-              <p><strong>주소:</strong> ${item.address}</p>
-              ${
-                            item.url
-                                ? `<p><a href="${item.url}" target="_blank">자세히 보기</a></p>`
-                                : ""
+                    .map((item) => {
+                        if (item.url != "") {
+                            return `
+        <div class="local-item">
+          <h3><a href="${item.url}" style="text-decoration: underline;">${item.name}</a></h3>
+          <p><strong>주소:</strong> ${item.address}</p>
+        </div>
+      `;
+                        } else {
+                            return `
+        <div class="local-item">
+          <h3>${item.name}</h3>
+          <p><strong>주소:</strong> ${item.address}</p>
+        </div>
+      `;
                         }
-            </div>
-          `
-                    )
+                    })
                     .join("");
-
                 // 페이지 표시
                 //pageIndicator.textContent = `페이지 ${current + 1} / ${totalPages}`;
 

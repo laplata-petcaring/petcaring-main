@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -39,6 +40,10 @@ public class PetService {
         }
         petInfo.append("이 반려동물 정보를 참고하세요. 반려동물의 이름을 사용하여 설명해주세요.\n");
         return petInfo.toString();
+    }
+    public Pet getPetById(Long id){
+        Optional<Pet> petOptional = petRepository.findById(id);
+        return petOptional.orElse(null);
     }
     @Transactional
     public Pet addPet(Pet pet) {

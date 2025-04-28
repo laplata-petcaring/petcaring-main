@@ -103,6 +103,7 @@ h4 {
   text-align: center;
   font-weight: 600;
   color: #0d0e3f;
+  margin-top: 120px;
 }
 h5 {
   font-weight: 400;
@@ -126,9 +127,6 @@ h5 {
   width: 48%; /* 버튼 크기 조정 */
 }
 
-.dasi:hover {
-  box-shadow: none;
-}
 @media (max-width: 768px) {
   .container {
     width: 90%;
@@ -160,14 +158,13 @@ h5 {
   cursor: pointer;
   width: 42%;
   margin-left: 5%;
-  height: 120px;
+  height: 100px;
   margin-top: 10px;
   border-radius: 10px; /* 직사각형 디자인 */
   overflow: hidden;
   font-size: 1.1rem;
   text-align: center;
-
-  margin-bottom: 100px;
+  transition: background-color 0.3s;
 }
 
 button:hover {
@@ -187,10 +184,6 @@ button:hover {
   align-items: center;
 }
 
-.result img {
-  width: 200px;
-  height: 200px;
-}
 #pageNumbers {
   display: flex;
   justify-content: center;
@@ -239,12 +232,208 @@ button {
   background-color: #f0f0f0;
   border: none;
   font-size: 16px;
+  border-radius: 5px;
 }
 
 button:hover {
   background-color: #ccc;
 }
 
+/* General Styling */
+
+#sdata-container {
+  margin-top: 80px;
+}
+
+.question {
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.result {
+  text-align: center;
+  margin-top: 20px;
+}
+
+#recommendationResult {
+  text-align: center;
+  margin-top: 30px;
+}
+
+#result h2 {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+#result p {
+  font-size: 18px;
+  margin-top: 10px;
+}
+
+#localInfoContainer {
+  margin-top: 20px;
+  text-align: center;
+}
+
+#pagination button:hover {
+  background-color: #d7d4eb;
+}
+
+select {
+  padding: 10px;
+  margin-top: 20px;
+  font-size: 16px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+option {
+  padding: 10px;
+}
+
+.local-item {
+  width: 100%;
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.place-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.place-description {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #666;
+}
+
+.place-img {
+  width: 100%;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+/* 질문 영역 */
+#question {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+/* 결과 영역 */
 #result {
   margin-top: 20px;
+  padding: 20px;
+  border-radius: 16px;
+  background-color: #fff;
+  text-align: center;
+}
+
+#result h2 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+#result img {
+  max-width: 100%;
+  border-radius: 22px;
+  margin-top: 10px;
+  width: 300px;
+  height: 300px;
+  height: auto;
+  margin-bottom: 30px;
+}
+
+/* 지역 선택 */
+#regionSelect {
+  margin-top: 20px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+}
+
+/* 지역 정보 카드 리스트 */
+#localInfoContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 20px;
+  justify-content: center;
+}
+
+/* 개별 장소 카드 */
+.local-item {
+  flex: 1 1 280px;
+  background-color: #fff;
+  padding: 16px;
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pagination {
+  align-items: center;
+}
+
+/* 말풍선 모양 스타일 */
+#resultTitle {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #f1c40f; /* 말풍선 배경색 */
+  color: white; /* 텍스트 색 */
+  border-radius: 25px; /* 둥근 모서리 */
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1); /* 살짝 그림자 */
+  position: relative;
+  max-width: 300px;
+}
+
+/* 말풍선 꼬리 부분 */
+#resultTitle::after {
+  content: "";
+  position: absolute;
+  bottom: -10px; /* 말풍선 아래 */
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 10px solid #f1c40f; /* 말풍선 배경색과 동일 */
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  justify-content: center; /* 가운데 정렬 */
+}
+#pagination {
+  margin-top: 10px;
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  justify-content: center; /* 가운데 정렬 */
+}
+.dasis {
+  width: 100%;
+  margin-bottom: 100px;
 }

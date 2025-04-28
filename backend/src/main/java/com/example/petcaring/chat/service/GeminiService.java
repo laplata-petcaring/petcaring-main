@@ -136,17 +136,17 @@ public class GeminiService {
         } else {
             List<Nutrient> nutrients = nutrientService.searchNutrientByName(food);
             if (nutrients.isEmpty()) {
+                System.out.println("nutrient 없음.");
                 String contextPrompt = messageService.buildContextualPrompt(food, userId);
                 System.out.println("프롬프트: " +contextPrompt);
                 prompt = contextPrompt + "의 내용을 응답의 가장 앞에 적어주세요."
-                        + "이번 질문은: " + """
-                    당신은 반려동물 영양학 전문가입니다. 아래는 사용자가 입력한 식재료입니다.
-
+                        + """
                     식재료명: """ + food + """           
             분석 기준:
-            1. 사용자의 반려동물의 견종, 나이, 질병을 고려하여 위험하거나 섭취하지 않는 것이 좋을 경우, 해당 식재료명을 **가장 먼저** 언급하고, 이름에 <span style='color:red'>색상 강조</span>를 적용하세요. 위 내용은 총 3줄로 알려주세요.
+            1. 반려동물 영양학 전문가로서 사용자의 반려동물의 견종, 나이, 질병을 고려하여 위험하거나 섭취하지 않는 것이 좋을 경우,
+             해당 식재료명을 **가장 먼저** 언급하고, 식재료명에 <span style='color:red'>색상 강조</span>를 적용하세요. 위 내용은 총 3줄로 알려주세요.
                 - 강아지는 잡식성이지만 고양이는 육식성입니다.
-                - 고양이는 타우린 성분이 꼭 필요하며, 주된 에너지원은 반드시 육식성 단백질과 지방과입니다. 탄수화물이 적은 것이 좋습니다.
+                - 고양이는 타우린 성분이 꼭 필요하며, 주된 에너지원은 반드시 육식성 단백질과 지방입니다. 탄수화물이 적은 것이 좋습니다.
                 - 고양이는  비타민 A를 꼭 보충해주어야 합니다.
                 - 강아지는 나트륨 함량이 낮은 것이 좋습니다.
             추가 조건:
@@ -159,6 +159,7 @@ public class GeminiService {
 
                 return response;
             } else {
+                System.out.println("nutrient 있음.");
                 String contextPrompt = messageService.buildContextualPrompt(food, userId);
                 System.out.println("프롬프트: " +contextPrompt);
                 prompt = contextPrompt + "의 내용을 응답의 가장 앞에 적어주세요."
@@ -172,7 +173,7 @@ public class GeminiService {
             분석 기준:
             사용자의 반려동물의 견종, 나이, 질병을 고려하여 위험하거나 섭취하지 않는 것이 좋을 경우, 해당 식재료명을 **가장 먼저** 언급하고, 이름에 <span style='color:red'>색상 강조</span>를 적용하세요. 위 내용은 총 4줄을 넘기지 마세요. 
                 - 강아지는 잡식성이지만 고양이는 육식성입니다.
-                - 고양이는 타우린 성분이 꼭 필요하며, 주된 에너지원은 반드시 육식성 단백질과 지방과입니다. 탄수화물이 적은 것이 좋습니다.
+                - 고양이는 타우린 성분이 꼭 필요하며, 주된 에너지원은 반드시 육식성 단백질과 지방입니다. 탄수화물이 적은 것이 좋습니다.
                 - 고양이는  비타민 A를 꼭 보충해주어야 합니다.
                 - 강아지는 나트륨 함량이 낮은 것이 좋습니다.
             추가 조건:

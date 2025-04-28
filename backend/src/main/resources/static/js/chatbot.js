@@ -10,76 +10,127 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
+    // 메시지 전송 함수
     async function sendMessage() {
-        if (userInput.value.trim() === "") return;
+        const messageText = userInput.value.trim();
+        if (messageText === "") return;
 
-        const messageText = userInput.value;
+        // 사용자 입력 초기화
         userInput.value = "";
 
-        // 사용자 메시지 화면에 추가
-        const userMessage = document.createElement("div");
-        userMessage.className = "message user-message";
-        userMessage.textContent = messageText;
-        chatBox.appendChild(userMessage);
+        // 사용자 메시지 추가
+        appendMessage(messageText, "user-message");
 
         try {
-            // `questionKey`를 URL 경로 안에 포함
-            const url = `${window.location.origin}/api/chat/search/${encodeURIComponent(
-                messageText
-            )}`;
-            console.log(`요청 URL: ${url}`); // 디버깅용
+            const url = `/api/chat`; // POST 요청 URL
 
-            const response = await fetch(
-                `/api/chat/search?keyword=${encodeURIComponent(
-                    messageText
-                )}`
+            const requestData = {
+                question: messageText, // 사용자가 입력한 질문
+            };
+
+            const response = await fetch(url, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(requestData),
+            });
+
+            if (!response.ok) throw new Error(`서버 오류: ${response.status}`);
+
+            const data = await response.json();
+
+            let responseText =
+                data.response || "서버에서 응답을 받지 못했습니다.";
+
+            // nutrients 데이터 추가
+            if (Array.isArray(data.nutrients) && data.nutrients.length > 0) {
+                responseText += "<br><br>🐱궁금한 영양 성분 정보를 클릭하세요.🐶";
+                data.nutrients.forEach((nutrient) => {
+                    responseText += `
+            <br><button class="nutrients-btn" data-name="${nutrient.name}">${nutrient.name}</button>
+          `;
+                });
+            }
+
+            // 챗봇 응답 추가
+            appendMessage(responseText, "bot-message", true);
+
+            // 'nutrients-btn' 클릭 이벤트 리스너 추가
+            const nutrientButtons = document.querySelectorAll(".nutrients-btn");
+            nutrientButtons.forEach((button) => {
+                button.addEventListener("click", async () => {
+                    const nutrientName = button.getAttribute("data-name");
+                    await fetchNutrientInfo(nutrientName); // 클릭된 영양 성분에 대한 정보를 서버로부터 요청
+                });
+            });
+        } catch (error) {
+            console.error("에러 발생:", error);
+            appendMessage(
+                "서버 오류가 발생했습니다. 다시 시도해 주세요.",
+                "bot-message"
             );
+        }
 
-            if (!response.ok) throw new Error("서버 응답 오류");
+        // 스크롤 맨 아래로 이동
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    // 영양 성분 정보 GET 요청 처리 함수
+    async function fetchNutrientInfo(nutrientName) {
+        try {
+            // GET 요청 URL 설정
+            const url = `/api/chat/search?keyword=${encodeURIComponent(
+                nutrientName
+            )}`;
+
+            const response = await fetch(url);
+            if (!response.ok) throw new Error(`서버 오류: ${response.status}`);
 
             const data = await response.json();
             console.log("서버 응답 데이터:", data);
 
-            // 챗봇 응답 메시지 생성
-            const botMessage = document.createElement("div");
-            botMessage.className = "message bot-message";
+            // 서버에서 받은 응답 데이터 처리
+            let nutrientInfo = data.response || "정보를 받을 수 없습니다.";
 
-            // geminiResponse 내용 가져오기
-            let responseText =
-                data.geminiResponse || "서버에서 응답을 받지 못했습니다.";
+            if (Array.isArray(data.nutrient) && data.nutrient.length > 0) {
+                const nutrient = data.nutrient[0]; // 첫 번째 영양 성분 정보
 
-            // nutrients 데이터 추가 출력
-            if (
-                data.nutrients &&
-                Array.isArray(data.nutrients) &&
-                data.nutrients.length > 0
-            ) {
-                responseText += "\n\n🐱영양 성분 정보🐶";
-                data.nutrients.forEach((nutrient) => {
-                    responseText += `\n\n🥣 ${nutrient.name} (${nutrient.content}당)`;
-                    responseText += `\n- 칼로리: ${nutrient.kcal}kcal`;
-                    responseText += `\n- 단백질: ${nutrient.protein}g`;
-                    responseText += `\n- 지방: ${nutrient.fat}g`;
-                    responseText += `\n- 탄수화물: ${nutrient.carbohydrate}g`;
-                    responseText += `\n- 식이섬유: ${nutrient.dietary_fiber}g`;
-                    responseText +=
-                        "\n\n영양성분표의 출처: 농촌진흥청 국립농업과학원의 데이터";
-                });
+                nutrientInfo += `
+          <br><br>🥣 ${nutrient.name} (${nutrient.content}당)
+          <br>- 칼로리: ${nutrient.kcal}kcal
+          <br>- 물: ${nutrient.water}g
+          <br>- 단백질: ${nutrient.protein}g
+          <br>- 지방: ${nutrient.fat}g
+          <br>- 탄수화물: ${nutrient.carbohydrate}g
+          <br>- 설탕: ${nutrient.sugar}g
+          <br>- 식이섬유: ${nutrient.dietary_fiber}g
+          <br>- 칼슘: ${nutrient.calcium}mg
+          <br>- 나트륨: ${nutrient.sodium}mg
+          <br>- 비타민: ${nutrient.vitamin}mg
+        `;
             }
 
-            // `<br>` 태그를 사용해 줄바꿈 처리!
-            botMessage.innerHTML = responseText.replace(/\n/g, "<br>");
-            chatBox.appendChild(botMessage);
+            // 결과 출력
+            appendMessage(nutrientInfo, "bot-message", true);
         } catch (error) {
-            console.error("Error fetching chat response:", error);
-            const errorMessage = document.createElement("div");
-            errorMessage.className = "message bot-message";
-            errorMessage.textContent =
-                "서버 오류가 발생했습니다. 다시 시도해 주세요.";
-            chatBox.appendChild(errorMessage);
+            console.error("에러 발생:", error);
+            appendMessage("정보를 불러오는 중에 오류가 발생했습니다.", "bot-message");
         }
 
-        // 스크롤 아래로 이동
-        //chatBox.scrollTop = chatBox.scrollHeight;
+        // 스크롤 맨 아래로 이동
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    // 메시지를 챗박스에 추가하는 함수
+    function appendMessage(text, className, isHTML = false) {
+        const message = document.createElement("div");
+        message.className = `message ${className}`;
+        if (isHTML) {
+            message.innerHTML = text;
+        } else {
+            message.textContent = text;
+        }
+        chatBox.appendChild(message);
     }
 });
