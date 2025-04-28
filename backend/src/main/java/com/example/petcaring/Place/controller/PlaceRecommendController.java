@@ -21,7 +21,7 @@ public class PlaceRecommendController {
     public ResponseEntity<PageResponseDto> getLocalByCategory(
             @RequestParam String category,
             @RequestParam(defaultValue = "0") Integer number,
-            @PageableDefault(page = 0, size = 5, sort = "id", direction = Sort.Direction.DESC) Pageable pageable
+            @PageableDefault(page = 0, size = 6, sort = "id", direction = Sort.Direction.DESC) Pageable pageable
     ) {
         PageResponseDto response = placeRecommendService.findByCategoryAndNumber(category, number, pageable);
         return ResponseEntity.ok(response);
