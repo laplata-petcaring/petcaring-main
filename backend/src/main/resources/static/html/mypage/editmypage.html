@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>정보 수정</title>
+    <link href="/css/reset.css" rel="stylesheet" />
+    <link href="/css/header.css" rel="stylesheet" />
+    <style>
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        height: 100vh;
+        margin: 0;
+      }
+      .category.selected {
+        font-weight: bold;
+        color: navy;
+      }
+    </style>
+  </head>
+  <body>
+  <div class="mypage">
+    <div class="header">
+      <div class="menu">
+        <div class="click">
+          <div class="logo">
+            <a href="/main"> <img src="/img/logo.png" /></a>
+          </div>
+          <!-- 햄버거 아이콘 -->
+          <div class="hamburger" onclick="toggleMenu()">&#9776;</div>
+
+          <ul class="menus">
+            <li><a href="/html/QA/question.html">커뮤니티</a></li>
+            <li><a href="/html/chat/chatbot.html">AI 뭉치</a></li>
+            <li><a href="/vote">펫트래블</a></li>
+            <li>
+              <a href="/html/mypage/mypage.html" title="마이페이지" class="mypage" id="my-page">
+                <span class="mypage" id="my-page-label">마이페이지</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="ws-container">
+      <div class="input-container">
+        <input
+          type="text"
+          id="breedInput"
+          placeholder="견종 혹은 묘종을 입력하세요."
+        />
+      </div>
+      <div class="input-container">
+        <input type="text" id="ageInput" placeholder="나이를 입력하세요." />
+      </div>
+      <div class="input-container">
+        <input type="text" id="diseaseInput" placeholder="질병을 입력하세요." />
+      </div>
+      <div class="input-container">
+        <input type="text" id="petNameInput" placeholder="이름을 입력하세요." />
+      </div>
+      <div class="button-container">
+        <button class="button">
+          정보 수정
+          <img src="/img/pencle.png" />
+        </button>
+      </div>
+    </div>
+
+    <script src="/js/editmypage.js"></script>
+  </body>
+</html>

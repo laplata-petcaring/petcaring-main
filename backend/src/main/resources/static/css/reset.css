@@ -176,6 +176,7 @@
   font-weight: 300;
   font-size: 1.3em;
   margin-top: 20px; /*내용 부분*/
+
   white-space: pre-line;
 }
 
@@ -293,183 +294,6 @@
 
 .ws-container textarea {
   height: 250px;
-}
-
-/* question.html 에 관한 css 코드입니다 */
-
-.ququ {
-  font-family: Arial, sans-serif;
-  background-color: white;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  justify-content: center;
-  color: #0d0e3f;
-}
-
-.ququ .container {
-  width: 80%;
-  max-width: 1200px;
-}
-
-.ququ header {
-  display: flex;
-  align-items: center;
-  padding: 20px;
-  background-color: white;
-  border-radius: 122px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  margin-top: 100px;
-  border: 3px solid #0d0e3f;
-}
-
-.ququ input[type="text"] {
-  flex-grow: 1;
-  padding: 10px;
-  border: none;
-  border-radius: 5px;
-  font-size: 16px;
-  outline: none;
-}
-
-.ququ .search-btn {
-  background: none;
-  border: none;
-  font-size: 20px;
-  cursor: pointer;
-  margin-left: 10px;
-}
-
-.ququ main {
-  display: flex;
-  margin-top: 20px;
-}
-
-.ququ .questions {
-  flex-grow: 1;
-}
-
-.ququ .question {
-  background: white;
-  padding: 20px;
-  border-radius: 10px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  margin-bottom: 15px;
-  cursor: pointer;
-  transition: all 0.2s ease-in-out;
-}
-
-.ququ .question:hover {
-  background-color: #f2f2f7;
-}
-
-.ququ .categories {
-  width: 200px;
-  background: white;
-  padding: 15px;
-  border-radius: 10px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  margin-left: 20px;
-  height: 500px;
-}
-
-.ququ .categories ul {
-  list-style: none;
-  padding: 0;
-}
-
-.ququ .categories li {
-  padding: 8px 10px;
-  cursor: pointer;
-  background-color: #f2f2f7;
-  color: #0d0e3f;
-  border-radius: 20px;
-  margin-bottom: 15px;
-  font-size: 16px;
-  text-align: center;
-  width: 60px;
-  border: 1px solid #f2f2f7;
-  margin-left: 20px;
-}
-.ququ .categories h3 {
-  margin-left: 20px;
-}
-.ququ .categories li:hover {
-  border: 1px solid #0d0e3f;
-}
-
-.ququ .button-container {
-  margin-top: -20px;
-  text-align: center;
-}
-
-.ququ .button {
-  background-color: #0d0e3f;
-  color: white;
-  padding: 10px 20px;
-  border-radius: 25px;
-  font-size: 16px;
-  cursor: pointer;
-  border: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-}
-
-.ququ .button img {
-  width: 20px;
-  height: 20px;
-}
-
-/*qusetion 텍스트 색깔 및 아이콘 크기 조정에 관한 코드 */
-
-.ququ .question-title {
-  color: #0d023f;
-  font-weight: 700;
-}
-
-.ququ .answer-content {
-  color: #0d023f;
-}
-
-.ququ .source {
-  color: #6da9df;
-}
-.ququ .pagination {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 20px;
-}
-.ququ .icon {
-  width: 30px;
-  height: 30px;
-  border-radius: 6px;
-  vertical-align: middle;
-  margin-left: 4px;
-  margin-right: 8px;
-}
-
-.ququ .pagination button {
-  margin: 0 5px;
-  padding: 6px 10px;
-  border: none;
-  background-color: #eee;
-  cursor: pointer;
-  border-radius: 5px;
-  margin-bottom: 25px;
-}
-
-.ququ .pagination button.active {
-  background-color: #6da9df;
-  color: white;
-}
-
-.ququ .pagination button.disabled {
-  opacity: 0.5;
-  pointer-events: none;
-  cursor: default;
 }
 
 /*my page에 관한 css입니다 .mypage로 시작함*/
@@ -611,4 +435,42 @@
 .mypage #question-list li:hover,
 .mypage #answer-list li:hover {
   background: #f4f4f4;
+}
+
+/* ul 기본 스타일 제거 */
+#pet-list {
+  list-style: none; /* 동그라미 없애기 */
+  padding: 0;
+  margin: 0;
+}
+
+/* li 하나하나 카드처럼 */
+.mypage #pet-list li {
+  background: white;
+  margin: 20px 0;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
+  text-align: left;
+  font-size: 16px;
+  color: #0d0e3f;
+}
+.mypage .edit-btn {
+  padding: 5px 20px;
+  border: solid 1px #0d0e3f;
+  background-color: #ffffff;
+  color: #0d0e3f;
+  font-size: 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+.mypage .edit-btn:hover {
+  background-color: #e6e6e6;
+}
+#regionSelect {
+  margin: 10px 0;
+  padding: 6px;
 }

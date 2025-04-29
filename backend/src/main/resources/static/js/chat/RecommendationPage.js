@@ -76,79 +76,79 @@ const tree = {
 // 결과 데이터 오류 수정 및 내용 보완
 const resultData = {
   해수욕장: {
-    img: process.env.PUBLIC_URL + "/images/propose_1.png",
+    img: process.env.PUBLIC_URL + "/img/propose_1.png",
     desc: "햇살 가득한 바닷가에서 멍멍이와 일광욕을 즐겨보세요!",
     info: "모래사장에서는 리드줄을 꼭 챙기세요.",
   },
   저수지: {
-    img: process.env.PUBLIC_URL + "/images/propose_2.png",
+    img: process.env.PUBLIC_URL + "/img/propose_2.png",
     desc: "넓은 저수지 주변 산책로에서 조용한 산책을 즐겨요.",
     info: "자전거도로가 있는 곳은 사람과 함께 이용하는 점을 주의하세요",
   },
   산림욕장: {
-    img: process.env.PUBLIC_URL + "/images/propose_3.png",
+    img: process.env.PUBLIC_URL + "/img/propose_3.png",
     desc: "맑은 공기 가득한 숲에서 힐링타임을 즐겨요.",
     info: "벌레 퇴치제와 간식, 물은 필수로 챙겨주세요.",
   },
   공원: {
-    img: process.env.PUBLIC_URL + "/images/propose_4.png",
+    img: process.env.PUBLIC_URL + "/img/propose_4.png",
     desc: "자연을 느낄 수 있는 가까운 공원에서 가볍게 산책해요.",
     info: "잔디밭에서 뛰놀기 좋아요! 배변봉투는 꼭 챙기세요.",
   },
 
   반려견놀이터: {
-    img: process.env.PUBLIC_URL + "/images/propose_5.png", // 경로만 전달
+    img: process.env.PUBLIC_URL + "/img/propose_5.png", // 경로만 전달
     desc: "리드줄 없이 뛰어놀 수 있는 자유로운 공간!",
     info: "강아지가 마음껏 놀 수 있는 넓은 공간이에요.",
   },
 
   테마파크: {
-    img: process.env.PUBLIC_URL + "/images/propose_6.png",
+    img: process.env.PUBLIC_URL + "/img/propose_6.png",
     desc: "댕댕이랑랑 특별한 추억을 남기고 싶다면 여기!",
     info: "테마파크에서 사진을 여러장 남겨보세요.",
   },
   유원지: {
-    img: process.env.PUBLIC_URL + "/images/propose_7.png",
+    img: process.env.PUBLIC_URL + "/img/propose_7.png",
     desc: "사람도 강아지도 신나는 레저 공간이에요!",
     info: "주말엔 사람이 많으니 평일 방문을 추천해요.",
   },
   관광지: {
-    img: process.env.PUBLIC_URL + "/images/propose_8.png",
+    img: process.env.PUBLIC_URL + "/img/propose_8.png",
     desc: "춘천의 강변을 따라 산책하며 힐링해요.",
     info: "물놀이나 보트도 가능한지 확인해보세요.",
   },
   펜션: {
-    img: process.env.PUBLIC_URL + "/images/propose_9.png",
+    img: process.env.PUBLIC_URL + "/img/propose_9.png",
     desc: "펜션에서 바베큐를 즐겨요",
     info: "마당에서는 뛰어놀고 잠도 댕댕이와 함께 자요",
   },
   애견스파: {
-    img: process.env.PUBLIC_URL + "/images/propose_10.png",
+    img: process.env.PUBLIC_URL + "/img/propose_10.png",
     desc: "미용과 힐링이 함께하는 럭셔리 애견 스파에요",
     info: "예약은 필수로 반려견의 피부 상태에 따라 상담 할 수 있어요.",
   },
   찜질방: {
-    img: process.env.PUBLIC_URL + "/images/propose_11.png",
+    img: process.env.PUBLIC_URL + "/img/propose_11.png",
     desc: "색다른 장소에서 반려견과 함께 쉬어가세요",
     info: "아직은 경기도와 서울에서만 강아지와 동반입장이 가능한 찜질방이 있어요.",
   },
   애견사진관: {
-    img: process.env.PUBLIC_URL + "/images/propose_12.png",
+    img: process.env.PUBLIC_URL + "/img/propose_12.png",
     desc: "항상 갖고다닐 강아지 고양이 증명사진을 찍어보세요",
     info: "특별한 반려동물 증명사진을 찍어보세요.",
   },
   애견동반파티룸: {
-    img: process.env.PUBLIC_URL + "/images/propose_13.png",
+    img: process.env.PUBLIC_URL + "/img/propose_13.png",
     desc: "귀엽고 감성 넘치는 테마룸에서 인생샷 찰칵!",
     info: "촬영 소품이나 간식도 함께 준비해보세요.",
   },
   애견카페: {
-    img: process.env.PUBLIC_URL + "/images/propose_14.png",
+    img: process.env.PUBLIC_URL + "/img/propose_14.png",
     desc: "다양한 친구들과 어울릴 수 있는 애견카페에요!",
     info: "카페 규칙을 잘 숙지하고 가는 것이 중요해요.",
   },
   실내수영장: {
-    img: process.env.PUBLIC_URL + "/images/propose_15.png",
+    img: process.env.PUBLIC_URL + "/img/propose_15.png",
     desc: "실내에서 안전하게 즐기는 멍멍이 수영타임을 가져보세요",
     info: "겨울이여도 따듯한 실내에서 수영을 즐길 수 있어요!",
   },
@@ -392,6 +392,12 @@ const ChatbotFlow = () => {
                             onClick={() => handleRegionClick("부산광역시")}
                           >
                             부산광역시
+                          </button>
+                          <button
+                              className="location-button"
+                              onClick={() => handleRegionClick("경상도")}
+                          >
+                            경상도
                           </button>
                           <button
                             className="location-button"

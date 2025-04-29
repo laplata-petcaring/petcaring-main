@@ -97,7 +97,7 @@ public class MessageService {
         String currentNutrientsInfo = keywordExtractService.getIngredientKeywordFromResponse(currentKeyword);
         String previousNutrientInfo = keywordExtractService.getIngredientKeywordFromResponse(previousIngredientKeyword);
         String compareNutrient = keywordExtractService.extractMajorNutrients(previousNutrientInfo, currentNutrientsInfo);
-        previousNutrientInfo = previousNutrientInfo.trim().replaceAll("[^가-힣a-zA-Z0-9]", "");
+        //previousNutrientInfo = previousNutrientInfo.trim().replaceAll("[^가-힣a-zA-Z0-9]", "");
         //System.out.println("현재: " + currentNutrientsInfo);
         //System.out.println("이전: " + previousNutrientInfo);
         //System.out.println("비교: " + compareNutrient);
