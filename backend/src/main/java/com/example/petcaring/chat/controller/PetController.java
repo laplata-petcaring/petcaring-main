@@ -25,6 +25,12 @@ public class PetController {
         return ResponseEntity.ok(pets);
     }
 
+    @GetMapping("/api/pet/{id}")
+    public ResponseEntity<Pet> getPet(@PathVariable Long id) {
+        Pet pet = petService.getPetById(id);
+        return ResponseEntity.ok(pet);
+    }
+
     @PostMapping("/api/pet")
     public ResponseEntity<Pet> addPet(@RequestBody Pet pet, @AuthenticationPrincipal CustomUserDetails userDetails) {
         pet.setUserId(userDetails.getUsername());

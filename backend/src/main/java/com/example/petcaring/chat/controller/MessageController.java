@@ -1,6 +1,7 @@
 package com.example.petcaring.chat.controller;
 
 import com.example.petcaring.QA.service.QuestionService;
+import com.example.petcaring.chat.dto.ChatRequestDto;
 import com.example.petcaring.chat.service.GeminiService;
 import com.example.petcaring.chat.service.MessageService;
 import com.example.petcaring.nutrient.domain.Nutrient;
@@ -24,14 +25,17 @@ public class MessageController {
     @Autowired
     private GeminiService geminiService;
     @PostMapping("/api/chat")
-    public ResponseEntity<?> askQuestion(@RequestBody String question, @AuthenticationPrincipal CustomUserDetails userDetails) {
+    public ResponseEntity<?> askQuestion(@RequestBody ChatRequestDto chatRequestDto, @AuthenticationPrincipal CustomUserDetails userDetails) {
         String userId = userDetails.getUsername();
+        String question = chatRequestDto.getQuestion();
 
         Object response = geminiService.getGeminiResponseWithSave(userId, question);
 
         if (response instanceof String) {
+            System.out.println("nutrient 없음");
             return ResponseEntity.ok(Map.of("response", response));// 프롬프트 응답인 경우
         } else if (response instanceof NutrientDto) {
+            System.out.println("nutrient 포함");
             return ResponseEntity.ok((NutrientDto) response); // NutrientDto인 경우
         } else {
             return ResponseEntity.badRequest().body("Unexpected response from service."); // 예외 처리

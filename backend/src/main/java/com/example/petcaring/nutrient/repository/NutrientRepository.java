@@ -9,5 +9,7 @@ import java.util.List;
 
 @Repository
 public interface NutrientRepository extends JpaRepository<Nutrient, Integer> {
+    // name에 특정 단어(keyword)가 포함된 데이터 검색
+    //@Query("SELECT n FROM Nutrient n WHERE n.name LIKE CONCAT('%', :keyword, '%')") //sql의 like 검색
     List<Nutrient> findByNameContaining(@Param("keyword") String keyword);
 }
