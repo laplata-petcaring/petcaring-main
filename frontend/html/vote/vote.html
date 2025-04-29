@@ -157,7 +157,7 @@
         },
         테마파크: {
           img: "images/propose_6.png",
-          desc: "댕댕이랑랑 특별한 추억을 남기고 싶다면 여기!",
+          desc: "댕댕이랑 특별한 추억을 남기고 싶다면 여기!",
           info: "테마파크에서 사진을 여러장 남겨보세요.",
         },
         유원지: {
@@ -167,8 +167,8 @@
         },
         관광지: {
           img: "images/propose_8.png",
-          desc: "춘천의 강변을 따라 산책하며 힐링해요.",
-          info: "물놀이나 보트도 가능한지 확인해보세요.",
+          desc: "관광지에서 새로운 경험을 하고 추억을 쌓으세요.",
+          info: "예쁜 사진을 위한 일회용 카메라 준비는 필수에요!",
         },
         펜션: {
           img: "images/propose_9.png",
@@ -342,9 +342,9 @@
     </select>
     <div id="localInfoContainer">지역 정보를 불러오는 중...</div>
     <div id="pagination" style=" display: flex; gap: 5px; align-items: center;">
-    <button id="prevBtn">이전</button>
+    
     <div id="pageNumbers" style="display: flex; gap: 5px;"></div>
-    <button id="nextBtn">다음</button>
+    
 
     
     </div>
@@ -354,23 +354,9 @@
   `;
 
         const regionSelect = document.getElementById("regionSelect");
-        const prevBtn = document.getElementById("prevBtn");
-        const nextBtn = document.getElementById("nextBtn");
 
         regionSelect.addEventListener("change", () => {
           currentPage = 0;
-          fetchLocalInfo(resultKey, regionSelect.value);
-        });
-
-        prevBtn.addEventListener("click", () => {
-          if (currentPage > 0) {
-            currentPage--;
-            fetchLocalInfo(resultKey, regionSelect.value);
-          }
-        });
-
-        nextBtn.addEventListener("click", () => {
-          currentPage++;
           fetchLocalInfo(resultKey, regionSelect.value);
         });
 
@@ -380,8 +366,7 @@
       function fetchLocalInfo(category, regionNumber) {
         const container = document.getElementById("localInfoContainer");
         const pageIndicator = document.getElementById("pageIndicator");
-        const prevBtn = document.getElementById("prevBtn");
-        const nextBtn = document.getElementById("nextBtn");
+
         const pageNumbersDiv = document.getElementById("pageNumbers");
 
         const url = `https://6519e736-f2e5-4aef-a096-c0dc2ee95436.mock.pstmn.io/api/localInfo?category=${encodeURIComponent(
@@ -399,8 +384,7 @@
             if (!items || items.length === 0) {
               container.innerHTML = "<p>표시할 데이터가 없습니다.</p>";
               pageIndicator.textContent = "";
-              prevBtn.disabled = true;
-              nextBtn.disabled = true;
+
               pageNumbersDiv.innerHTML = "";
               return;
             }
@@ -425,25 +409,79 @@
               })
               .join("");
 
-            // 버튼 활성/비활성
-            prevBtn.disabled = current === 0;
-            nextBtn.disabled = isLast;
-
             // 숫자 페이지 버튼 생성
             pageNumbersDiv.innerHTML = "";
-            for (let i = 0; i < totalPages; i++) {
-              const pageBtn = document.createElement("button");
-              pageBtn.textContent = i + 1;
-              pageBtn.style.margin = "0 3px";
-              if (i === current) {
-                pageBtn.style.fontWeight = "bold";
-                pageBtn.disabled = true;
+
+            if (totalPages < 10) {
+              //총 페이지수가 11페이지 미만인 0~9(즉 1~10)이면 다 출력
+              for (let i = 0; i < totalPages; i++) {
+                const pageBtn = document.createElement("button");
+                pageBtn.textContent = i + 1;
+                pageBtn.style.margin = "0 3px";
+                if (i === current) {
+                  pageBtn.style.fontWeight = "bold";
+                  pageBtn.disabled = true;
+                }
+                pageBtn.addEventListener("click", () => {
+                  currentPage = i;
+                  fetchLocalInfo(category, regionNumber);
+                });
+                pageNumbersDiv.appendChild(pageBtn);
               }
-              pageBtn.addEventListener("click", () => {
-                currentPage = i;
-                fetchLocalInfo(category, regionNumber);
-              });
-              pageNumbersDiv.appendChild(pageBtn);
+            } else {
+              //totalpage가 10~ 이상인 경우,
+              if (currentPage == 0 || currentPage == 1) {
+                //1구간 최근 선택페이지가 0과 1일 때
+                for (let i = 0; i < 10; i++) {
+                  const pageBtn = document.createElement("button");
+                  pageBtn.textContent = i + 1;
+                  pageBtn.style.margin = "0 3px";
+                  if (i === current) {
+                    pageBtn.style.fontWeight = "bold";
+                    pageBtn.disabled = true;
+                  }
+                  pageBtn.addEventListener("click", () => {
+                    currentPage = i;
+                    fetchLocalInfo(category, regionNumber);
+                  });
+                  pageNumbersDiv.appendChild(pageBtn);
+                }
+              }
+
+              if (currentPage > 1 && 9 < totalPages - currentPage) {
+                //2구간 최근 선택 페이지가 2~
+                for (let i = currentPage - 2; i < currentPage + 8; i++) {
+                  const pageBtn = document.createElement("button");
+                  pageBtn.textContent = i + 1;
+                  pageBtn.style.margin = "0 3px";
+                  if (i === current) {
+                    pageBtn.style.fontWeight = "bold";
+                    pageBtn.disabled = true;
+                  }
+                  pageBtn.addEventListener("click", () => {
+                    currentPage = i;
+                    fetchLocalInfo(category, regionNumber);
+                  });
+                  pageNumbersDiv.appendChild(pageBtn);
+                }
+              }
+              if (10 > totalPages - currentPage) {
+                //3구간 그 이외의 선택지
+                for (let i = currentPage - 1; i < totalPages; i++) {
+                  const pageBtn = document.createElement("button");
+                  pageBtn.textContent = i + 1;
+                  pageBtn.style.margin = "0 3px";
+                  if (i === current) {
+                    pageBtn.style.fontWeight = "bold";
+                    pageBtn.disabled = true;
+                  }
+                  pageBtn.addEventListener("click", () => {
+                    currentPage = i;
+                    fetchLocalInfo(category, regionNumber);
+                  });
+                  pageNumbersDiv.appendChild(pageBtn);
+                }
+              }
             }
           })
           .catch((error) => {
@@ -456,6 +494,7 @@
       // 시작 시 질문 렌더링
       renderQuestion();
     </script>
+
     <script src="/frontend/js/header.js"></script>
   </body>
 </html>
