@@ -64,7 +64,7 @@ document.addEventListener("DOMContentLoaded", function () {
             const answerUser = hasAnswer ? answerList[0].userId : "없음";
 
             qEl.innerHTML = `
-        <h3 class="question-title">Q. ${q.title}</h3>
+        <h3 class="question-title">${q.title}</h3>
         <p class="question-content">${q.content}</p>
         <span class="source"><img src="/img/profile.png" alt="plus" class="icon" />${answerUser}</span>
         <p class="answer-content">${answerContent}</p> 
