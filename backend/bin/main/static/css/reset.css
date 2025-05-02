@@ -169,13 +169,13 @@
   color: #6da9df;
 }
 
+/*답변 내용*/
 .answer .comment-text {
   color: #141414;
   margin-bottom: 8px;
   font-weight: 300;
   font-size: 1.1em;
   margin-top: 20px; /*내용 부분*/
-
   white-space: pre-line;
   background-color: #eeefef;
   border-radius: 10px;
