@@ -69,23 +69,23 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x backend/gradlew
 
-      - name: Set environment variables
-        run: |
-          echo "DATABASE_URL=${{ secrets.DATABASE_URL }}" >> $GITHUB_ENV
-          echo "DATABASE_USERNAME=${{ secrets.DATABASE_USERNAME }}" >> $GITHUB_ENV
-          echo "DATABASE_PASSWORD=${{ secrets.DATABASE_PASSWORD }}" >> $GITHUB_ENV
-          echo "GEMINI_API_KEY=${{secrets.GEMINI_API_KEY}}" >> $GITHUB_ENV
-          echo "SECURITY_PASSWORD=${{secrets.SECURITY_PASSWORD}}" >> $GITHUB_ENV
-          echo "SECURITY_USERNAME=${{secrets.SECURITY_USERNAME}}" >> $GITHUB_ENV
-
-      - name: Debug Environment Variables
-        run: |
-          echo "DATABASE_URL=$DATABASE_URL"
-          echo "DATABASE_USERNAME=$DATABASE_USERNAME"
-          echo "DATABASE_PASSWORD=$DATABASE_PASSWORD"
-          echo "GEMINI_API_KEY=$GEMINI_API_KEY"
-          echo "SECURITY_PASSWORD=$SECURITY_PASSWORD"
-          echo "SECURITY_USERNAME=$SECURITY_USERNAME"
+#      - name: Set environment variables
+#        run: |
+#          echo "DATABASE_URL=${{ secrets.DATABASE_URL }}" >> $GITHUB_ENV
+#          echo "DATABASE_USERNAME=${{ secrets.DATABASE_USERNAME }}" >> $GITHUB_ENV
+#          echo "DATABASE_PASSWORD=${{ secrets.DATABASE_PASSWORD }}" >> $GITHUB_ENV
+#          echo "GEMINI_API_KEY=${{secrets.GEMINI_API_KEY}}" >> $GITHUB_ENV
+#          echo "SECURITY_PASSWORD=${{secrets.SECURITY_PASSWORD}}" >> $GITHUB_ENV
+#          echo "SECURITY_USERNAME=${{secrets.SECURITY_USERNAME}}" >> $GITHUB_ENV
+#
+#      - name: Debug Environment Variables
+#        run: |
+#          echo "DATABASE_URL=$DATABASE_URL"
+#          echo "DATABASE_USERNAME=$DATABASE_USERNAME"
+#          echo "DATABASE_PASSWORD=$DATABASE_PASSWORD"
+#          echo "GEMINI_API_KEY=$GEMINI_API_KEY"
+#          echo "SECURITY_PASSWORD=$SECURITY_PASSWORD"
+#          echo "SECURITY_USERNAME=$SECURITY_USERNAME"
 
       - name: Gradle Caching
         uses: actions/cache@v3
@@ -110,6 +110,13 @@ jobs:
 #          git pull origin main
 #          git stash pop      # 병합 후 임시 저장한 변경 사항을 복원
 
+      - name: Add SSH private key
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.EC2_PRIVATE_KEY }}" > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+          ssh-keyscan github.com >> ~/.ssh/known_hosts
+
       - name: SSH(원격 접속)로 EC2에 접속
         uses: appleboy/ssh-action@v1.2.0
         env:
@@ -123,11 +130,6 @@ jobs:
           envs: APPLICATION_PROPERTIES, QDRANT_API_KEY, QDRANT_URL
           script_stop: true
           script: |
-            mkdir -p ~/.ssh
-            echo "${{ secrets.DEPLOY_KEY }}" > ~/.ssh/regenerated_id_rsa
-            chmod 400 ~/.ssh/regenerated_id_rsa
-            ssh-keyscan -H github.com >> ~/.ssh/known_hosts
-            
             cd /home/ubuntu/petcaring
             git clone --depth 1 git@github.com:${{ github.repository }} .
             git fetch origin
