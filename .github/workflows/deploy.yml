@@ -101,13 +101,13 @@ jobs:
         working-directory: backend
         run: ./gradlew build
 
-      - name: Upload data to Qdrant
-        run: |
-          pip install qdrant-client
-          python scripts/upload_to_qdrant.py
-        env:
-          QDRANT_API_KEY: ${{ secrets.QDRANT_API_KEY }}
-          QDRANT_URL: "https://52506b78-6c2b-4f73-ae20-97541dbc1c05.us-east-1-0.aws.cloud.qdrant.io:6333"
+#      - name: Upload data to Qdrant
+#        run: |
+#          pip install qdrant-client
+#          python scripts/upload_to_qdrant.py
+#        env:
+#          QDRANT_API_KEY: ${{ secrets.QDRANT_API_KEY }}
+#          QDRANT_URL: "https://52506b78-6c2b-4f73-ae20-97541dbc1c05.us-east-1-0.aws.cloud.qdrant.io:6333"
 
       - name: Configure git merge strategy
         run: git config pull.rebase false
@@ -122,11 +122,13 @@ jobs:
         uses: appleboy/ssh-action@v1.2.0
         env:
           APPLICATION_PROPERTIES: ${{secrets.APPLICATION_PROPERTIES}}
+          QDRANT_API_KEY: ${{ secrets.QDRANT_API_KEY }}
+          QDRANT_URL: "https://52506b78-6c2b-4f73-ae20-97541dbc1c05.us-east-1-0.aws.cloud.qdrant.io:6333"
         with:
           host: ${{ secrets.EC2_HOST }}
           username: ${{ secrets.EC2_USERNAME }}
           key: ${{ secrets.EC2_PRIVATE_KEY }}
-          envs: APPLICATION_PROPERTIES
+          envs: APPLICATION_PROPERTIES, QDRANT_API_KEY, QDRANT_URL
           script_stop: true
           script: |
             git clone --depth 1 ${{ github.event.repository.ssh_url }} /home/ubuntu/petcaring
@@ -142,3 +144,69 @@ jobs:
             ./gradlew clean build
             sudo fuser -k -n tcp 8080 || echo "Port 8080 not in use"
             nohup java -jar build/libs/*SNAPSHOT.jar > ./output.log 2>&1 &
+            
+            mkdir -p /home/ubuntu/petcaring/scripts
+            cat <<EOF > /home/ubuntu/petcaring/scripts/embedding.py
+            
+            from flask import Flask, request, jsonify
+            from transformers import AutoTokenizer, AutoModel
+            import torch
+            from qdrant_client import QdrantClient, models
+            import os
+
+            app = Flask(__name__)
+
+            tokenizer = AutoTokenizer.from_pretrained("sentence-transformers/all-mpnet-base-v2")
+            model = AutoModel.from_pretrained("sentence-transformers/all-mpnet-base-v2")
+
+            client = QdrantClient(
+                url="${{ env.QDRANT_URL }}",
+                api_key="${{ env.QDRANT_API_KEY }}"
+            )
+            COLLECTION_NAME = "petcaring_embedding"
+
+            def get_embedding(text):
+                inputs = tokenizer(text, return_tensors="pt", padding=True, truncation=True)
+                with torch.no_grad():
+                    outputs = model(**inputs)
+                    embeddings = outputs.last_hidden_state.mean(dim=1)
+                return embeddings[0].tolist()
+
+            @app.route("/embed", methods=["POST"])
+            def embed():
+                data = request.get_json()
+                text = data.get("text")
+                if not text:
+                    return jsonify({"error": "text field is required"}), 400
+                embedding = get_embedding(text)
+                return jsonify({"embedding": embedding})
+
+            @app.route("/search_qdrant", methods=["POST"])
+            def search_qdrant():
+                data = request.get_json()
+                query_vector = data.get("query_vector")
+                limit = data.get("limit", 5)
+
+                if not query_vector:
+                    return jsonify({"error": "query_vector is required"}), 400
+
+                try:
+                    search_result = client.search(
+                        collection_name=COLLECTION_NAME,
+                        query_vector=query_vector,
+                        limit=limit,
+                        with_payload=True
+                    )
+                    results = [{"id": hit.id, "score": hit.score, "payload": hit.payload} for hit in search_result]
+                    return jsonify({"results": results})
+                except Exception as e:
+                    return jsonify({"error": str(e)}), 500
+
+            if __name__ == "__main__":
+                app.run(host="0.0.0.0", port=5000)
+            EOF
+            chmod +x /home/ubuntu/petcaring/scripts/embedding.py
+
+            cd /home/ubuntu/petcaring/scripts
+            pip install flask transformers torch qdrant-client
+            nohup python embedding.py > ./embedding.log 2>&1 &
