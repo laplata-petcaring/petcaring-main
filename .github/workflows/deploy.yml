@@ -137,10 +137,10 @@ jobs:
             rm -rf backend/src/main/resources/application.yml
             echo "$APPLICATION_PROPERTIES" > backend/src/main/resources/application.yml
             chmod +x backend/gradlew
-            sudo chmod -R 777 backend/build
             rm -rf backend/build
             cd backend
             ./gradlew clean build
+            sudo chmod -R 777 backend/build
             sudo fuser -k -n tcp 8080 || echo "Port 8080 not in use"
             nohup java -jar build/libs/*SNAPSHOT.jar > ./output.log 2>&1 &
             
