@@ -139,11 +139,16 @@ jobs:
             chmod +x backend/gradlew
             rm -rf backend/build
             cd backend
+            ./gradlew cleanBuildCache
             ./gradlew clean build
+            tail -f build/reports/build/report.html || echo "No build report available"
             sudo chmod -R 777 backend/build
             sudo fuser -k -n tcp 8080 || echo "Port 8080 not in use"
-            nohup java -jar build/libs/*SNAPSHOT.jar > ./output.log 2>&1 &
-            
+            mkdir -p backend/logs
+            nohup java -jar build/libs/*SNAPSHOT.jar > backend/logs/app.log 2>&1 &
+            echo "Server started. Showing latest logs:"
+            sleep 5
+            tail -n 100 logs/app.log || echo "No log output"
             mkdir -p /home/ubuntu/petcaring/scripts
             cat <<EOF > /home/ubuntu/petcaring/scripts/embedding.py
             
