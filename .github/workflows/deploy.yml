@@ -110,12 +110,12 @@ jobs:
 #          git pull origin main
 #          git stash pop      # 병합 후 임시 저장한 변경 사항을 복원
 
-      - name: Add SSH private key
-        run: |
-          mkdir -p ~/.ssh
-          echo "${{ secrets.EC2_PRIVATE_KEY }}" > ~/.ssh/id_rsa
-          chmod 600 ~/.ssh/id_rsa
-          ssh-keyscan github.com >> ~/.ssh/known_hosts
+#      - name: Add SSH private key
+#        run: |
+#          mkdir -p ~/.ssh
+#          echo "${{ secrets.EC2_PRIVATE_KEY }}" > ~/.ssh/id_rsa
+#          chmod 600 ~/.ssh/id_rsa
+#          ssh-keyscan github.com >> ~/.ssh/known_hosts
 
       - name: SSH(원격 접속)로 EC2에 접속
         uses: appleboy/ssh-action@v1.2.0
@@ -131,7 +131,7 @@ jobs:
           script_stop: true
           script: |
             cd /home/ubuntu/petcaring
-            git clone --depth 1 git@github.com:${{ github.repository }} .
+            
             git fetch origin
             git reset --hard origin/main
             rm -rf backend/src/main/resources/application.yml
