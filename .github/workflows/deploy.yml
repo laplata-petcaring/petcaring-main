@@ -53,11 +53,6 @@ jobs:
           mysql user: ${{ secrets.DATABASE_USERNAME }}
           mysql password: ${{ secrets.DATABASE_PASSWORD }}
 
-      - name: Set up Python 3.13.3
-        uses: actions/setup-python@v4
-        with:
-          python-version: 3.13.3
-
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
@@ -148,70 +143,3 @@ jobs:
             sudo fuser -k -n tcp 8080 || echo "Port 8080 not in use"
             echo "Running the application..."
             nohup java -jar build/libs/*SNAPSHOT.jar > ./output.log 2>&1 &
-            echo "Server started. Showing latest logs:"
-            
-            mkdir -p /home/ubuntu/petcaring/scripts
-            cat <<EOF > /home/ubuntu/petcaring/scripts/embedding.py
-            
-            from flask import Flask, request, jsonify
-            from transformers import AutoTokenizer, AutoModel
-            import torch
-            from qdrant_client import QdrantClient, models
-            import os
-
-            app = Flask(__name__)
-
-            tokenizer = AutoTokenizer.from_pretrained("sentence-transformers/all-mpnet-base-v2")
-            model = AutoModel.from_pretrained("sentence-transformers/all-mpnet-base-v2")
-
-            client = QdrantClient(
-                url="${{ env.QDRANT_URL }}",
-                api_key="${{ env.QDRANT_API_KEY }}"
-            )
-            COLLECTION_NAME = "petcaring_embedding"
-
-            def get_embedding(text):
-                inputs = tokenizer(text, return_tensors="pt", padding=True, truncation=True)
-                with torch.no_grad():
-                    outputs = model(**inputs)
-                    embeddings = outputs.last_hidden_state.mean(dim=1)
-                return embeddings[0].tolist()
-
-            @app.route("/embed", methods=["POST"])
-            def embed():
-                data = request.get_json()
-                text = data.get("text")
-                if not text:
-                    return jsonify({"error": "text field is required"}), 400
-                embedding = get_embedding(text)
-                return jsonify({"embedding": embedding})
-
-            @app.route("/search_qdrant", methods=["POST"])
-            def search_qdrant():
-                data = request.get_json()
-                query_vector = data.get("query_vector")
-                limit = data.get("limit", 5)
-
-                if not query_vector:
-                    return jsonify({"error": "query_vector is required"}), 400
-
-                try:
-                    search_result = client.search(
-                        collection_name=COLLECTION_NAME,
-                        query_vector=query_vector,
-                        limit=limit,
-                        with_payload=True
-                    )
-                    results = [{"id": hit.id, "score": hit.score, "payload": hit.payload} for hit in search_result]
-                    return jsonify({"results": results})
-                except Exception as e:
-                    return jsonify({"error": str(e)}), 500
-
-            if __name__ == "__main__":
-                app.run(host="0.0.0.0", port=5000)
-            EOF
-            chmod +x /home/ubuntu/petcaring/scripts/embedding.py
-
-            cd /home/ubuntu/petcaring/scripts
-            pip install flask transformers torch qdrant-client
-            nohup python embedding.py > ./embedding.log 2>&1 &
