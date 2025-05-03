@@ -61,7 +61,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install qdrant-client torch transformers
+          pip install qdrant-client torch transformers flask
 
       - name: Check files after checkout
         run: ls -al backend
@@ -101,14 +101,6 @@ jobs:
         working-directory: backend
         run: ./gradlew build
 
-#      - name: Upload data to Qdrant
-#        run: |
-#          pip install qdrant-client
-#          python scripts/upload_to_qdrant.py
-#        env:
-#          QDRANT_API_KEY: ${{ secrets.QDRANT_API_KEY }}
-#          QDRANT_URL: "https://52506b78-6c2b-4f73-ae20-97541dbc1c05.us-east-1-0.aws.cloud.qdrant.io:6333"
-
       - name: Configure git merge strategy
         run: git config pull.rebase false
 
@@ -131,8 +123,13 @@ jobs:
           envs: APPLICATION_PROPERTIES, QDRANT_API_KEY, QDRANT_URL
           script_stop: true
           script: |
-            git clone --depth 1 ${{ github.event.repository.ssh_url }} /home/ubuntu/petcaring
+            mkdir -p ~/.ssh
+            echo "${{ secrets.DEPLOY_KEY }}" > ~/.ssh/regenerated_id_rsa
+            chmod 400 ~/.ssh/regenerated_id_rsa
+            ssh-keyscan -H github.com >> ~/.ssh/known_hosts
+            
             cd /home/ubuntu/petcaring
+            git clone --depth 1 git@github.com:${{ github.repository }} .
             git fetch origin
             git reset --hard origin/main
             rm -rf backend/src/main/resources/application.yml
