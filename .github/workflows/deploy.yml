@@ -52,10 +52,11 @@ jobs:
           mysql database: 'petcaring_db'
           mysql user: ${{ secrets.DATABASE_USERNAME }}
           mysql password: ${{ secrets.DATABASE_PASSWORD }}
-      - name: Set up Python 3.10
+
+      - name: Set up Python 3.13.3
         uses: actions/setup-python@v4
         with:
-          python-version: 3.10
+          python-version: 3.13.3
 
       - name: Install dependencies
         run: |
