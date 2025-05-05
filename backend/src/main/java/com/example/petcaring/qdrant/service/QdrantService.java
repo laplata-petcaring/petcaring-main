@@ -31,22 +31,25 @@ public class QdrantService {
         try (CloseableHttpClient client = HttpClients.createDefault()) {
             HttpPost post = new HttpPost(embeddingServerUrl + "/search_qdrant");
             post.setHeader("Content-Type", ContentType.APPLICATION_JSON.toString());
+
             Map<String, Object> requestBody = new HashMap<>();
             requestBody.put("query_vector", queryVector);
             requestBody.put("limit", 5); // 유사도 top 5 결과
+            requestBody.put("vector_name", "petcaring_vector");
 
             post.setEntity(new StringEntity(objectMapper.writeValueAsString(requestBody), ContentType.APPLICATION_JSON));
 
             return client.execute(post, response -> {
                 int statusCode = response.getCode();
                 org.apache.hc.core5.http.HttpEntity entity = response.getEntity();
+
                 if (statusCode == org.apache.hc.core5.http.HttpStatus.SC_OK && entity != null) {
                     JsonNode root = objectMapper.readTree(entity.getContent());
                     if (root.has("results")) {
                         List<Map<String, Object>> results = new ArrayList<>();
                         root.get("results").elements().forEachRemaining(node -> {
                             Map<String, Object> result = new HashMap<>();
-                            if (node.has("id")) result.put("id", node.get("id").asLong());
+                            if (node.has("id")) result.put("id", node.get("id").asText());
                             if (node.has("score")) result.put("score", node.get("score").floatValue());
                             if (node.has("payload")) {
                                 Map<String, Object> payloadMap = objectMapper.convertValue(node.get("payload"), Map.class);
@@ -57,13 +60,15 @@ public class QdrantService {
                         return results;
                     }
                 } else {
-                    logger.error("Error searching Qdrant via Flask. Status: {}, Body: {}", statusCode, entity != null ? new String(entity.getContent().readAllBytes()) : null);
+                    logger.error("Error searching Qdrant via Flask. Status: {}, Body: {}",
+                            statusCode,
+                            entity != null ? new String(entity.getContent().readAllBytes()) : null);
                 }
-                return null;
+                return new ArrayList<>(); // 빈 리스트 반환 (null 대신)
             });
         } catch (IOException e) {
             logger.error("Error during Qdrant search request to Flask: {}", e.getMessage());
-            return null;
+            throw e; // 예외를 상위로 전달하여 적절히 처리할 수 있도록 함
         }
     }
 }
