@@ -44,26 +44,33 @@ document.addEventListener("DOMContentLoaded", () => {
                 data.response || "서버에서 응답을 받지 못했습니다.";
 
             // nutrients 데이터 추가
+            let nutrientsButtonsHTML = "";
             if (Array.isArray(data.nutrients) && data.nutrients.length > 0) {
                 responseText += "<br><br>🐱궁금한 영양 성분 정보를 클릭하세요.🐶";
                 data.nutrients.forEach((nutrient) => {
-                    responseText += `
-            <br><button class="nutrients-btn" data-name="${nutrient.name}">${nutrient.name}</button>
-          `;
+                    nutrientsButtonsHTML += `<br><button class="nutrients-btn" data-name="${nutrient.name}">${nutrient.name}</button>`;
                 });
             }
 
-            // 챗봇 응답 추가
-            appendMessage(responseText, "bot-message", true);
+            // 텍스트 타이핑 → 끝나면 버튼 추가
+            simulateTypingEffect(
+                responseText,
+                "bot-message",
+                true,
+                nutrientsButtonsHTML,
+                () => {
+                    // nutrients 버튼 클릭 이벤트 추가
+                    const nutrientButtons = document.querySelectorAll(".nutrients-btn");
+                    nutrientButtons.forEach((button) => {
+                        button.addEventListener("click", async () => {
+                            const nutrientName = button.getAttribute("data-name");
+                            await fetchNutrientInfo(nutrientName);
+                        });
+                    });
 
-            // 'nutrients-btn' 클릭 이벤트 리스너 추가
-            const nutrientButtons = document.querySelectorAll(".nutrients-btn");
-            nutrientButtons.forEach((button) => {
-                button.addEventListener("click", async () => {
-                    const nutrientName = button.getAttribute("data-name");
-                    await fetchNutrientInfo(nutrientName); // 클릭된 영양 성분에 대한 정보를 서버로부터 요청
-                });
-            });
+                    chatBox.scrollTop = chatBox.scrollHeight;
+                }
+            );
         } catch (error) {
             console.error("에러 발생:", error);
             appendMessage(
@@ -97,32 +104,27 @@ document.addEventListener("DOMContentLoaded", () => {
                 const nutrient = data.nutrient[0]; // 첫 번째 영양 성분 정보
 
                 nutrientInfo += `
-          <br><br>🥣 ${nutrient.name} (${nutrient.content}당)
-          <br>- 칼로리: ${nutrient.kcal}kcal
-          <br>- 물: ${nutrient.water}g
-          <br>- 단백질: ${nutrient.protein}g
-          <br>- 지방: ${nutrient.fat}g
-          <br>- 탄수화물: ${nutrient.carbohydrate}g
-          <br>- 설탕: ${nutrient.sugar}g
-          <br>- 식이섬유: ${nutrient.dietary_fiber}g
-          <br>- 칼슘: ${nutrient.calcium}mg
-          <br>- 나트륨: ${nutrient.sodium}mg
-          <br>- 비타민: ${nutrient.vitamin}mg
-        `;
+                  <br><br>🥣 ${nutrient.name} (${nutrient.content}당)
+                  <br>- 칼로리: ${nutrient.kcal}kcal
+                  <br>- 물: ${nutrient.water}g
+                  <br>- 단백질: ${nutrient.protein}g
+                  <br>- 지방: ${nutrient.fat}g
+                  <br>- 탄수화물: ${nutrient.carbohydrate}g
+                  <br>- 설탕: ${nutrient.sugar}g
+                  <br>- 식이섬유: ${nutrient.dietary_fiber}g
+                  <br>- 칼슘: ${nutrient.calcium}mg
+                  <br>- 나트륨: ${nutrient.sodium}mg
+                  <br>- 비타민: ${nutrient.vitamin}mg
+                `;
             }
 
-            // 결과 출력
-            appendMessage(nutrientInfo, "bot-message", true);
+            simulateTypingEffect(nutrientInfo, "bot-message", true);
         } catch (error) {
             console.error("에러 발생:", error);
             appendMessage("정보를 불러오는 중에 오류가 발생했습니다.", "bot-message");
         }
-
-        // 스크롤 맨 아래로 이동
-        chatBox.scrollTop = chatBox.scrollHeight;
     }
 
-    // 메시지를 챗박스에 추가하는 함수
     function appendMessage(text, className, isHTML = false) {
         const message = document.createElement("div");
         message.className = `message ${className}`;
@@ -132,5 +134,43 @@ document.addEventListener("DOMContentLoaded", () => {
             message.textContent = text;
         }
         chatBox.appendChild(message);
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    // 타이핑 효과 함수
+    function simulateTypingEffect(
+        text,
+        className,
+        isHTML = false,
+        nutrientsButtonsHTML = "",
+        callback
+    ) {
+        const message = document.createElement("div");
+        message.className = `message ${className}`;
+        chatBox.appendChild(message);
+
+        let index = 0;
+        const typingSpeed = 5; // 타이핑 속도
+        const tempDiv = document.createElement("div");
+        tempDiv.innerHTML = text;
+        const finalText = tempDiv.textContent || tempDiv.innerText || "";
+
+        function type() {
+            if (index < finalText.length) {
+                const nextChar = finalText.charAt(index);
+                message.innerHTML += nextChar === "\n" ? "<br>" : nextChar;
+                index++;
+                chatBox.scrollTop = chatBox.scrollHeight;
+                setTimeout(type, typingSpeed);
+            } else {
+                // 타이핑이 끝난 후 버튼을 동일한 박스에 추가
+                if (nutrientsButtonsHTML) {
+                    message.innerHTML += nutrientsButtonsHTML;
+                }
+                if (callback) callback(); // 타이핑이 끝난 후 콜백 실행
+            }
+        }
+
+        type();
     }
 });
