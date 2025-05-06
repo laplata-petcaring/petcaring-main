@@ -15,6 +15,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 
@@ -25,7 +26,7 @@ public class MessageController {
     @Autowired
     private GeminiService geminiService;
     @PostMapping("/api/chat")
-    public ResponseEntity<?> askQuestion(@RequestBody ChatRequestDto chatRequestDto, @AuthenticationPrincipal CustomUserDetails userDetails) {
+    public ResponseEntity<?> askQuestion(@RequestBody ChatRequestDto chatRequestDto, @AuthenticationPrincipal CustomUserDetails userDetails) throws IOException {
         String userId = userDetails.getUsername();
         String question = chatRequestDto.getQuestion();
 

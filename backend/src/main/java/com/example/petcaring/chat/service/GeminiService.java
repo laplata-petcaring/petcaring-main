@@ -5,6 +5,7 @@ import com.example.petcaring.chat.repository.MessageRepository;
 import com.example.petcaring.nutrient.domain.Nutrient;
 import com.example.petcaring.nutrient.dto.NutrientDto;
 import com.example.petcaring.nutrient.service.NutrientService;
+import com.example.petcaring.qdrant.service.QdrantSearchService;
 import com.fasterxml.jackson.databind.JsonNode;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
@@ -15,7 +16,10 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestTemplate;
 
+import java.io.IOException;
 import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 
 @Service
 @RequiredArgsConstructor
@@ -25,6 +29,7 @@ public class GeminiService {
     private final MessageRepository messageRepository;
     private final RestTemplate restTemplate;
     private final MessageService messageService;
+    private final QdrantSearchService qdrantSearchService;
 
     @Value("${google.gemini.api-url}")
     private String geminiApiUrl;
@@ -73,7 +78,7 @@ public class GeminiService {
         String response = getGeminiResponseWithPet(userId, prompt);
         return response;
     }
-    public Object getGeminiResponseWithSave(String userId, String keyword) {
+    public Object getGeminiResponseWithSave(String userId, String keyword) throws IOException {
         String food = getGeminiResponse(
                 keyword + "라는 문장에서 식재료 키워드 딱 한단어만 추출해주세요. " +
                         "추출할 키워드가 없으면 없습니다.라고 출력해주세요."
@@ -92,7 +97,7 @@ public class GeminiService {
 
         if ("없습니다".equals(food) && "없습니다".equals(eat)) {
             prompt = "이번 질문은: " + """
-            당신은 반려동물 전문가입니다. 아래는 사용자가 궁금해하는 사항입니다.
+            당신은 반려동물 전문가입니다. 아래는 사용자가 궁금해하는 사항입니다. 답변에 사료 이야기는 절대 하지 마세요.
 
             궁금한 사항: """ + keyword + """          
                 추가 조건:
@@ -107,84 +112,185 @@ public class GeminiService {
         message.setUserId(userId);
         message.setMessage(keyword);
         messageRepository.save(message); // ID 자동 생성됨
-
+        String previousResponse = messageService.extractResponse(userId);
         if ("없습니다".equals(food)) {
             String previousNutrientName = messageService.extractNutrientName(userId);
             System.out.println("영양성분 이름: " +previousNutrientName);
-            prompt = "이번 질문은: " + """
-            당신은 반려동물 전문가입니다. 아래는 사용자의 반려동물이 먹지 못하는 식재료입니다.
-            식재료명: """ + previousNutrientName + """
-            분석 기준:
-            1. 입력된 식재료와 유사한 식재료가 있다면, 사용자의 반려동물의 견종, 나이, 질병을 고려하여 1개 추천해 주세요. 위 내용은 총 3줄로 알려주세요.
-                - 단, 가장 적합한 하나의 식재료만 색상 강조해 주세요.
-                - 강아지에게 적합하지 않은 경우, 강아지가 먹을 수 있는 것으로 추천해주세요.
-                - 고양이에게 적합하지 않은 경우, 고양이가 먹을 수 있는 것으로 추천해주세요.
-                - 강아지는 잡식성이지만 고양이는 육식성입니다.
-                - 고양이는 타우린 성분이 꼭 필요하며, 주된 에너지원은 반드시 육식성 단백질과 지방과입니다. 탄수화물이 적은 것이 좋습니다.
-                - 고양이는  비타민 A를 꼭 보충해주어야 합니다.
-                - 강아지는 나트륨 함량이 낮은 것이 좋습니다.
-        
-            추가 조건:
-                - 분석 결과는 사람도 쉽게 이해할 수 있게 작성하세요.
-                - 각 문장은 별도의 문단으로 구분하고, 총 2줄로 요약하세요.
-        """;
+            List<Map<String, Object>> searchResults = qdrantSearchService.searchByKeyword(previousNutrientName);
+            List<String> texts = searchResults.stream()
+                    .map(result -> (Map<String, Object>) result.get("payload"))
+                    .filter(Objects::nonNull)
+                    .map(payload -> (String) payload.get("text"))
+                    .filter(Objects::nonNull)
+                    .toList();
+            if (texts == null || texts.isEmpty()) {
+                System.out.println("Qdrant 검색 결과 없음.");
+                prompt = "이번 질문은: " + """
+                        당신은 반려동물 전문가입니다. 아래는 사용자의 반려동물이 먹지 못하는 식재료입니다. 답변에 사료 이야기는 절대 하지 마세요.
+                        식재료명: """ + previousNutrientName + """
+                        이전 질문에 대한 응답: """ +previousResponse + """
+                            분석 기준:
+                            1. 입력된 식재료와 유사한 식재료가 있다면, 사용자의 반려동물의 견종, 나이, 질병을 고려하여 1개 추천해 주세요. 위 내용은 총 3줄로 알려주세요.
+                                - 단, 가장 적합한 하나의 식재료만 색상 강조해 주세요.
+                                - 강아지에게 적합하지 않은 경우, 강아지가 먹을 수 있는 것으로 추천해주세요.
+                                - 고양이에게 적합하지 않은 경우, 고양이가 먹을 수 있는 것으로 추천해주세요.
+                                - 강아지는 잡식성이지만 고양이는 육식성입니다.
+                                - 고양이는 타우린 성분이 꼭 필요하며, 주된 에너지원은 반드시 육식성 단백질과 지방과입니다. 탄수화물이 적은 것이 좋습니다.
+                                - 고양이는  비타민 A를 꼭 보충해주어야 합니다.
+                                - 강아지는 나트륨 함량이 낮은 것이 좋습니다.
+                                    
+                            추가 조건:
+                                - 분석 결과는 사람도 쉽게 이해할 수 있게 작성하세요.
+                                - 각 문장은 별도의 문단으로 구분하고, 총 2줄로 요약하세요.
+                        """;
+
+            }else{
+                System.out.println("Qdrant 검색 결과 있음.");
+                prompt = "이번 질문은: " + """
+                        당신은 반려동물 전문가입니다. 아래는 사용자의 반려동물이 먹지 못하는 식재료입니다. 답변에 사료 이야기는 절대 하지 마세요.
+                        식재료명: """ + previousNutrientName + """
+                        이전 질문에 대한 응답: """ +previousResponse + """
+                        답변을 제공할 때 꼭 참고할 내용: """ + texts +
+                            """                            
+                            분석 기준:
+                            1. 입력된 식재료와 유사한 식재료가 있다면, 사용자의 반려동물의 견종, 나이, 질병을 고려하여 1개 추천해 주세요. 위 내용은 총 3줄로 알려주세요.
+                                - 단, 가장 적합한 하나의 식재료만 색상 강조해 주세요.
+                                - 강아지에게 적합하지 않은 경우, 강아지가 먹을 수 있는 것으로 추천해주세요.
+                                - 고양이에게 적합하지 않은 경우, 고양이가 먹을 수 있는 것으로 추천해주세요.
+                                - 강아지는 잡식성이지만 고양이는 육식성입니다.
+                                - 고양이는 타우린 성분이 꼭 필요하며, 주된 에너지원은 반드시 육식성 단백질과 지방과입니다. 탄수화물이 적은 것이 좋습니다.
+                                - 고양이는  비타민 A를 꼭 보충해주어야 합니다.
+                                - 강아지는 나트륨 함량이 낮은 것이 좋습니다.
+                                    
+                            추가 조건:
+                                - 분석 결과는 사람도 쉽게 이해할 수 있게 작성하세요.
+                                - 각 문장은 별도의 문단으로 구분하고, 총 2줄로 요약하세요.
+                        """;
+
+            }
             response = getGeminiResponseWithPet(userId, prompt);
             message.setResponse(response);
             messageRepository.save(message);
-
             return response;
         } else {
             List<Nutrient> nutrients = nutrientService.searchNutrientByName(food);
             if (nutrients.isEmpty()) {
                 System.out.println("nutrient 없음.");
-                String contextPrompt = messageService.buildContextualPrompt(food, userId);
-                System.out.println("프롬프트: " +contextPrompt);
-                prompt = contextPrompt + "의 내용을 응답의 가장 앞에 적어주세요."
-                        + """
-                    식재료명: """ + food + """           
-            분석 기준:
-            1. 반려동물 영양학 전문가로서 사용자의 반려동물의 견종, 나이, 질병을 고려하여 위험하거나 섭취하지 않는 것이 좋을 경우,
-             해당 식재료명을 **가장 먼저** 언급하고, 식재료명에 <span style='color:red'>색상 강조</span>를 적용하세요. 위 내용은 총 3줄로 알려주세요.
-                - 강아지는 잡식성이지만 고양이는 육식성입니다.
-                - 고양이는 타우린 성분이 꼭 필요하며, 주된 에너지원은 반드시 육식성 단백질과 지방입니다. 탄수화물이 적은 것이 좋습니다.
-                - 고양이는  비타민 A를 꼭 보충해주어야 합니다.
-                - 강아지는 나트륨 함량이 낮은 것이 좋습니다.
-            추가 조건:
-            - 분석 결과는 사람도 쉽게 이해할 수 있게 작성하세요.
-            - 각 문장은 별도의 문단으로 구분하고, 총 2줄로 요약하세요.
-            """;
+                List<Map<String, Object>> searchResults = qdrantSearchService.searchByKeyword(food);
+                List<String> texts = searchResults.stream()
+                        .map(result -> (Map<String, Object>) result.get("payload"))
+                        .filter(Objects::nonNull)
+                        .map(payload -> (String) payload.get("text"))
+                        .filter(Objects::nonNull)
+                        .toList();
+                if (texts == null || texts.isEmpty()) {
+                    System.out.println("Qdrant 검색 결과 없음.");
+                    String contextPrompt = messageService.buildContextualPrompt(food, userId);
+                    System.out.println("프롬프트: " + contextPrompt);
+                    prompt = contextPrompt + "의 내용을 응답의 가장 앞에 적어주세요. 답변에 사료 이야기는 절대 하지 마세요."
+                            + """
+                            식재료명: """ + food + """
+                            이전 질문에 대한 응답: """ +previousResponse + """           
+                            분석 기준:
+                            1. 반려동물 영양학 전문가로서 사용자의 반려동물의 견종, 나이, 질병을 고려하여 위험하거나 섭취하지 않는 것이 좋을 경우,
+                             해당 식재료명을 **가장 먼저** 언급하고, 식재료명에 <span style='color:red'>색상 강조</span>를 적용하세요. 위 내용은 총 3줄로 알려주세요.
+                                - 강아지는 잡식성이지만 고양이는 육식성입니다.
+                                - 고양이는 타우린 성분이 꼭 필요하며, 주된 에너지원은 반드시 육식성 단백질과 지방입니다. 탄수화물이 적은 것이 좋습니다.
+                                - 고양이는  비타민 A를 꼭 보충해주어야 합니다.
+                                - 강아지는 나트륨 함량이 낮은 것이 좋습니다.
+                            추가 조건:
+                            - 분석 결과는 사람도 쉽게 이해할 수 있게 작성하세요.
+                            - 각 문장은 별도의 문단으로 구분하고, 총 2줄로 요약하세요.
+                            """;
+
+                }else {
+                    System.out.println("Qdrant 검색 결과 있음.");
+                    String contextPrompt = messageService.buildContextualPrompt(food, userId);
+                    System.out.println("프롬프트: " + contextPrompt);
+                    prompt = contextPrompt + "의 내용을 응답의 가장 앞에 적어주세요. 답변에 사료 이야기는 절대 하지 마세요."
+                            + """
+                            식재료명: """ + food + """
+                            답변을 제공할 때 꼭 참고할 내용: """ + texts + """
+                            이전 질문에 대한 응답: """ +previousResponse + """           
+                            분석 기준:
+                            1. 반려동물 영양학 전문가로서 사용자의 반려동물의 견종, 나이, 질병을 고려하여 위험하거나 섭취하지 않는 것이 좋을 경우,
+                             해당 식재료명을 **가장 먼저** 언급하고, 식재료명에 <span style='color:red'>색상 강조</span>를 적용하세요. 위 내용은 총 3줄로 알려주세요.
+                                - 강아지는 잡식성이지만 고양이는 육식성입니다.
+                                - 고양이는 타우린 성분이 꼭 필요하며, 주된 에너지원은 반드시 육식성 단백질과 지방입니다. 탄수화물이 적은 것이 좋습니다.
+                                - 고양이는  비타민 A를 꼭 보충해주어야 합니다.
+                                - 강아지는 나트륨 함량이 낮은 것이 좋습니다.
+                            추가 조건:
+                            - 분석 결과는 사람도 쉽게 이해할 수 있게 작성하세요.
+                            - 각 문장은 별도의 문단으로 구분하고, 총 2줄로 요약하세요.
+                            """;
+
+                }
                 response = getGeminiResponseWithPet(userId, prompt);
                 message.setResponse(response);
                 messageRepository.save(message);
-
                 return response;
             } else {
                 System.out.println("nutrient 있음.");
-                String contextPrompt = messageService.buildContextualPrompt(food, userId);
-                System.out.println("프롬프트: " +contextPrompt);
-                prompt = contextPrompt + "의 내용을 응답의 가장 앞에 적어주세요."
-                    + "이번 질문은: " + """
-                    당신은 반려동물 영양학 전문가입니다. 아래는 사용자가 입력한 식재료와 그에 대한 영양성분 정보입니다.
-
-                    식재료명: """ + food + """
-            영양성분표:
-            """ + nutrients + """
-
-            분석 기준:
-            사용자의 반려동물의 견종, 나이, 질병을 고려하여 위험하거나 섭취하지 않는 것이 좋을 경우, 해당 식재료명을 **가장 먼저** 언급하고, 이름에 <span style='color:red'>색상 강조</span>를 적용하세요. 위 내용은 총 4줄을 넘기지 마세요. 
-                - 강아지는 잡식성이지만 고양이는 육식성입니다.
-                - 고양이는 타우린 성분이 꼭 필요하며, 주된 에너지원은 반드시 육식성 단백질과 지방입니다. 탄수화물이 적은 것이 좋습니다.
-                - 고양이는  비타민 A를 꼭 보충해주어야 합니다.
-                - 강아지는 나트륨 함량이 낮은 것이 좋습니다.
-            추가 조건:
-            - 분석 결과는 사람도 쉽게 이해할 수 있게 작성하세요.
-            - 반려동물 정보를 참고해서 적절한 맞춤형 조언을 해주세요.
-            """;
-                response = getGeminiResponseWithPet(userId, prompt);
-                message.setResponse(response);
-                messageRepository.save(message);
-                NutrientDto responseDto = new NutrientDto(nutrients, response);
-                return responseDto;
+                List<Map<String, Object>> searchResults = qdrantSearchService.searchByKeyword(food);
+                List<String> texts = searchResults.stream()
+                        .map(result -> (Map<String, Object>) result.get("payload"))
+                        .filter(Objects::nonNull)
+                        .map(payload -> (String) payload.get("text"))
+                        .filter(Objects::nonNull)
+                        .toList();
+                if (texts == null || texts.isEmpty()) {
+                    System.out.println("Qdrant 검색 결과 없음.");
+                    String contextPrompt = messageService.buildContextualPrompt(food, userId);
+                    System.out.println("프롬프트: " + contextPrompt);
+                    prompt = contextPrompt + "의 내용을 응답의 가장 앞에 적어주세요. 답변에 사료 이야기는 절대 하지 마세요."
+                            + """
+                            식재료명: """ + food + """
+                            영양성분표:
+                            """ + nutrients + """
+                            이전 질문에 대한 응답: """ +previousResponse + """    
+                            분석 기준:
+                            사용자의 반려동물의 견종, 나이, 질병을 고려하여 위험하거나 섭취하지 않는 것이 좋을 경우, 해당 식재료명을 **가장 먼저** 언급하고, 이름에 <span style='color:red'>색상 강조</span>를 적용하세요. 위 내용은 총 4줄을 넘기지 마세요. 
+                                - 강아지는 잡식성이지만 고양이는 육식성입니다.
+                                - 고양이는 타우린 성분이 꼭 필요하며, 주된 에너지원은 반드시 육식성 단백질과 지방입니다. 탄수화물이 적은 것이 좋습니다.
+                                - 고양이는  비타민 A를 꼭 보충해주어야 합니다.
+                                - 강아지는 나트륨 함량이 낮은 것이 좋습니다.
+                            추가 조건:
+                            - 분석 결과는 사람도 쉽게 이해할 수 있게 작성하세요.
+                            - 반려동물 정보를 참고해서 적절한 맞춤형 조언을 해주세요.
+                            """;
+                    response = getGeminiResponseWithPet(userId, prompt);
+                    message.setResponse(response);
+                    messageRepository.save(message);
+                    NutrientDto responseDto = new NutrientDto(nutrients, response);
+                    return responseDto;
+                }
+                else {
+                    System.out.println("Qdrant 검색 결과 있음.");
+                    String contextPrompt = messageService.buildContextualPrompt(food, userId);
+                    System.out.println("프롬프트: " + contextPrompt);
+                    prompt = contextPrompt + "의 내용을 응답의 가장 앞에 적어주세요. 답변에 사료 이야기는 절대 하지 마세요."
+                            + """
+                            식재료명: """ + food + """
+                            답변을 제공할 때 꼭 참고할 내용: """ + texts + """
+                            영양성분표:
+                            """ + nutrients + """
+                            이전 질문에 대한 응답: """ +previousResponse + """    
+                            분석 기준:
+                            사용자의 반려동물의 견종, 나이, 질병을 고려하여 위험하거나 섭취하지 않는 것이 좋을 경우, 해당 식재료명을 **가장 먼저** 언급하고, 이름에 <span style='color:red'>색상 강조</span>를 적용하세요. 위 내용은 총 4줄을 넘기지 마세요. 
+                                - 강아지는 잡식성이지만 고양이는 육식성입니다.
+                                - 고양이는 타우린 성분이 꼭 필요하며, 주된 에너지원은 반드시 육식성 단백질과 지방입니다. 탄수화물이 적은 것이 좋습니다.
+                                - 고양이는  비타민 A를 꼭 보충해주어야 합니다.
+                                - 강아지는 나트륨 함량이 낮은 것이 좋습니다.
+                            추가 조건:
+                            - 분석 결과는 사람도 쉽게 이해할 수 있게 작성하세요.
+                            - 반려동물 정보를 참고해서 적절한 맞춤형 조언을 해주세요.
+                            """;
+                    response = getGeminiResponseWithPet(userId, prompt);
+                    message.setResponse(response);
+                    messageRepository.save(message);
+                    NutrientDto responseDto = new NutrientDto(nutrients, response);
+                    return responseDto;
+                }
             }
         }
     }

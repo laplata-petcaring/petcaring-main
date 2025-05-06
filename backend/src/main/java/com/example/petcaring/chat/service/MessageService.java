@@ -43,6 +43,15 @@ public class MessageService {
         }
         return extractedKeyword;
     }
+    public String extractResponse(String userId){
+        Optional<Message> lastIngredientChat = messageRepository
+                .findFirstByUserIdAndResponseIsNotNullOrderByCreatedAtDesc(userId);
+
+        if (lastIngredientChat.isEmpty()) return "";
+        Message lastChat = lastIngredientChat.get();
+        String previousResponse = lastChat.getResponse();
+        return previousResponse;
+    }
 
     public String buildContextualPrompt(String currentKeyword, String userId) {
         String previousIngredientKeyword;

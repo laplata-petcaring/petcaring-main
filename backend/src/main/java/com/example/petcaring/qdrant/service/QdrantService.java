@@ -49,8 +49,8 @@ public class QdrantService {
                         List<Map<String, Object>> results = new ArrayList<>();
                         root.get("results").elements().forEachRemaining(node -> {
                             Map<String, Object> result = new HashMap<>();
-                            if (node.has("id")) result.put("id", node.get("id").asText());
-                            if (node.has("score")) result.put("score", node.get("score").floatValue());
+//                            if (node.has("id")) result.put("id", node.get("id").asText());
+//                            if (node.has("score")) result.put("score", node.get("score").floatValue());
                             if (node.has("payload")) {
                                 Map<String, Object> payloadMap = objectMapper.convertValue(node.get("payload"), Map.class);
                                 result.put("payload", payloadMap);
