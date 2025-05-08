@@ -28,4 +28,6 @@ public class Pet {
     private String disease;
     @Column(name = "pet_name")
     private String petName;
+    @Column(name = "weight")
+    private String weight;
 }

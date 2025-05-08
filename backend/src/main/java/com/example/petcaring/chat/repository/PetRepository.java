@@ -10,5 +10,6 @@ import java.util.Optional;
 @Repository
 public interface PetRepository extends JpaRepository<Pet, Long> {
     List<Pet> findByUserId(String userId);
+    Optional<Pet> findByPetIdAndUserId(Long petId, String userId);
 }
 

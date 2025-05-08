@@ -26,11 +26,11 @@ public class MessageController {
     @Autowired
     private GeminiService geminiService;
     @PostMapping("/api/chat")
-    public ResponseEntity<?> askQuestion(@RequestBody ChatRequestDto chatRequestDto, @AuthenticationPrincipal CustomUserDetails userDetails) throws IOException {
-        String userId = userDetails.getUsername();
+    public ResponseEntity<?> askQuestion(@RequestBody ChatRequestDto chatRequestDto) throws IOException {
+        Long petId = chatRequestDto.getPetId();
         String question = chatRequestDto.getQuestion();
 
-        Object response = geminiService.getGeminiResponseWithSave(userId, question);
+        Object response = geminiService.getGeminiResponseWithSave(petId, question);
 
         if (response instanceof String) {
             System.out.println("nutrient 없음");

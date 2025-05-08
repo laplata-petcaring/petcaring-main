@@ -22,8 +22,7 @@ public class ChatController {
     private NutrientService nutrientService;
 
     @GetMapping("/api/chat/search")
-    public ResponseEntity<?> howToProvide(@RequestParam String keyword, @AuthenticationPrincipal CustomUserDetails userDetails) {
-        String userId = userDetails.getUsername();
-        String response = geminiService.getResponseHowToProvide(userId, keyword);
+    public ResponseEntity<?> howToProvide(@RequestParam Long petId, @RequestParam String keyword) {
+        String response = geminiService.getResponseHowToProvide(petId, keyword);
         List<Nutrient> nutrient= nutrientService.searchNutrientByName(keyword);
         return ResponseEntity.ok(Map.of("response", response, "nutrient", nutrient));}}

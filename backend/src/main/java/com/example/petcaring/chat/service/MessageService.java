@@ -53,10 +53,10 @@ public class MessageService {
         return previousResponse;
     }
 
-    public String buildContextualPrompt(String currentKeyword, String userId) {
+    public String buildContextualPrompt(String currentKeyword, Long petId) {
         String previousIngredientKeyword;
         Optional<Message> lastIngredientChat = messageRepository
-                .findFirstByUserIdAndResponseIsNotNullOrderByCreatedAtDesc(userId);
+                .findFirstByPet_PetIdAndResponseIsNotNullOrderByCreatedAtDesc(petId);
 
         if (lastIngredientChat.isEmpty()) return "";
         Message lastChat = lastIngredientChat.get();

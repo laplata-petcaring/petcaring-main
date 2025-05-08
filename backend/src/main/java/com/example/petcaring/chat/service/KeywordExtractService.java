@@ -38,11 +38,18 @@ public class KeywordExtractService {
     }
     public String extractMajorNutrients(String prev, String current){
         String prompt = prev + "라는 식재료와 " + current + "라는 식재료의 탄수화물, 단백질, 지방, 당, 나트륨이 100g 당 얼마나 들어있는지" +
-                " 수치로 비교한 후 따로 보충해야 할 영양소가 있으면 해당하는 영양소 이름을 '보충해야할 영양소: 영양소 이름' 의 형식으로 알려주고, "+
-                "과다섭취를 주의해야할 영양소가 있으면 " + "해당하는 영양소의 이름을 '주의해야할 영양소: 영양소 이름' 의 형식으로 알려주세요." +
+                " 수치로 비교한 후 두 식재료에 부족하여 따로 보충해야 할 영양소가 있으면 해당하는 영양소 이름을 '보충해야할 영양소: 영양소 이름' 의 형식으로 알려주고, "+
+                "두 식재료에 너무 풍부하여 과다섭취를 주의해야할 영양소가 있으면 " + "해당하는 영양소의 이름을 '주의해야할 영양소: 영양소 이름' 의 형식으로 알려주세요." +
                 " 영양소 수치도 알려주지 마세요. 이외의 정보는 필요없습니다.";
         return callGeminiApi(prompt);
     }
+
+    public String extractDisease(String disease){
+        String prompt = disease + "라는 질병은  '노령, 심장, 비만, 간, 위장, 호흡기, 피부염, 신장' 중에 어디에 해당하는 지 키워드 한단어만 출력해주세요. " +
+                "어디에도 해당하지 않는다면 없음 이라고 출력해주세요.";
+        return callGeminiApi(prompt);
+    }
+
     private String callGeminiApi(String prompt) {
         String requestUrl = geminiApiUrl + "?key=" + geminiApiKey;
         HttpHeaders headers = new HttpHeaders();
