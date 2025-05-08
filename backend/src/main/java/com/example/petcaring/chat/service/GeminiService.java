@@ -2,6 +2,7 @@ package com.example.petcaring.chat.service;
 
 import com.example.petcaring.chat.domain.Message;
 import com.example.petcaring.chat.domain.Pet;
+import com.example.petcaring.chat.domain.Supplement;
 import com.example.petcaring.chat.repository.MessageRepository;
 import com.example.petcaring.nutrient.domain.Nutrient;
 import com.example.petcaring.nutrient.dto.NutrientDto;
@@ -21,6 +22,7 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -113,8 +115,36 @@ public class GeminiService {
         String prompt;
         String response;
 
-        if("맞아요".equals(supplement) && "없습니다".equals(eat)){
-            return supplementService.generatePromptByPetId(petId);
+        Object responseResult;
+        String geminiResponseText = null; // 기본 텍스트 응답 저장
+
+        if ("맞아요".equals(supplement) && "없습니다".equals(eat)) {
+            List<Supplement> supplements = supplementService.generatePromptByPetId(petId);
+            if (!supplements.isEmpty()) {
+                List<Map<String, String>> structuredSupplements = supplements.stream()
+                        .map(s -> Map.of(
+                                "name", s.getName(),
+                                "url", s.getUrl(),
+                                "description", s.getContent(),
+                                "disease", s.getDisease()
+                        ))
+                        .collect(Collectors.toList());
+
+                // 기존 텍스트 응답 생성 (필요하다면)
+                StringBuilder sb = new StringBuilder();
+                sb.append("다음은 ").append(pet.getBreed()).append(" ").append(pet.getPetName()).append("의 정보입니다.\n");
+                sb.append("나이: ").append(pet.getAge()).append("세\n몸무게: ").append(pet.getWeight()).append("\n현재 질병: ").append(pet.getDisease()).append("\n\n");
+                sb.append("다음은 ").append(pet.getBreed()).append("에 추천하는 영양제 정보입니다.\n추천 영양제:\n");
+                geminiResponseText = sb.toString();
+
+                responseResult = Map.of(
+                        "response", geminiResponseText,
+                        "supplements", structuredSupplements
+                );
+            } else {
+                responseResult = Map.of("response", "해당하는 영양제 정보가 없습니다.");
+            }
+            return responseResult;
         }
 
         String previousResponse = messageService.extractResponse(getUserIdFromPetId(petId));

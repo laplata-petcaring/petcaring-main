@@ -31,8 +31,22 @@ public class MessageController {
         String question = chatRequestDto.getQuestion();
 
         Object response = geminiService.getGeminiResponseWithSave(petId, question);
-
-        if (response instanceof String) {
+        if (response instanceof Map) {
+            Map<?, ?> responseMap = (Map<?, ?>) response;
+            if (responseMap.containsKey("response")) {
+                if (responseMap.get("response") instanceof String && responseMap.containsKey("supplements") && responseMap.get("supplements") instanceof List) {
+                    System.out.println("영양제 정보 포함");
+                    return ResponseEntity.ok(responseMap); // {"response": "텍스트 응답", "supplements": [...]}
+                } else if (responseMap.get("response") instanceof String) {
+                    System.out.println("Gemini 텍스트 응답");
+                    return ResponseEntity.ok(responseMap); // {"response": "텍스트 응답"}
+                } else {
+                    return ResponseEntity.ok(responseMap); // 기타 Map 형태의 응답
+                }
+            } else {
+                return ResponseEntity.ok(responseMap); // "response" 키가 없는 Map 응답 처리 (예외적인 경우)
+            }
+        }else if (response instanceof String) {
             System.out.println("nutrient 없음");
             return ResponseEntity.ok(Map.of("response", response));// 프롬프트 응답인 경우
         } else if (response instanceof NutrientDto) {

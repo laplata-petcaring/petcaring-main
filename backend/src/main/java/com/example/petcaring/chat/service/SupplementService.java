@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.stream.Collectors;
 import java.util.ArrayList;
 import java.util.List;
@@ -51,11 +52,11 @@ public class SupplementService {
         return false; // 기타 경우 (발생 가능성 낮음)
     }
 
-    public String generatePromptByPetId(Long petId) {
+    public List<Supplement> generatePromptByPetId(Long petId) {
         Pet pet = petService.getPetById(petId);
 
         if (pet == null) {
-            return "해당하는 반려동물 정보가 없습니다.";
+            return Collections.emptyList();
         }
 
         String petBreed = pet.getBreed();
@@ -107,33 +108,7 @@ public class SupplementService {
             filteredSupplements = supplementRepository.findByPet_typeContaining(targetPetType);
         }
 
-        StringBuilder promptBuilder = new StringBuilder();
-
-        promptBuilder.append("다음은 ").append(petBreed).append(" ");
-        if (petName != null && !petName.isEmpty()) {
-            promptBuilder.append(petName).append("의 ");
-        }
-        promptBuilder.append("정보입니다.\n");
-        promptBuilder.append("나이: ").append(petAge).append("세\n");
-        promptBuilder.append("몸무게: ").append(petWeight).append("\n");
-        promptBuilder.append("현재 질병: ").append(petDisease).append("\n\n");
-
-        promptBuilder.append("다음은 ").append(targetPetType).append("에 관련된 영양제 정보입니다.\n");
-
-        if (!filteredSupplements.isEmpty()) {
-            promptBuilder.append("추천 영양제:\n");
-            for (Supplement supplement : filteredSupplements) {
-                promptBuilder.append("- 이름: ").append(supplement.getName()).append("\n");
-                promptBuilder.append("  URL: ").append(supplement.getUrl()).append("\n");
-                promptBuilder.append("  설명: ").append(supplement.getContent()).append("\n");
-                promptBuilder.append("  관련 질병: ").append(supplement.getDisease()).append("\n");
-                promptBuilder.append("\n");
-            }
-        } else {
-            promptBuilder.append("해당 조건에 맞는 영양제 정보가 없습니다.\n");
-        }
-
-        return promptBuilder.toString();
+        return filteredSupplements;
 
     }
 }
