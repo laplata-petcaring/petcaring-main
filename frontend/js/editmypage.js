@@ -18,6 +18,7 @@ window.onload = function () {
         document.getElementById("ageInput").value = question.age || "";
         document.getElementById("diseaseInput").value = question.disease || "";
         document.getElementById("petNameInput").value = question.petName || "";
+        document.getElementById("weightInput").value = question.weight || "";
       })
       .catch((err) => {
         console.error("질문 불러오기 실패:", err);
@@ -31,12 +32,14 @@ window.onload = function () {
     const updateddisease = document.getElementById("diseaseInput").value;
     const updatedpetName = document.getElementById("petNameInput").value;
     const updatedbreedInput = document.getElementById("breedInput").value;
+    const updatedweight = document.getElementById("weightInput").value;
 
     if (
       !updatedage ||
       !updateddisease ||
       !updatedpetName ||
-      !updatedbreedInput
+      !updatedbreedInput ||
+      !updatedweight
     ) {
       alert("모든 항목을 입력해 주세요!");
       return;
@@ -52,6 +55,7 @@ window.onload = function () {
         age: updatedage,
         disease: updateddisease,
         petName: updatedpetName,
+        weight: updatedweight,
       }),
     })
       .then((res) => {

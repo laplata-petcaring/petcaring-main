@@ -116,8 +116,9 @@ document.addEventListener("DOMContentLoaded", function () {
         품종: <strong>${p.breed} </strong><br>
         나이: <strong>${p.age}살</strong> <br>
         질병: <strong>${p.disease}</strong><br>
-        
-        <button class="edit-btn">수정</button>  <!-- 여기에 수정 버튼을 추가 -->
+        무게: <strong>${p.weight}</strong><br>
+        <button class="edit-btn">수정</button>  
+        <!--<button class="post-btn">반려동물 추가</button>-->
       `;
 
       // 수정 버튼 클릭 시 페이지 이동
