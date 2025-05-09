@@ -59,3 +59,10 @@ google:
   endpoint:
     health:
       show-details: always
+qdrant:
+  endpoint: https://52506b78-6c2b-4f73-ae20-97541dbc1c05.us-east-1-0.aws.cloud.qdrant.io:6333
+  api-key: ${QDRANT_API_KEY}
+  collection: petcaring_embedding
+embedding:
+  server:
+    url: http://127.0.0.1:5000

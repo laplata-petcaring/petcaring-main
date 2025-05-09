@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>정보 수정</title>
+
+    <!-- 파비콘 추가 -->
+    <link
+      rel="icon"
+      type="image/png"
+      href="/backend/src/main/resources/static/img/favicon.png"
+    />
+
+    <link href="/frontend/css/reset.css" rel="stylesheet" />
+    <link href="/frontend/css/header.css" rel="stylesheet" />
+    <style>
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        height: 100vh;
+        margin: 0;
+      }
+      .category.selected {
+        font-weight: bold;
+        color: navy;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <div class="menu">
+        <div class="click">
+          <div class="logo">
+            <a href="/frontend/html/main/main.html">
+              <img src="/backend/src/main/resources/static/img/logo.png" />
+            </a>
+          </div>
+          <div class="menus">
+            <li>
+              <a href="/frontend/html/QA/question.html" class="inform"
+                ><span>Q&A</span></a
+              >
+            </li>
+            <li>
+              <a href="/frontend/html/chat/chatbot.html" class="shop"
+                ><span>챗봇 뭉치</span></a
+              >
+            </li>
+            <li>
+              <a href="/frontend/html/vote/vote.html" class="map"
+                ><span>펫트래블</span></a
+              >
+            </li>
+            <li>
+              <a href="/frontend/html/mypage/mypage.html" class="mypage"
+                ><span>마이페이지</span></a
+              >
+            </li>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ws-container">
+      <div class="input-container">
+        <input
+          type="text"
+          id="breedInput"
+          placeholder="견종 혹은 묘종을 입력하세요."
+        />
+      </div>
+      <div class="input-container">
+        <input type="text" id="ageInput" placeholder="나이를 입력하세요." />
+      </div>
+      <div class="input-container">
+        <input type="text" id="diseaseInput" placeholder="질병을 입력하세요." />
+      </div>
+      <div class="input-container">
+        <input type="text" id="petNameInput" placeholder="이름을 입력하세요." />
+      </div>
+      <div class="input-container">
+        <input type="text" id="weightInput" placeholder="무게를 입력하세요." />
+      </div>
+      <div class="button-container">
+        <button class="button">
+          정보 등록
+          <img src="/backend/src/main/resources/static/img/pencle.png" />
+        </button>
+      </div>
+    </div>
+
+    <script src="/frontend/js/postmypage.js"></script>
+  </body>
+</html>

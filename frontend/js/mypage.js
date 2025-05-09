@@ -105,8 +105,10 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  //펫 목록 렌더링
   function renderPet(pets) {
     const petList = document.getElementById("pet-list");
+
     petList.innerHTML = "";
 
     pets.forEach((p) => {
@@ -130,6 +132,19 @@ document.addEventListener("DOMContentLoaded", function () {
 
       petList.appendChild(li);
     });
+
+    // "반려동물 추가" 버튼 생성
+    const addButton = document.createElement("button");
+    addButton.textContent = "반려동물 추가";
+    addButton.classList.add("post-btn");
+
+    // 클릭 시 페이지 이동 (예시)
+    addButton.onclick = () => {
+      window.location.href = "postmypage.html";
+    };
+
+    // plus 영역에 버튼 추가
+    petList.appendChild(addButton);
   }
 
   fetchData();
