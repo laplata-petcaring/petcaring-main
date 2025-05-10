@@ -105,8 +105,10 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  //펫 목록 렌더링
   function renderPet(pets) {
     const petList = document.getElementById("pet-list");
+
     petList.innerHTML = "";
 
     pets.forEach((p) => {
@@ -116,8 +118,9 @@ document.addEventListener("DOMContentLoaded", function () {
         품종: <strong>${p.breed} </strong><br>
         나이: <strong>${p.age}살</strong> <br>
         질병: <strong>${p.disease}</strong><br>
-        
-        <button class="edit-btn">수정</button>  <!-- 여기에 수정 버튼을 추가 -->
+        무게: <strong>${p.weight}</strong><br>
+        <button class="edit-btn">수정</button>  
+        <!--<button class="post-btn">반려동물 추가</button>-->
       `;
 
       // 수정 버튼 클릭 시 페이지 이동
@@ -129,6 +132,19 @@ document.addEventListener("DOMContentLoaded", function () {
 
       petList.appendChild(li);
     });
+
+    // "반려동물 추가" 버튼 생성
+    const addButton = document.createElement("button");
+    addButton.textContent = "반려동물 추가";
+    addButton.classList.add("post-btn");
+
+    // 클릭 시 페이지 이동 (예시)
+    addButton.onclick = () => {
+      window.location.href = "postmypage.html";
+    };
+
+    // plus 영역에 버튼 추가
+    petList.appendChild(addButton);
   }
 
   fetchData();

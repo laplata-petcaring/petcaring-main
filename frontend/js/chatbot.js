@@ -21,10 +21,22 @@ document.addEventListener("DOMContentLoaded", () => {
     appendMessage(messageText, "user-message");
 
     try {
-      const url = `${SERVER_URL}/api/chat`;
-      const requestData = { question: messageText };
+      const GET_URL = `https://12bd2556-816f-4d01-b9dc-2eb337f4d255.mock.pstmn.io/api/pet`;
+      const POST_URL = `https://ca373687-94cf-4671-9415-a8847d6f93c1.mock.pstmn.io/api/chat`; // POST는 이걸로 예시
 
-      const response = await fetch(url, {
+      // GET으로 petId 가져오기
+      const petResponse = await fetch(GET_URL);
+      const petData = await petResponse.json();
+      const petId = petData[0].petId;
+
+      // question + petId 같이 보내기
+      const requestData = {
+        question: messageText,
+        petId: petId,
+      };
+
+      // POST 요청은 POST_URL로 보내야 함!
+      const response = await fetch(POST_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(requestData),
