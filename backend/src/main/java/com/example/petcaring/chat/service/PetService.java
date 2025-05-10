@@ -66,6 +66,11 @@ public class PetService {
         if (authentication != null && authentication.getPrincipal() instanceof CustomUserDetails) {
             CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();
             pet.setUserId(userDetails.getUsername());
+            String userId = userDetails.getUsername();
+            List<Pet> pets = getPetsByUserId(userId);
+            if(!pets.isEmpty()){
+                pet.setRepresent(false);
+            }
         } else {
             throw new QuestionService.UnauthorizedException("로그인이 필요합니다.");
         }

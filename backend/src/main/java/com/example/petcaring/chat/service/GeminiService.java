@@ -19,6 +19,7 @@ import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestTemplate;
 
 import java.io.IOException;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -89,6 +90,20 @@ public class GeminiService {
         }
         return null; // 또는 예외 처리
     }
+    public List<Map<String, Object>> mapSupplementsToDTO(List<Supplement> supplements) {
+        return supplements.stream()
+                .map(s -> {
+                    Map<String, Object> supplementMap = new HashMap<>();
+                    supplementMap.put("id", s.getId());
+                    supplementMap.put("name", s.getName());
+                    supplementMap.put("url", s.getUrl());
+                    supplementMap.put("content", s.getContent());
+                    supplementMap.put("pet_type", s.getPet_type());
+                    supplementMap.put("disease", s.getDisease());
+                    return supplementMap;
+                })
+                .collect(Collectors.toList());
+    }
     public Object getGeminiResponseWithSave(Long petId, String keyword) throws IOException {
         Pet pet = petService.getPetById(petId); // petId로 Pet 정보 조회
         String petDisease = (pet != null) ? pet.getDisease() : null; // Pet 정보에서 disease 추출
@@ -119,32 +134,20 @@ public class GeminiService {
         String geminiResponseText = null; // 기본 텍스트 응답 저장
 
         if ("맞아요".equals(supplement) && "없습니다".equals(eat)) {
-            List<Supplement> supplements = supplementService.generatePromptByPetId(petId);
-            if (!supplements.isEmpty()) {
-                List<Map<String, String>> structuredSupplements = supplements.stream()
-                        .map(s -> Map.of(
-                                "name", s.getName(),
-                                "url", s.getUrl(),
-                                "description", s.getContent(),
-                                "disease", s.getDisease()
-                        ))
-                        .collect(Collectors.toList());
-
-                // 기존 텍스트 응답 생성 (필요하다면)
-                StringBuilder sb = new StringBuilder();
-                sb.append("다음은 ").append(pet.getBreed()).append(" ").append(pet.getPetName()).append("의 정보입니다.\n");
-                sb.append("나이: ").append(pet.getAge()).append("세\n몸무게: ").append(pet.getWeight()).append("\n현재 질병: ").append(pet.getDisease()).append("\n\n");
-                sb.append("다음은 ").append(pet.getBreed()).append("에 추천하는 영양제 정보입니다.\n추천 영양제:\n");
-                geminiResponseText = sb.toString();
-
-                responseResult = Map.of(
-                        "response", geminiResponseText,
-                        "supplements", structuredSupplements
+            if (pet.getDisease() != null && !pet.getDisease().trim().isEmpty()) {
+                // 반려동물에게 질병 정보가 있는 경우: 버튼 응답 생성
+                return Map.of(
+                        "response", "어떤 종류의 영양제 정보를 원하시나요?",
+                        "buttons", List.of(
+                                Map.of("label", "질병 관련 영양제", "action", "disease_supplements"),
+                                Map.of("label", "일반 영양제", "action", "general_supplements")
+                        )
                 );
             } else {
-                responseResult = Map.of("response", "해당하는 영양제 정보가 없습니다.");
+                // 반려동물에게 질병 정보가 없는 경우: 일반 영양제 리스트 바로 반환
+                List<Supplement> generalSupplements = supplementService.generatePromptByPetId(petId); // 기존 로직 활용 (disease 없는 경우)
+                return Map.of("response", "일반 영양제 정보입니다.", "supplements", mapSupplementsToDTO(generalSupplements));
             }
-            return responseResult;
         }
 
         String previousResponse = messageService.extractResponse(getUserIdFromPetId(petId));

@@ -30,4 +30,6 @@ public class Pet {
     private String petName;
     @Column(name = "weight")
     private String weight;
+    @Column(name = "represent")
+    private boolean represent;
 }

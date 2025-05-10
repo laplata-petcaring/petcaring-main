@@ -1,9 +1,11 @@
 package com.example.petcaring.chat.controller;
 
 import com.example.petcaring.QA.service.QuestionService;
+import com.example.petcaring.chat.domain.Pet;
+import com.example.petcaring.chat.domain.Supplement;
 import com.example.petcaring.chat.dto.ChatRequestDto;
-import com.example.petcaring.chat.service.GeminiService;
-import com.example.petcaring.chat.service.MessageService;
+import com.example.petcaring.chat.repository.SupplementRepository;
+import com.example.petcaring.chat.service.*;
 import com.example.petcaring.nutrient.domain.Nutrient;
 import com.example.petcaring.nutrient.dto.NutrientDto;
 import com.example.petcaring.nutrient.repository.NutrientRepository;
@@ -16,8 +18,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.io.IOException;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 @RestController
 @RequiredArgsConstructor
@@ -25,6 +26,14 @@ public class MessageController {
 
     @Autowired
     private GeminiService geminiService;
+    @Autowired
+    private final SupplementService supplementService;
+    @Autowired
+    private SupplementRepository supplementRepository;
+    @Autowired
+    private PetService petService;
+    @Autowired
+    private KeywordExtractService keywordExtractService;
     @PostMapping("/api/chat")
     public ResponseEntity<?> askQuestion(@RequestBody ChatRequestDto chatRequestDto) throws IOException {
         Long petId = chatRequestDto.getPetId();
@@ -55,5 +64,28 @@ public class MessageController {
         } else {
             return ResponseEntity.badRequest().body("Unexpected response from service."); // 예외 처리
         }
+    }
+
+    @PostMapping("/api/chat/supplements")
+    public ResponseEntity<?> getSupplements(@RequestBody Map<String, String> payload) {
+        Long petId = Long.parseLong(payload.get("petId"));
+        String action = payload.get("action");
+
+        List<Supplement> supplements = supplementService.getSupplementsByAction(petId, action);
+
+        if (supplements == null) {
+            return ResponseEntity.badRequest().body("해당하는 반려동물 정보가 없습니다.");
+        }
+
+        Map<String, Object> responseMap = new HashMap<>();
+        responseMap.put("supplements", geminiService.mapSupplementsToDTO(supplements));
+
+        if (action.equals("general_supplements")) {
+            responseMap.put("response", "일반 영양제 정보입니다.");
+        } else if (action.equals("disease_supplements")) {
+            responseMap.put("response", "질병 영양제 정보입니다.");
+        }
+
+        return ResponseEntity.ok(responseMap);
     }
 }
