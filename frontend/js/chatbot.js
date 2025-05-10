@@ -35,6 +35,8 @@ document.addEventListener("DOMContentLoaded", () => {
         petId: petId,
       };
 
+      console.log(requestData);
+
       // POST 요청은 POST_URL로 보내야 함!
       const response = await fetch(POST_URL, {
         method: "POST",

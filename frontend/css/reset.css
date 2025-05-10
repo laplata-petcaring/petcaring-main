@@ -325,13 +325,31 @@
 }
 
 .mypage .mypage-container {
-  max-width: 700px;
+  max-width: 900px;
   margin: 150px auto 30px; /* 상단 마진 50px */
   background: white;
   padding: 30px;
   border-radius: 10px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
   text-align: center;
+}
+.pet-info {
+  padding: 20px; /* 항목 간격 띄우기 */
+  background-color: rgb(242, 247, 249);
+  width: 50px;
+  color: #4a4a4a;
+  text-align: center;
+}
+.highlight {
+  color: #4a4a4a;
+  padding: 20px; /* 항목 간격 띄우기 */
+  width: 300px;
+}
+.th {
+  display: flex;
+}
+#mypage #pet-list li {
+  line-height: 1.8; /* 글자 간행 간격을 1.8배로 띄움 */
 }
 
 /* 프로필 영역 */
@@ -366,15 +384,16 @@
 
 .mypage .logout-btn,
 .mypage .post-btn {
-  padding: 5px 20px;
-  border: solid 1px #0d0e3f;
-  background-color: #ffffff;
-  color: #0d0e3f;
+  padding: 10px 25px;
+  border: none;
+  background-color: #e3f5ff;
+  color: #272727;
   font-size: 14px;
   border-radius: 20px;
   cursor: pointer;
   transition: 0.3s;
 }
+
 .mypage .post-btn {
   margin-top: 50px;
   margin-bottom: 50px;
@@ -448,20 +467,23 @@
 #pet-list {
   list-style: none; /* 동그라미 없애기 */
   padding: 0;
-  margin: 0;
+  margin: 10px;
 }
 
-/* li 하나하나 카드처럼 */
 .mypage #pet-list li {
   background: white;
   margin: 20px 0;
   padding: 15px;
-  border-radius: 8px;
-  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
+  border-radius: 0px;
+
+  border-top: 0px solid rgba(0, 0, 0, 0.1); /* 윗줄 */
+  border-bottom: 3px solid rgba(0, 0, 0, 0.1); /* 아랫줄 */
+
   text-align: left;
   font-size: 16px;
   color: #0d0e3f;
 }
+
 .mypage .edit-btn {
   padding: 5px 20px;
   border: solid 1px #0d0e3f;
@@ -480,4 +502,47 @@
 #regionSelect {
   margin: 10px 0;
   padding: 6px;
+}
+
+.custom-radio {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.custom-radio input {
+  display: none;
+}
+
+.custom-radio .checkmark {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  margin-right: 6px;
+  border: 2px solid #ccc;
+  border-radius: 4px;
+  position: relative;
+  transition: all 0.2s;
+}
+
+/* 체크 상태일 때 */
+.custom-radio input:checked + .checkmark {
+  background-color: #a7dfff;
+  border-color: #a7dfff;
+}
+
+/* 체크 마크 추가 */
+.custom-radio input:checked + .checkmark::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0px;
+  width: 6px;
+  height: 12px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
 }
