@@ -113,6 +113,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
     pets.forEach((p) => {
       const li = document.createElement("li");
+
+      if (p.disease == "null" || p.disease === "") {
+        p.disease = "없음";
+      }
+
       li.innerHTML = `
         이름: <strong>${p.petName} </strong><br>
         품종: <strong>${p.breed} </strong><br>

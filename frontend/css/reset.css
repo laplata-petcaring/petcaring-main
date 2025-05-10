@@ -364,7 +364,8 @@
   gap: 15px;
 }
 
-.mypage .logout-btn {
+.mypage .logout-btn,
+.mypage .post-btn {
   padding: 5px 20px;
   border: solid 1px #0d0e3f;
   background-color: #ffffff;
@@ -374,8 +375,12 @@
   cursor: pointer;
   transition: 0.3s;
 }
-
-.mypage .logout-btn:hover {
+.mypage .post-btn {
+  margin-top: 50px;
+  margin-bottom: 50px;
+}
+.mypage .logout-btn:hover,
+.mypage .post-btn:hover {
   background-color: #e6e6e6;
 }
 

@@ -25,6 +25,7 @@ window.onload = function () {
         disease: disease,
         petName: petName,
         weight: weight,
+        represent: true,
       }),
     })
       .then((res) => {
