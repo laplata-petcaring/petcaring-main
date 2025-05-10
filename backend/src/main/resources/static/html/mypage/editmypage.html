@@ -27,17 +27,14 @@
     </style>
   </head>
   <body>
-  <div class="mypage">
     <div class="header">
       <div class="menu">
         <div class="click">
           <div class="logo">
             <a href="/main"> <img src="/img/logo.png" /></a>
           </div>
-          <!-- 햄버거 아이콘 -->
-          <div class="hamburger" onclick="toggleMenu()">&#9776;</div>
 
-          <ul class="menus">
+          <div class="menus">
             <li><a href="/html/chat/chatbot.html">AI 뭉치</a></li>
             <li><a href="/vote">펫트래블</a></li>
             <li><a href="/html/QA/question.html">커뮤니티</a></li>
@@ -46,11 +43,10 @@
                 <span class="mypage" id="my-page-label">마이페이지</span>
               </a>
             </li>
-          </ul>
+          </div>
         </div>
       </div>
     </div>
-
     <div class="ws-container">
       <div class="input-container">
         <input
@@ -67,6 +63,9 @@
       </div>
       <div class="input-container">
         <input type="text" id="petNameInput" placeholder="이름을 입력하세요." />
+      </div>
+      <div class="input-container">
+        <input type="text" id="weightInput" placeholder="무게를 입력하세요." />
       </div>
       <div class="button-container">
         <button class="button">

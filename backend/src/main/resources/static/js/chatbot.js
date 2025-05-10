@@ -22,17 +22,24 @@ document.addEventListener("DOMContentLoaded", () => {
         appendMessage(messageText, "user-message");
 
         try {
-            const url = `/api/chat`; // POST 요청 URL
+            const GET_URL = `/api/pet`;
+            const POST_URL = `/api/chat`; // POST는 이걸로 예시
 
+// GET으로 petId 가져오기
+            const petResponse = await fetch(GET_URL);
+            const petData = await petResponse.json();
+            const petId = petData[0].petId;
+
+            // question + petId 같이 보내기
             const requestData = {
-                question: messageText, // 사용자가 입력한 질문
+                question: messageText,
+                petId: petId,
             };
 
-            const response = await fetch(url, {
+            // POST 요청은 POST_URL로 보내야 함!
+            const response = await fetch(POST_URL, {
                 method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
+                headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(requestData),
             });
 
@@ -79,18 +86,14 @@ document.addEventListener("DOMContentLoaded", () => {
             );
         }
 
-        // 스크롤 맨 아래로 이동
         chatBox.scrollTop = chatBox.scrollHeight;
     }
 
-    // 영양 성분 정보 GET 요청 처리 함수
     async function fetchNutrientInfo(nutrientName) {
         try {
-            // GET 요청 URL 설정
             const url = `/api/chat/search?keyword=${encodeURIComponent(
                 nutrientName
             )}`;
-
             const response = await fetch(url);
             if (!response.ok) throw new Error(`서버 오류: ${response.status}`);
 
