@@ -195,7 +195,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   async function fetchNutrientInfo(nutrientName) {
     try {
-      const url = `${SERVER_URL}/api/chat/search?keyword=${encodeURIComponent(
+      const url = `${SERVER_URL}/api/chat/search?petId={petId}&keyword=${encodeURIComponent(
         nutrientName
       )}`;
       const response = await fetch(url);
