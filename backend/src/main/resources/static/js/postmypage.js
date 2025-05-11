@@ -8,7 +8,7 @@ window.onload = function () {
     const breed = document.getElementById("breedInput").value;
     const weight = document.getElementById("weightInput").value;
 
-    if (!age || !disease || !petName || !breed || !weight) {
+    if (!age || !petName || !breed || !weight) {
       alert("모든 항목을 입력해 주세요!");
       return;
     }

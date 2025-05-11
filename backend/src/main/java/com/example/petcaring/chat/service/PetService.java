@@ -102,7 +102,8 @@ public class PetService {
         existingPet.setBreed(updatedPet.getBreed());
         existingPet.setAge(updatedPet.getAge());
         existingPet.setDisease(updatedPet.getDisease());
-
+        existingPet.setWeight(updatedPet.getWeight());
+        existingPet.setRepresent(updatedPet.isRepresent());
         return petRepository.save(existingPet);
     }
     @Transactional

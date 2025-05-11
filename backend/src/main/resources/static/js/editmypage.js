@@ -40,7 +40,6 @@ window.onload = function () {
 
     if (
         !updatedage ||
-        !updateddisease ||
         !updatedpetName ||
         !updatedbreedInput ||
         !updatedweight

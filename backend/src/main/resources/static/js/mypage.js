@@ -175,7 +175,12 @@ document.addEventListener("DOMContentLoaded", function () {
                     "Content-Type": "application/json",
                   },
                   body: JSON.stringify({
-                    represent: true,
+                    age: selectedPet.age,
+                    breed: selectedPet.breed,
+                    disease: selectedPet.disease,
+                    petName: selectedPet.petName,
+                    weight: selectedPet.weight,
+                    represent: selectedPet.represent,
                   }),
                 }
             )
