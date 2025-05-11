@@ -42,16 +42,12 @@ public class MessageController {
         Object response = geminiService.getGeminiResponseWithSave(petId, question);
         if (response instanceof Map) {
             Map<?, ?> responseMap = (Map<?, ?>) response;
-            if (responseMap.containsKey("response")) {
-                if (responseMap.get("response") instanceof String && responseMap.containsKey("supplements") && responseMap.get("supplements") instanceof List) {
-                    System.out.println("영양제 정보 포함");
-                    return ResponseEntity.ok(responseMap); // {"response": "텍스트 응답", "supplements": [...]}
-                } else if (responseMap.get("response") instanceof String) {
-                    System.out.println("Gemini 텍스트 응답");
-                    return ResponseEntity.ok(responseMap); // {"response": "텍스트 응답"}
-                } else {
-                    return ResponseEntity.ok(responseMap); // 기타 Map 형태의 응답
-                }
+            if (responseMap.containsKey("response") && responseMap.get("response") instanceof String) {
+                System.out.println("Gemini 텍스트 응답");
+                return ResponseEntity.ok(responseMap); // {"response": "텍스트 응답"}
+            }else if (responseMap.containsKey("supplements") && responseMap.get("supplements") instanceof List) {
+                System.out.println("영양제 정보 포함");
+                return ResponseEntity.ok(responseMap); // {"supplements": [...]}
             } else {
                 return ResponseEntity.ok(responseMap); // "response" 키가 없는 Map 응답 처리 (예외적인 경우)
             }
@@ -79,12 +75,6 @@ public class MessageController {
 
         Map<String, Object> responseMap = new HashMap<>();
         responseMap.put("supplements", geminiService.mapSupplementsToDTO(supplements));
-
-        if (action.equals("general_supplements")) {
-            responseMap.put("response", "일반 영양제 정보입니다.");
-        } else if (action.equals("disease_supplements")) {
-            responseMap.put("response", "질병 영양제 정보입니다.");
-        }
 
         return ResponseEntity.ok(responseMap);
     }

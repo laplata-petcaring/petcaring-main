@@ -146,7 +146,7 @@ public class GeminiService {
             } else {
                 // 반려동물에게 질병 정보가 없는 경우: 일반 영양제 리스트 바로 반환
                 List<Supplement> generalSupplements = supplementService.generatePromptByPetId(petId); // 기존 로직 활용 (disease 없는 경우)
-                return Map.of("response", "일반 영양제 정보입니다.", "supplements", mapSupplementsToDTO(generalSupplements));
+                return Map.of("supplements", mapSupplementsToDTO(generalSupplements));
             }
         }
 
