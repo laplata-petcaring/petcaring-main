@@ -96,15 +96,48 @@ document.addEventListener("DOMContentLoaded", function () {
 
     pets.forEach((p) => {
       const li = document.createElement("li");
+
+      // 질병 값 없으면 "없음"
+      if (p.disease == "null") {
+        p.disease = "없음";
+      }
+
+      // represent 값에 따라 라디오 checked
+      const isChecked = p.represent ? "checked" : "";
+
+      console.log(p);
       li.innerHTML = `
-        이름: <strong>${p.petName} </strong><br>
-        품종: <strong>${p.breed} </strong><br>
-        나이: <strong>${p.age}살</strong> <br>
-        질병: <strong>${p.disease}</strong><br>
-        무게: <strong>${p.weight}</strong><br>
-        <button class="edit-btn">수정</button>  
-        <!--<button class="post-btn">반려동물 추가</button>-->
-      `;
+      <label class="custom-radio">
+        <input type="radio" name="represent-pet" value="${p.petId}" ${isChecked}>
+        <span class="checkmark"></span> 대표로 선택
+      </label><br>
+
+
+
+       <div class=th>
+        <div class="pet-info">이름</div><div class="highlight">${p.petName}</strong></div>
+       </div>
+
+      <div class=th>
+        <div class="pet-info">품종</div><div class="highlight">${p.breed}</strong></div>
+      </div>
+
+      <div class=th>
+        <div class="pet-info">나이</div><div class="highlight">${p.age}살</strong></div>
+      </div>
+      <div class=th>
+        <div class="pet-info">질병</div><div class="highlight">${p.disease}</strong></div>
+      </div>
+
+      <div class=th>
+        <div class="pet-info">무게</div><div class="highlight">${p.weight}</strong></div>
+      </div>
+
+
+
+      <button class="edit-btn">수정</button>
+
+          `;
 
       // 수정 버튼 클릭 시 페이지 이동
       const editButton = li.querySelector(".edit-btn");
@@ -115,6 +148,54 @@ document.addEventListener("DOMContentLoaded", function () {
 
       petList.appendChild(li);
     });
+
+
+    // 대표 선택 시 represent 업데이트 + 서버로 PUT 전송 (단일 펫)
+    document
+        .querySelectorAll('input[name="represent-pet"]')
+        .forEach((radio) => {
+          radio.addEventListener("change", (e) => {
+            const selectedPetId = parseInt(e.target.value, 10);
+
+            // represent 값 갱신 (로컬 데이터 업데이트)
+            pets.forEach((p) => {
+              p.represent = p.petId === selectedPetId;
+            });
+
+            const selectedPet = pets.find((p) => p.petId === selectedPetId);
+
+            console.log("대표 펫 갱신됨:", selectedPet);
+
+            // 서버로 PUT 요청 (대표펫만 전송)
+            fetch(
+                `/api/pet/${selectedPetId}`,
+                {
+                  method: "PUT",
+                  headers: {
+                    "Content-Type": "application/json",
+                  },
+                  body: JSON.stringify({
+                    represent: true,
+                  }),
+                }
+            )
+                .then((res) => {
+                  if (!res.ok) {
+                    throw new Error("서버 응답 오류");
+                  }
+                  return res.json();
+                })
+                .then((data) => {
+                  console.log("서버 응답:", data);
+                  alert("대표 반려동물이 저장되었습니다!");
+                })
+                .catch((error) => {
+                  console.error("PUT 실패:", error);
+                  alert("저장 실패. 다시 시도해 주세요.");
+                });
+          });
+        });
+
     // "반려동물 추가" 버튼 생성
     const addButton = document.createElement("button");
     addButton.textContent = "반려동물 추가";

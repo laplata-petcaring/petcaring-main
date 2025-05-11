@@ -151,10 +151,22 @@ public class GeminiService {
         }
 
         String previousResponse = messageService.extractResponse(getUserIdFromPetId(petId));
+        List<String> texts2 = null;
 
         if ("없습니다".equals(food) && "없습니다".equals(eat) && "없습니다".equals(supplement)) {
+            if(petDisease != null) {
+                List<Map<String, Object>> searchResults2 = qdrantSearchService.searchByKeyword(petDisease);
+                texts2 = searchResults2.stream()
+                        .map(result -> (Map<String, Object>) result.get("payload"))
+                        .filter(Objects::nonNull)
+                        .map(payload -> (String) payload.get("text"))
+                        .filter(Objects::nonNull)
+                        .toList();
+            }
             prompt = """ 
                     이전 질문에 대한 응답:""" +previousResponse +
+                    """
+                            답변을 제공할 때 꼭 참고할 질병 관련 내용:""" + texts2 +
                     """
                     이번 질문은: """ + keyword + """
                     당신은 반려동물 전문가입니다. 아래는 사용자가 궁금해하는 사항입니다. 답변에 사료 이야기는 절대 하지 마세요.
@@ -184,18 +196,23 @@ public class GeminiService {
                     .map(payload -> (String) payload.get("text"))
                     .filter(Objects::nonNull)
                     .toList();
-            List<Map<String, Object>> searchResults2 = qdrantSearchService.searchByKeyword(petDisease);
-            List<String> texts2 = searchResults2.stream()
-                    .map(result -> (Map<String, Object>) result.get("payload"))
-                    .filter(Objects::nonNull)
-                    .map(payload -> (String) payload.get("text"))
-                    .filter(Objects::nonNull)
-                    .toList();
             if (texts == null || texts.isEmpty()) {
                 System.out.println("Qdrant 검색 결과 없음.");
+                if(petDisease != null) {
+                    List<Map<String, Object>> searchResults2 = qdrantSearchService.searchByKeyword(petDisease);
+                    texts2 = searchResults2.stream()
+                            .map(result -> (Map<String, Object>) result.get("payload"))
+                            .filter(Objects::nonNull)
+                            .map(payload -> (String) payload.get("text"))
+                            .filter(Objects::nonNull)
+                            .toList();
+                }
                 prompt = "이번 질문은: " + """
                         당신은 반려동물 전문가입니다. 아래는 사용자의 반려동물이 먹지 못하는 식재료입니다. 답변에 사료 이야기는 절대 하지 마세요.
-                        식재료명:""" + previousNutrientName + """
+                        식재료명:""" + previousNutrientName +
+                        """
+                            답변을 제공할 때 꼭 참고할 질병 관련 내용:""" + texts2 +
+                        """
                         이전 질문에 대한 응답:""" +previousResponse + """
                             분석 기준:
                             1. 입력된 식재료와 유사한 식재료가 있다면, 사용자의 반려동물의 견종, 나이, 질병, 몸무게를 고려하여 1개 추천해 주세요. 위 내용은 총 3줄로 알려주세요.
@@ -213,6 +230,15 @@ public class GeminiService {
                         """;
 
             }else{
+                if(petDisease != null) {
+                    List<Map<String, Object>> searchResults2 = qdrantSearchService.searchByKeyword(petDisease);
+                    texts2 = searchResults2.stream()
+                            .map(result -> (Map<String, Object>) result.get("payload"))
+                            .filter(Objects::nonNull)
+                            .map(payload -> (String) payload.get("text"))
+                            .filter(Objects::nonNull)
+                            .toList();
+                }
                 System.out.println("Qdrant 검색 결과 있음.");
                 prompt = "이번 질문은: " + """
                         당신은 반려동물 전문가입니다. 아래는 사용자의 반려동물이 먹지 못하는 식재료입니다. 답변에 사료 이야기는 절대 하지 마세요.
@@ -252,13 +278,15 @@ public class GeminiService {
                         .map(payload -> (String) payload.get("text"))
                         .filter(Objects::nonNull)
                         .toList();
-                List<Map<String, Object>> searchResults2 = qdrantSearchService.searchByKeyword(petDisease);
-                List<String> texts2 = searchResults2.stream()
-                        .map(result -> (Map<String, Object>) result.get("payload"))
-                        .filter(Objects::nonNull)
-                        .map(payload -> (String) payload.get("text"))
-                        .filter(Objects::nonNull)
-                        .toList();
+                if(petDisease != null) {
+                    List<Map<String, Object>> searchResults2 = qdrantSearchService.searchByKeyword(petDisease);
+                    texts2 = searchResults2.stream()
+                            .map(result -> (Map<String, Object>) result.get("payload"))
+                            .filter(Objects::nonNull)
+                            .map(payload -> (String) payload.get("text"))
+                            .filter(Objects::nonNull)
+                            .toList();
+                }
                 if (texts == null || texts.isEmpty()) {
                     System.out.println("Qdrant 검색 결과 없음.");
                     String contextPrompt = messageService.buildContextualPrompt(food, petId);
@@ -267,6 +295,8 @@ public class GeminiService {
                             + """
                             식재료명:""" + food + """
                             이전 질문에 대한 응답:""" +previousResponse +
+                            """
+                            답변을 제공할 때 꼭 참고할 질병 관련 내용:""" + texts2 +
                                 """           
                             분석 기준:
                             1. 반려동물 영양학 전문가로서 사용자의 반려동물의 견종, 나이, 질병, 몸무게를 고려하여 위험하거나 섭취하지 않는 것이 좋을 경우,
@@ -319,13 +349,26 @@ public class GeminiService {
                         .map(payload -> (String) payload.get("text"))
                         .filter(Objects::nonNull)
                         .toList();
+                if(petDisease != null) {
+                    List<Map<String, Object>> searchResults2 = qdrantSearchService.searchByKeyword(petDisease);
+                    texts2 = searchResults2.stream()
+                            .map(result -> (Map<String, Object>) result.get("payload"))
+                            .filter(Objects::nonNull)
+                            .map(payload -> (String) payload.get("text"))
+                            .filter(Objects::nonNull)
+                            .toList();
+                }
                 if (texts == null || texts.isEmpty()) {
                     System.out.println("Qdrant 검색 결과 없음.");
                     String contextPrompt = messageService.buildContextualPrompt(food, petId);
                     System.out.println("프롬프트: " + contextPrompt);
                     prompt = contextPrompt + "의 내용을 하나도 빼놓지 말고 응답의 가장 앞에 적어주세요. 답변에 사료 이야기는 절대 하지 마세요."
                             + """
-                            식재료명:""" + food + """
+                            식재료명:""" + food +
+                            """
+                            답변을 제공할 때 꼭 참고할 질병 관련 내용:""" + texts2 +
+                            """
+                            
                             영양성분표:
                             """ + nutrients + """
                             이전 질문에 대한 응답:""" +previousResponse + """    
@@ -353,7 +396,10 @@ public class GeminiService {
                     prompt = contextPrompt + "의 내용을 하나도 빼놓지 말고 응답의 가장 앞에 적어주세요. 답변에 사료 이야기는 절대 하지 마세요."
                             + """
                             식재료명:""" + food + """
-                            답변을 제공할 때 꼭 참고할 내용:""" + texts + """
+                            답변을 제공할 때 꼭 참고할 내용:""" + texts +
+                            """
+                            답변을 제공할 때 꼭 참고할 질병 관련 내용:""" + texts2 +
+                            """
                             영양성분표:
                             """ + nutrients + """
                             이전 질문에 대한 응답:""" +previousResponse + """    

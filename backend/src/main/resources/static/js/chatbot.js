@@ -10,15 +10,11 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // 메시지 전송 함수
     async function sendMessage() {
         const messageText = userInput.value.trim();
         if (messageText === "") return;
 
-        // 사용자 입력 초기화
         userInput.value = "";
-
-        // 사용자 메시지 추가
         appendMessage(messageText, "user-message");
 
         try {
@@ -47,8 +43,65 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const data = await response.json();
 
-            let responseText =
-                data.response || "서버에서 응답을 받지 못했습니다.";
+            if (data.response && data.buttons) {
+                console.log(data);
+                let responseText = data.response || "서버에서 응답을 받지 못했습니다.";
+
+                // buttons도 화면에 띄우기
+                let nutrientsButtonsHTML = "";
+                if (Array.isArray(data.buttons) && data.buttons.length > 0) {
+                    data.buttons.forEach((button) => {
+                        nutrientsButtonsHTML += `<button class="nutrients-btn" data-action="${button.action}">${button.label}</button> `;
+                    });
+
+                    // 버튼 내용 한번에 이어서 출력하기
+                    simulateTypingEffect(
+                        responseText,
+                        "bot-message",
+                        true,
+                        nutrientsButtonsHTML,
+                        () => {
+                            // 영양제 버튼 클릭 이벤트 추가
+                            const nutrientButtons =
+                                document.querySelectorAll(".nutrients-btn");
+                            nutrientButtons.forEach((button) => {
+                                button.addEventListener("click", async () => {
+                                    const action = button.getAttribute("data-action");
+                                    console.log("선택한 action:", action);
+
+                                    const POST_URL =
+                                        "/api/chat/supplements"; // 실제 서버 주소로 바꿔야 함
+                                    const requestData = {
+                                        petId: petId,
+                                        action: action }; // 서버에 보낼 데이터 예시
+
+                                    try {
+                                        const response = await fetch(POST_URL, {
+                                            method: "POST",
+                                            headers: { "Content-Type": "application/json" },
+                                            body: JSON.stringify(requestData),
+                                        });
+
+                                        const result = await response.json();
+                                        console.log("서버 응답:", result);
+
+                                        // 서버 응답 처리 (예: 화면에 추가로 출력)
+                                        // displaySupplements(result);  필요하면 이렇게
+                                    } catch (error) {
+                                        console.error("POST 요청 중 에러:", error);
+                                    }
+                                });
+                            });
+
+                            chatBox.scrollTop = chatBox.scrollHeight;
+                        }
+                    );
+                }
+            } else if (data.geminiResponse) {
+                // geminiResponse 응답 처리
+                let responseText =
+                    data.geminiResponse || "서버에서 응답을 받지 못했습니다.";
+
 
             // nutrients 데이터 추가
             let nutrientsButtonsHTML = "";
@@ -78,6 +131,55 @@ document.addEventListener("DOMContentLoaded", () => {
                     chatBox.scrollTop = chatBox.scrollHeight;
                 }
             );
+        } else if (data.response) {
+                console.log(data);
+                appendMessage(data.response, "bot-message", true); // ← isHTML true로 설정!
+            } else if (data.supplements) {
+                console.log(data.supplements);
+
+                // 선언 먼저
+                let supplementsInfo = "";
+
+                supplementsInfo += "영양제 정보를 추천해드릴게요 :) <br>";
+
+                if (Array.isArray(data.supplements) && data.supplements.length > 0) {
+                    const firstDisease = data.supplements[0].disease; // 첫 번째 disease
+
+                    if (firstDisease === "없음") {
+                        //질병이 없음인 경우.
+                        for (let i = 0; i < data.supplements.length; i++) {
+                            const supplements = data.supplements[i];
+                            supplementsInfo += `
+            <br> <a href="${supplements.url}" target="_blank">
+            <button class="nutrients-btn">${supplements.name}</button></a>
+            <br>이 영양제는 건강에 관심이 많은 ${supplements.pet_type}가 먹으면 좋아요!
+            <br> 이 영양제는 ${supplements.content}에 도움이 되요.<br>
+          `;
+                        }
+                    } else {
+                        for (let i = 0; i < data.supplements.length; i++) {
+                            const supplements = data.supplements[i];
+                            supplementsInfo += `
+            <br> <a href="${supplements.url}" target="_blank">
+            <button class="nutrients-btn">${supplements.name}</button></a>
+            <br>이 영양제는 ${supplements.disease} 질병이 있는 ${supplements.pet_type}가 먹으면 좋아요!
+            <br> 이 영양제는 ${supplements.content}에 도움이 되요.<br>
+          `;
+                        }
+                    }
+                }
+
+                // supplementsInfo += data.response;
+
+                console.log(data.response);
+
+                simulateTypingEffect(supplementsInfo, "bot-message", true);
+            } else {
+                console.error("잘못된 응답 데이터 형식입니다.");
+                appendMessage("서버에서 잘못된 응답을 받았습니다.", "bot-message");
+            }
+
+            chatBox.scrollTop = chatBox.scrollHeight;
         } catch (error) {
             console.error("에러 발생:", error);
             appendMessage(
@@ -91,7 +193,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     async function fetchNutrientInfo(nutrientName) {
         try {
-            const url = `/api/chat/search?keyword=${encodeURIComponent(
+            const GET_URL = `/api/pet`;
+
+            const petResponse = await fetch(GET_URL);
+            const petData = await petResponse.json();
+            const petId = petData[0].petId;
+
+            const url = `/api/chat/search?petId=${petId}&keyword=${encodeURIComponent(
                 nutrientName
             )}`;
             const response = await fetch(url);
@@ -152,8 +260,21 @@ document.addEventListener("DOMContentLoaded", () => {
         message.className = `message ${className}`;
         chatBox.appendChild(message);
 
-        let index = 0;
         const typingSpeed = 5; // 타이핑 속도
+
+        // [1] isHTML true일 경우: HTML 전체 삽입 후 버튼 추가 (타이핑 없이)
+        if (isHTML) {
+            message.innerHTML = text; // HTML 그대로 넣기
+            if (nutrientsButtonsHTML) {
+                message.innerHTML += nutrientsButtonsHTML;
+            }
+            if (callback) callback();
+            chatBox.scrollTop = chatBox.scrollHeight;
+            return;
+        }
+
+        // [2] isHTML false일 경우: 텍스트 타이핑 효과 적용
+        let index = 0;
         const tempDiv = document.createElement("div");
         tempDiv.innerHTML = text;
         const finalText = tempDiv.textContent || tempDiv.innerText || "";
