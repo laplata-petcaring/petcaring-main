@@ -48,7 +48,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const data = await response.json();
 
-      if (data.response) {
+      if (data.response && data.buttons) {
+        console.log(data);
         let responseText = data.response || "서버에서 응답을 받지 못했습니다.";
 
         // buttons도 화면에 띄우기
@@ -132,6 +133,9 @@ document.addEventListener("DOMContentLoaded", () => {
             chatBox.scrollTop = chatBox.scrollHeight;
           }
         );
+      } else if (data.response) {
+        console.log(data);
+        appendMessage(data.response, "bot-message", true); // ← isHTML true로 설정!
       } else if (data.supplements) {
         console.log(data.supplements);
 
