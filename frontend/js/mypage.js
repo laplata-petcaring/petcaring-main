@@ -171,36 +171,47 @@ document.addEventListener("DOMContentLoaded", function () {
         radio.addEventListener("change", (e) => {
           const selectedPetId = parseInt(e.target.value, 10);
 
-          // represent 값 갱신 (로컬 데이터 업데이트)
+          // 기존 대표 펫 찾기 (represent가 true인 펫)
+          const currentRepresentPet = pets.find((p) => p.represent === true);
+          console.log("기존 펫:", currentRepresentPet);
+          // 새로 선택된 펫 찾기
+          const selectedPet = pets.find((p) => p.petId === selectedPetId);
+
+          // 로컬 데이터 represent 갱신
           pets.forEach((p) => {
             p.represent = p.petId === selectedPetId;
           });
 
-          const selectedPet = pets.find((p) => p.petId === selectedPetId);
-
           console.log("대표 펫 갱신됨:", selectedPet);
 
-          // 서버로 PUT 요청 (대표펫만 전송)
-          fetch(
-            `https://12bd2556-816f-4d01-b9dc-2eb337f4d255.mock.pstmn.io/api/pet/${selectedPetId}`,
-            {
-              method: "PUT",
-              headers: {
-                "Content-Type": "application/json",
-              },
-              body: JSON.stringify({
-                represent: true,
-              }),
-            }
-          )
-            .then((res) => {
+          const updateRepresentOnServer = (petId, representValue) => {
+            return fetch(
+              `https://12bd2556-816f-4d01-b9dc-2eb337f4d255.mock.pstmn.io/api/pet/${petId}`,
+              {
+                method: "PUT",
+                headers: {
+                  "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                  represent: representValue,
+                }),
+              }
+            ).then((res) => {
               if (!res.ok) {
                 throw new Error("서버 응답 오류");
               }
               return res.json();
-            })
-            .then((data) => {
-              console.log("서버 응답:", data);
+            });
+          };
+
+          const promises = [];
+
+          // 새 대표 펫 represent true로 서버에 업데이트
+          promises.push(updateRepresentOnServer(selectedPetId, true));
+
+          Promise.all(promises)
+            .then((results) => {
+              console.log("서버 응답:", results);
               alert("대표 반려동물이 저장되었습니다!");
             })
             .catch((error) => {
@@ -209,7 +220,6 @@ document.addEventListener("DOMContentLoaded", function () {
             });
         });
       });
-
     // "반려동물 추가" 버튼 생성
     const addButton = document.createElement("button");
     addButton.textContent = "반려동물 추가";
