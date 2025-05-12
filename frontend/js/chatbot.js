@@ -75,7 +75,7 @@ document.addEventListener("DOMContentLoaded", () => {
                   console.log("선택한 action:", action);
 
                   const POST_URL =
-                    "https://ca373687-94cf-4671-9415-a8847d6f93c1.mock.pstmn.io"; // 실제 서버 주소로 바꿔야 함
+                    "https://12bd2556-816f-4d01-b9dc-2eb337f4d255.mock.pstmn.io/api/chat/suppliment"; // 실제 서버 주소로 바꿔야 함
                   const requestData = { action: action }; // 서버에 보낼 데이터 예시
 
                   try {
@@ -89,7 +89,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     console.log("서버 응답:", result);
 
                     // 서버 응답 처리 (예: 화면에 추가로 출력)
-                    // displaySupplements(result);  필요하면 이렇게
+                    displaySupplements(result);
                   } catch (error) {
                     console.error("POST 요청 중 에러:", error);
                   }
@@ -100,6 +100,9 @@ document.addEventListener("DOMContentLoaded", () => {
             }
           );
         }
+      } else if (data.response) {
+        console.log(data);
+        appendMessage(data.response, "bot-message", true); // ← isHTML true로 설정!
       } else if (data.geminiResponse) {
         // geminiResponse 응답 처리
         let responseText =
@@ -133,9 +136,6 @@ document.addEventListener("DOMContentLoaded", () => {
             chatBox.scrollTop = chatBox.scrollHeight;
           }
         );
-      } else if (data.response) {
-        console.log(data);
-        appendMessage(data.response, "bot-message", true); // ← isHTML true로 설정!
       } else if (data.supplements) {
         console.log(data.supplements);
 
@@ -230,31 +230,47 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  //영양제
   async function displaySupplements(supplementsName) {
     console.log(supplementsName);
 
     try {
-      const url = `${SERVER_URL}/api/chat/search?keyword=${encodeURIComponent(
-        supplementsName
-      )}`;
+      const url = `${SERVER_URL}/api/chat/supplements`;
       const response = await fetch(url);
       if (!response.ok) throw new Error(`서버 오류: ${response.status}`);
 
       const data = await response.json();
       console.log("서버 응답 데이터 영양제:", data);
 
-      let nutrientInfo = data.response || "정보를 받을 수 없습니다.";
+      let nutrientInfo = "";
+
+      nutrientInfo += "영양제 정보를 추천해드릴게요 :) <br>";
 
       if (Array.isArray(data.supplements) && data.supplements.length > 0) {
-        const supplements = data.supplements[0];
-        nutrientInfo += `
-          <br>질병 : ${supplements.disease}
-          <br>- 견종: ${supplements.pet_type}
-          <br>- 이름: ${supplements.name}
-          <br>- 단백질: ${supplements.id}
-          <br>- 제품 링크: ${supplements.url}
-          <br>- ${supplements.content}
-        `;
+        const firstDisease = data.supplements[0].disease; // 첫 번째 disease
+
+        if (firstDisease === "없음") {
+          //질병이 없음인 경우.
+          for (let i = 0; i < data.supplements.length; i++) {
+            const supplements = data.supplements[i];
+            nutrientInfo += `
+            <br> <a href="${supplements.url}" target="_blank">
+            <button class="nutrients-btn">${supplements.name}</button></a>
+            <br>이 영양제는 건강에 관심이 많은 ${supplements.pet_type}가 먹으면 좋아요!
+            <br> 이 영양제는 ${supplements.content}에 도움이 되요.<br>
+          `;
+          }
+        } else {
+          for (let i = 0; i < data.supplements.length; i++) {
+            const supplements = data.supplements[i];
+            nutrientInfo += `
+            <br> <a href="${supplements.url}" target="_blank">
+            <button class="nutrients-btn">${supplements.name}</button></a>
+            <br>이 영양제는 ${supplements.disease} 질병이 있는 ${supplements.pet_type}가 먹으면 좋아요!
+            <br> 이 영양제는 ${supplements.content}에 도움이 되요.<br>
+          `;
+          }
+        }
       }
 
       simulateTypingEffect(nutrientInfo, "bot-message", true);
