@@ -80,8 +80,6 @@ public class PetService {
     public Pet updatePet(Long id, Pet updatedPet) {
         // 현재 인증된 사용자 가져오기
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        //System.out.println("인증된 사용자: " + authentication.getName());
-        //System.out.println("권한들: " + authentication.getAuthorities());
         // 사용자가 인증되지 않았거나, 익명 사용자이면 로그인 예외 발생
         if (authentication == null || !authentication.isAuthenticated() || authentication.getPrincipal().equals("anonymousUser")) {
             throw new QuestionService.UnauthorizedException("로그인이 필요합니다.");
@@ -95,6 +93,16 @@ public class PetService {
 
         if (!existingPet.getUserId().equals(user_Id)) {
             throw new AccessDeniedException("이 펫을 수정할 권한이 없습니다.");
+        }
+
+        // 대표 선택 변경 로직 추가
+        if (updatedPet.isRepresent() && !existingPet.isRepresent()) {
+            // 새로 대표로 선택되었고, 기존에는 대표가 아니었던 경우
+            List<Pet> existingRepresentPets = petRepository.findByUserIdAndRepresentTrue(user_Id);
+            for (Pet representPet : existingRepresentPets) {
+                representPet.setRepresent(false);
+                petRepository.save(representPet);
+            }
         }
 
         // 필요한 필드만 업데이트

@@ -21,10 +21,28 @@ document.addEventListener("DOMContentLoaded", () => {
             const GET_URL = `/api/pet`;
             const POST_URL = `/api/chat`; // POST는 이걸로 예시
 
-// GET으로 petId 가져오기
+            // GET으로 petId 가져오기
             const petResponse = await fetch(GET_URL);
             const petData = await petResponse.json();
-            const petId = petData[0].petId;
+
+            let petId = null;
+
+            if (petData && Array.isArray(petData)) {
+                const representPet = petData.find(pet => pet.represent === true);
+                if (representPet) {
+                    petId = representPet.petId;
+                } else {
+                    console.warn("represent 값이 true인 반려동물이 없습니다.");
+                    if (petData.length > 0) {
+                        petId = petData[0].petId;
+                    } else {
+                        console.error("반려동물 데이터가 없습니다.");
+                    }
+                }
+            } else {
+                console.error("유효하지 않은 반려동물 데이터 형식입니다.");
+            }
+            console.log("대표 반려동물 ID:", petId);
 
             // question + petId 같이 보내기
             const requestData = {
