@@ -104,7 +104,7 @@ document.addEventListener("DOMContentLoaded", () => {
                                         console.log("서버 응답:", result);
 
                                         // 서버 응답 처리 (예: 화면에 추가로 출력)
-                                        // displaySupplements(result);  필요하면 이렇게
+                                        await displaySupplements(result);
                                     } catch (error) {
                                         console.error("POST 요청 중 에러:", error);
                                     }
@@ -115,11 +115,13 @@ document.addEventListener("DOMContentLoaded", () => {
                         }
                     );
                 }
+            } else if (data.response) {
+                console.log(data);
+                appendMessage(data.response, "bot-message", true); // ← isHTML true로 설정!
             } else if (data.geminiResponse) {
                 // geminiResponse 응답 처리
                 let responseText =
-                    data.geminiResponse || "서버에서 응답을 받지 못했습니다.";
-
+                    data.geminiResponse || "로그인을 진행한 후 반려동물 정보를 등록해주세요.";
 
             // nutrients 데이터 추가
             let nutrientsButtonsHTML = "";
@@ -142,7 +144,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     nutrientButtons.forEach((button) => {
                         button.addEventListener("click", async () => {
                             const nutrientName = button.getAttribute("data-name");
-                            await fetchNutrientInfo(nutrientName);
+                            fetchNutrientInfo(nutrientName);
                         });
                     });
 
@@ -215,7 +217,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const petResponse = await fetch(GET_URL);
             const petData = await petResponse.json();
-            const petId = petData[0].petId;
+            let petId = null;
+
+            if (petData && Array.isArray(petData)) {
+                const representPet = petData.find(pet => pet.represent === true);
+                if (representPet) {
+                    petId = representPet.petId;
+                } else {
+                    console.warn("represent 값이 true인 반려동물이 없습니다.");
+                    if (petData.length > 0) {
+                        petId = petData[0].petId;
+                    } else {
+                        console.error("반려동물 데이터가 없습니다.");
+                    }
+                }
+            } else {
+                console.error("유효하지 않은 반려동물 데이터 형식입니다.");
+            }
+            console.log("대표 반려동물 ID:", petId);
 
             const url = `/api/chat/search?petId=${petId}&keyword=${encodeURIComponent(
                 nutrientName
@@ -253,6 +272,57 @@ document.addEventListener("DOMContentLoaded", () => {
             appendMessage("정보를 불러오는 중에 오류가 발생했습니다.", "bot-message");
         }
     }
+
+    //영양제
+    async function displaySupplements(data) {
+        console.log(data);
+
+        try {
+            // const url = `/api/chat/supplements`;
+            // const response = await fetch(url);
+            // if (!response.ok) throw new Error(`서버 오류: ${response.status}`);
+            //
+            // const data = await response.json();
+            // console.log("서버 응답 데이터 영양제:", data);
+
+            let nutrientInfo = "";
+
+            nutrientInfo += "영양제 정보를 추천해드릴게요 :) <br>";
+
+            if (Array.isArray(data.supplements) && data.supplements.length > 0) {
+                const firstDisease = data.supplements[0].disease; // 첫 번째 disease
+
+                if (firstDisease === "없음") {
+                    //질병이 없음인 경우.
+                    for (let i = 0; i < data.supplements.length; i++) {
+                        const supplements = data.supplements[i];
+                        nutrientInfo += `
+            <br> <a href="${supplements.url}" target="_blank">
+            <button class="nutrients-btn">${supplements.name}</button></a>
+            <br>이 영양제는 건강에 관심이 많은 ${supplements.pet_type}가 먹으면 좋아요!
+            <br> 이 영양제는 ${supplements.content}에 도움이 되요.<br>
+          `;
+                    }
+                } else {
+                    for (let i = 0; i < data.supplements.length; i++) {
+                        const supplements = data.supplements[i];
+                        nutrientInfo += `
+            <br> <a href="${supplements.url}" target="_blank">
+            <button class="nutrients-btn">${supplements.name}</button></a>
+            <br>이 영양제는 ${supplements.disease} 질병이 있는 ${supplements.pet_type}가 먹으면 좋아요!
+            <br> 이 영양제는 ${supplements.content}에 도움이 되요.<br>
+          `;
+                    }
+                }
+            }
+
+            simulateTypingEffect(nutrientInfo, "bot-message", true);
+        } catch (error) {
+            console.error("에러 발생:", error);
+            appendMessage("정보를 불러오는 중에 오류가 발생했습니다.", "bot-message");
+        }
+    }
+
 
     function appendMessage(text, className, isHTML = false) {
         const message = document.createElement("div");

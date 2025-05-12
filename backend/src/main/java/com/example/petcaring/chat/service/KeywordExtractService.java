@@ -45,7 +45,7 @@ public class KeywordExtractService {
     }
 
     public String extractDisease(String disease){
-        String prompt = disease + "라는 질병은  '노령, 심장, 비만, 간, 위장, 호흡기, 피부염, 신장' 중에 어디에 해당하는 지 키워드 한단어만 출력해주세요. " +
+        String prompt = disease + "라는 질병은  '노령, 심장, 비만, 간, 위장, 호흡기, 피부염, 신장, 비타민 결핍' 중에 어디에 해당하는 지 키워드 한단어만 출력해주세요. " +
                 "어디에도 해당하지 않는다면 없음 이라고 출력해주세요.";
         return callGeminiApi(prompt);
     }
