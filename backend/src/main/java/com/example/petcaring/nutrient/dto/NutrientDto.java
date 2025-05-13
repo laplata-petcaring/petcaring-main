@@ -12,5 +12,5 @@ import java.util.List;
 @AllArgsConstructor
 public class NutrientDto {
     private List<Nutrient> nutrients;  // MySQL 검색 결과
-    private String response;     // Gemini API 응답
+    private String geminiResponse;     // Gemini API 응답
 }

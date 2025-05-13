@@ -26,8 +26,8 @@ public class PetController {
     }
 
     @GetMapping("/api/pet/{id}")
-    public ResponseEntity<Pet> getPet(@PathVariable Long id) {
-        Pet pet = petService.getPetById(id);
+    public ResponseEntity<Pet> getPet(@PathVariable Long id, @AuthenticationPrincipal CustomUserDetails userDetails) {
+        Pet pet = petService.getPetByIdAndUserId(id, userDetails.getUsername());
         return ResponseEntity.ok(pet);
     }
 
@@ -38,16 +38,28 @@ public class PetController {
         return ResponseEntity.ok(savedPet);
     }
     @PutMapping("/api/pet/{id}")
-    public ResponseEntity<Pet> updatePet(@PathVariable Long id, @RequestBody Pet pet) {
-        Pet updated = petService.updatePet(id, pet);
-        return ResponseEntity.ok(updated);
+    public ResponseEntity<Pet> updatePet(@PathVariable Long id, @RequestBody Pet pet, @AuthenticationPrincipal CustomUserDetails userDetails) {
+        try {
+            Pet updated = petService.updatePet(id, pet);
+            return ResponseEntity.ok(updated);
+        } catch (org.springframework.security.access.AccessDeniedException e) {
+            return ResponseEntity.status(403).build();
+        } catch (RuntimeException e) {
+            return ResponseEntity.notFound().build();
+        }
     }
     @DeleteMapping("/api/pet/{id}")
-    public ResponseEntity<Map<String, String>> deletePet(@PathVariable Long id) {
-        petService.deletePet(id);
-        Map<String, String> result = new HashMap<>();
-        result.put("response", "success");
-        return ResponseEntity.ok(result);
+    public ResponseEntity<Map<String, String>> deletePet(@PathVariable Long id, @AuthenticationPrincipal CustomUserDetails userDetails) {
+        try {
+            petService.deletePet(id);
+            Map<String, String> result = new HashMap<>();
+            result.put("response", "success");
+            return ResponseEntity.ok(result);
+        } catch (org.springframework.security.access.AccessDeniedException e) {
+            return ResponseEntity.status(403).build();
+        } catch (RuntimeException e) {
+            return ResponseEntity.notFound().build();
+        }
     }
 }
 

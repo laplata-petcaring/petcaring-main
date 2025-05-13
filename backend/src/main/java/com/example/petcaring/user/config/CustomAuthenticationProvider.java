@@ -35,9 +35,6 @@ public class CustomAuthenticationProvider implements AuthenticationProvider {
 
         CustomUserDetails userDetails = (CustomUserDetails) userDetailsService.loadUserByUsername(userId);
 
-        //System.out.println("입력한 비밀번호 (rawPassword): " + rawPassword);
-        //System.out.println("DB에서 가져온 비밀번호 (encodedPassword): " + userDetails.getPassword());
-
         // 입력한 비밀번호(plain text)와 저장된 암호화된 비밀번호 비교
         if (!passwordEncoder.matches(rawPassword, userDetails.getPassword())) {
             throw new BadCredentialsException("Bad credentials");

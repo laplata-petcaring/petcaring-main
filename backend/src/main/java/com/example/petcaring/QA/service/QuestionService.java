@@ -126,12 +126,7 @@ public class QuestionService {
         Question post = question.get();
         // 게시글 작성자와 현재 로그인한 사용자가 같은지 확인
         if (!post.getName().equals(userId)) {
-            boolean isAdmin = userDetails.getAuthorities().stream()
-                    .anyMatch(auth -> auth.getAuthority().equals("ROLE_ADMIN"));
-
-            if (!isAdmin) {
-                throw new UnauthorizedException("본인이 작성한 게시글만 삭제할 수 있습니다.");
-            }
+            throw new UnauthorizedException("본인이 작성한 게시글만 삭제할 수 있습니다.");
         }
         questionRepository.deleteByQuestionKeyAndName(questionKey, userId);
     }

@@ -8,4 +8,5 @@ import java.util.Optional;
 
 public interface MessageRepository extends JpaRepository<Message, Long> {
     Optional<Message> findFirstByUserIdAndResponseIsNotNullOrderByCreatedAtDesc(String userId);
+    Optional<Message> findFirstByPet_PetIdAndResponseIsNotNullOrderByCreatedAtDesc(Long petId);
 }

@@ -4,38 +4,45 @@ window.onload = function () {
 
   if (questionId) {
     fetch(`/api/pet/${questionId}`)
-      .then((res) => {
-        if (!res.ok) throw new Error("서버 응답 오류");
-        return res.json();
-      })
-      .then((data) => {
-        const question = Array.isArray(data.question)
-          ? data.question[0]
-          : data.question || data;
+        .then((res) => {
+          if (!res.ok) throw new Error("서버 응답 오류");
+          return res.json();
+        })
+        .then((data) => {
+          const question = Array.isArray(data.question)
+              ? data.question[0]
+              : data.question || data;
 
-        document.getElementById("breedInput").value = question.breed || "";
-        document.getElementById("ageInput").value = question.age || "";
-        document.getElementById("diseaseInput").value = question.disease || "";
-        document.getElementById("petNameInput").value = question.petName || "";
-      })
-      .catch((err) => {
-        console.error("질문 불러오기 실패:", err);
-        alert("질문 정보를 불러오는 데 문제가 발생했어요.");
-      });
+          if (question.disease == "null" || question.disease == "") {
+            question.disease = "없음";
+          }
+          document.getElementById("breedInput").value = question.breed || "";
+          document.getElementById("ageInput").value = question.age || "";
+          document.getElementById("diseaseInput").value = question.disease || "";
+          document.getElementById("petNameInput").value = question.petName || "";
+          document.getElementById("weightInput").value = question.weight || "";
+
+          console.log(data);
+        })
+        .catch((err) => {
+          console.error("질문 불러오기 실패:", err);
+          alert("질문 정보를 불러오는 데 문제가 발생했어요.");
+        });
   }
 
-  // 수정 버튼 클릭 이벤트
+  // 추가 버튼 클릭 이벤트
   document.querySelector(".button").addEventListener("click", () => {
     const updatedage = document.getElementById("ageInput").value;
     const updateddisease = document.getElementById("diseaseInput").value;
     const updatedpetName = document.getElementById("petNameInput").value;
     const updatedbreedInput = document.getElementById("breedInput").value;
+    const updatedweight = document.getElementById("weightInput").value;
 
     if (
-      !updatedage ||
-      !updateddisease ||
-      !updatedpetName ||
-      !updatedbreedInput
+        !updatedage ||
+        !updatedpetName ||
+        !updatedbreedInput ||
+        !updatedweight
     ) {
       alert("모든 항목을 입력해 주세요!");
       return;
@@ -51,16 +58,17 @@ window.onload = function () {
         age: updatedage,
         disease: updateddisease,
         petName: updatedpetName,
+        weight: updatedweight,
       }),
     })
-      .then((res) => {
-        if (!res.ok) throw new Error("수정 실패");
-        alert("정보가 수정되었어요!");
-        window.location.href = `/html/mypage/mypage.html`;
-      })
-      .catch((err) => {
-        console.error("수정 중 에러:", err);
-        alert("정보 수정에 실패했어요. 다시 시도해 주세요.");
-      });
+        .then((res) => {
+          if (!res.ok) throw new Error("수정 실패");
+          alert("정보가 수정되었어요!");
+          window.location.href = `/html/mypage/mypage.html`;
+        })
+        .catch((err) => {
+          console.error("수정 중 에러:", err);
+          alert("정보 수정에 실패했어요. 다시 시도해 주세요.");
+        });
   });
 };
