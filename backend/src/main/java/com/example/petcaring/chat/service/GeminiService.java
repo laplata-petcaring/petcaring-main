@@ -156,7 +156,7 @@ public class GeminiService {
 
         if ("없습니다".equals(food) && "없습니다".equals(eat) && "없습니다".equals(supplement)) {
             if(petDisease != null) {
-                List<Map<String, Object>> searchResults2 = qdrantSearchService.searchByKeyword(petDisease);
+                List<Map<String, Object>> searchResults2 = qdrantSearchService.hybridSearchByKeyword(petDisease);
                 texts2 = searchResults2.stream()
                         .map(result -> (Map<String, Object>) result.get("payload"))
                         .filter(Objects::nonNull)
@@ -190,7 +190,7 @@ public class GeminiService {
         if ("맞아요".equals(eat)) {
             String previousNutrientName = messageService.extractNutrientName(getUserIdFromPetId(petId));
             System.out.println("영양성분 이름: " +previousNutrientName);
-            List<Map<String, Object>> searchResults = qdrantSearchService.searchByKeyword(previousNutrientName);
+            List<Map<String, Object>> searchResults = qdrantSearchService.hybridSearchByKeyword(previousNutrientName);
             List<String> texts = searchResults.stream()
                     .map(result -> (Map<String, Object>) result.get("payload"))
                     .filter(Objects::nonNull)
@@ -200,7 +200,7 @@ public class GeminiService {
             if (texts == null || texts.isEmpty()) {
                 System.out.println("Qdrant 검색 결과 없음.");
                 if(petDisease != null) {
-                    List<Map<String, Object>> searchResults2 = qdrantSearchService.searchByKeyword(petDisease);
+                    List<Map<String, Object>> searchResults2 = qdrantSearchService.hybridSearchByKeyword(petDisease);
                     texts2 = searchResults2.stream()
                             .map(result -> (Map<String, Object>) result.get("payload"))
                             .filter(Objects::nonNull)
@@ -233,7 +233,7 @@ public class GeminiService {
 
             }else{
                 if(petDisease != null) {
-                    List<Map<String, Object>> searchResults2 = qdrantSearchService.searchByKeyword(petDisease);
+                    List<Map<String, Object>> searchResults2 = qdrantSearchService.hybridSearchByKeyword(petDisease);
                     texts2 = searchResults2.stream()
                             .map(result -> (Map<String, Object>) result.get("payload"))
                             .filter(Objects::nonNull)
@@ -273,7 +273,7 @@ public class GeminiService {
             List<Nutrient> nutrients = nutrientService.searchNutrientByName(food);
             if (nutrients.isEmpty()) {
                 System.out.println("nutrient 없음.");
-                List<Map<String, Object>> searchResults = qdrantSearchService.searchByKeyword(food);
+                List<Map<String, Object>> searchResults = qdrantSearchService.hybridSearchByKeyword(food);
                 List<String> texts = searchResults.stream()
                         .map(result -> (Map<String, Object>) result.get("payload"))
                         .filter(Objects::nonNull)
@@ -281,7 +281,7 @@ public class GeminiService {
                         .filter(Objects::nonNull)
                         .toList();
                 if(petDisease != null) {
-                    List<Map<String, Object>> searchResults2 = qdrantSearchService.searchByKeyword(petDisease);
+                    List<Map<String, Object>> searchResults2 = qdrantSearchService.hybridSearchByKeyword(petDisease);
                     texts2 = searchResults2.stream()
                             .map(result -> (Map<String, Object>) result.get("payload"))
                             .filter(Objects::nonNull)
@@ -356,7 +356,7 @@ public class GeminiService {
                 return messageResponseDto;
             } else {
                 System.out.println("nutrient 있음.");
-                List<Map<String, Object>> searchResults = qdrantSearchService.searchByKeyword(food);
+                List<Map<String, Object>> searchResults = qdrantSearchService.hybridSearchByKeyword(food);
                 List<String> texts = searchResults.stream()
                         .map(result -> (Map<String, Object>) result.get("payload"))
                         .filter(Objects::nonNull)
@@ -364,7 +364,7 @@ public class GeminiService {
                         .filter(Objects::nonNull)
                         .toList();
                 if(petDisease != null) {
-                    List<Map<String, Object>> searchResults2 = qdrantSearchService.searchByKeyword(petDisease);
+                    List<Map<String, Object>> searchResults2 = qdrantSearchService.hybridSearchByKeyword(petDisease);
                     texts2 = searchResults2.stream()
                             .map(result -> (Map<String, Object>) result.get("payload"))
                             .filter(Objects::nonNull)
