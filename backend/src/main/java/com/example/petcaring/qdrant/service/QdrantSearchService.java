@@ -31,7 +31,19 @@ public class QdrantSearchService {
         List<Float> queryVector = embedding.stream().map(Double::floatValue).toList();
         return qdrantService.searchSimilarVectors(queryVector);
     }
+    public List<Map<String, Object>> hybridSearchByKeyword(String keyword) throws IOException {
+        if (keyword == null || keyword.trim().isEmpty()) {
+            return null;
+        }
 
+        List<Double> embedding = embeddingService.getEmbedding(keyword);
+        if (embedding == null || embedding.isEmpty()) {
+            return null;
+        }
+
+        List<Float> queryVector = embedding.stream().map(Double::floatValue).toList();
+        return qdrantService.hybridSearch(queryVector, keyword);
+    }
 
 }
 

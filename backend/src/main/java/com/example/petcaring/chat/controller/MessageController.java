@@ -4,10 +4,12 @@ import com.example.petcaring.QA.service.QuestionService;
 import com.example.petcaring.chat.domain.Pet;
 import com.example.petcaring.chat.domain.Supplement;
 import com.example.petcaring.chat.dto.ChatRequestDto;
+import com.example.petcaring.chat.dto.MessageResponseDto;
 import com.example.petcaring.chat.repository.SupplementRepository;
 import com.example.petcaring.chat.service.*;
 import com.example.petcaring.nutrient.domain.Nutrient;
 import com.example.petcaring.nutrient.dto.NutrientDto;
+import com.example.petcaring.nutrient.dto.NutrientIncludePrompt;
 import com.example.petcaring.nutrient.repository.NutrientRepository;
 import com.example.petcaring.user.dto.CustomUserDetails;
 import lombok.Getter;
@@ -54,10 +56,17 @@ public class MessageController {
         }else if (response instanceof String) {
             System.out.println("nutrient 없음");
             return ResponseEntity.ok(Map.of("response", response));// 프롬프트 응답인 경우
+        } else if (response instanceof MessageResponseDto) {
+            System.out.println("response와 prompt 포함");
+            return ResponseEntity.ok((MessageResponseDto) response); // MessageResponseDto인 경우
         } else if (response instanceof NutrientDto) {
             System.out.println("nutrient 포함");
             return ResponseEntity.ok((NutrientDto) response); // NutrientDto인 경우
-        } else {
+        } else if (response instanceof NutrientIncludePrompt) {
+            System.out.println("nutrient와 프롬프트 포함");
+            return ResponseEntity.ok((NutrientIncludePrompt) response); // NutrientIncludePrompt 경우
+        }
+        else {
             return ResponseEntity.badRequest().body("Unexpected response from service."); // 예외 처리
         }
     }

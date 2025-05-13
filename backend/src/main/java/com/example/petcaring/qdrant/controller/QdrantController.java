@@ -28,7 +28,14 @@ public class QdrantController {
         return ResponseEntity.ok(Map.of("results", searchResults));
     }
 
-
+    @PostMapping("/qdrant/hybridSearch")
+    public ResponseEntity<?> hybridSearch(@RequestParam String keyword) throws IOException {
+        List<Map<String, Object>> searchResults = qdrantSearchService.hybridSearchByKeyword(keyword);
+        if (searchResults == null) {
+            return ResponseEntity.internalServerError().body(Map.of("error", "Failed to search Qdrant"));
+        }
+        return ResponseEntity.ok(Map.of("results", searchResults));
+    }
     @GetMapping("/qdrant/search")
     public ResponseEntity<?> getSearch(@RequestParam String keyword) throws IOException {
         if (keyword == null || keyword.trim().isEmpty()) {

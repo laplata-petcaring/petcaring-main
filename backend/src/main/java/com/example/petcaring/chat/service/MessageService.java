@@ -102,7 +102,7 @@ public class MessageService {
             System.out.println("이전: " + previousMajorNutrients);
             //System.out.println("결과: " + common);
             return String.format("""
-            %s(%s) '%s'을 먹였다면, 두 식재료 모두 '%s' 성분이 풍부하여, 연속 섭취 시 과다섭취에 주의가 필요합니다. \n
+            %s(%s) '%s'을 먹였다면, 두 식재료 모두 '%s' 성분이 풍부하여, 연속 섭취 시 과다섭취에 주의가 필요합니다.
         """,
                     timeContext, previousDate, previousIngredientKeyword, String.join(", ", common));
         }

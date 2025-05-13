@@ -3,9 +3,11 @@ package com.example.petcaring.chat.service;
 import com.example.petcaring.chat.domain.Message;
 import com.example.petcaring.chat.domain.Pet;
 import com.example.petcaring.chat.domain.Supplement;
+import com.example.petcaring.chat.dto.MessageResponseDto;
 import com.example.petcaring.chat.repository.MessageRepository;
 import com.example.petcaring.nutrient.domain.Nutrient;
 import com.example.petcaring.nutrient.dto.NutrientDto;
+import com.example.petcaring.nutrient.dto.NutrientIncludePrompt;
 import com.example.petcaring.nutrient.service.NutrientService;
 import com.example.petcaring.qdrant.service.QdrantSearchService;
 import com.fasterxml.jackson.databind.JsonNode;
@@ -130,8 +132,7 @@ public class GeminiService {
         String prompt;
         String response;
 
-        Object responseResult;
-        String geminiResponseText = null; // 기본 텍스트 응답 저장
+        String contextPrompt = messageService.buildContextualPrompt(food, petId);
 
         if ("맞아요".equals(supplement) && "없습니다".equals(eat)) {
             if (pet.getDisease() != null && !pet.getDisease().trim().isEmpty()) {
@@ -218,7 +219,6 @@ public class GeminiService {
                         이전 질문에 대한 응답:""" +previousResponse + """
                             분석 기준:
                             1. 입력된 식재료와 유사한 식재료가 있다면, 사용자의 반려동물의 품종, 나이, 질병, 몸무게를 고려하여 1개 추천해 주세요. 위 내용은 총 3줄로 알려주세요.
-                                - 단, 가장 적합한 하나의 식재료만 색상 강조해 주세요.
                                 - 강아지에게 적합하지 않은 경우, 강아지가 먹을 수 있는 것으로 추천해주세요.
                                 - 고양이에게 적합하지 않은 경우, 고양이가 먹을 수 있는 것으로 추천해주세요.
                                 - 강아지는 잡식성이지만 고양이는 육식성입니다.
@@ -252,7 +252,6 @@ public class GeminiService {
                             """                            
                             분석 기준:
                             1. 입력된 식재료와 유사한 식재료가 있다면, 사용자의 반려동물의 품종, 나이, 질병, 몸무게를 고려하여 1개 추천해 주세요. 위 내용은 총 3줄로 알려주세요.
-                                - 단, 가장 적합한 하나의 식재료만 색상 강조해 주세요.
                                 - 강아지에게 적합하지 않은 경우, 강아지가 먹을 수 있는 것으로 추천해주세요.
                                 - 고양이에게 적합하지 않은 경우, 고양이가 먹을 수 있는 것으로 추천해주세요.
                                 - 강아지는 잡식성이지만 고양이는 육식성입니다.
@@ -292,12 +291,7 @@ public class GeminiService {
                 }
                 if (texts == null || texts.isEmpty()) {
                     System.out.println("Qdrant 검색 결과 없음.");
-                    String contextPrompt = messageService.buildContextualPrompt(food, petId);
-                    System.out.println("프롬프트: " + contextPrompt);
-                    prompt = contextPrompt +
-                            """
-                             위 내용은 그대로 응답의 가장 앞에 작성하고, 아래 내용은 총 4줄 이내로 응답하세요.
-                            """ +
+                    prompt =
                             """
                             식재료명:""" + food +
                             """
@@ -316,15 +310,17 @@ public class GeminiService {
                             - 분석 결과는 사람도 쉽게 이해할 수 있게 작성하세요.
                             - 반려동물 정보를 참고해서 적절한 맞춤형 조언을 해주세요.
                             """;
+                    System.out.println("프롬프트: " + contextPrompt);
+                    if(contextPrompt.isEmpty()){
+                        response = getGeminiResponseWithPet(petId, prompt);
+                        message.setResponse(response);
+                        messageRepository.save(message);
+                        return response;
+                    }
 
                 }else {
                     System.out.println("Qdrant 검색 결과 있음.");
-                    String contextPrompt = messageService.buildContextualPrompt(food, petId);
-                    System.out.println("프롬프트: " + contextPrompt);
-                    prompt = contextPrompt +
-                            """
-                             위 내용은 그대로 응답의 가장 앞에 작성하고, 아래 내용은 총 4줄 이내로 응답하세요.
-                            """ +
+                    prompt =
                             """
                             식재료명:""" + food +
                             """
@@ -345,12 +341,19 @@ public class GeminiService {
                             - 분석 결과는 사람도 쉽게 이해할 수 있게 작성하세요.
                             - 반려동물 정보를 참고해서 적절한 맞춤형 조언을 해주세요.
                             """;
-
+                    System.out.println("프롬프트: " + contextPrompt);
+                    if(contextPrompt.isEmpty()){
+                        response = getGeminiResponseWithPet(petId, prompt);
+                        message.setResponse(response);
+                        messageRepository.save(message);
+                        return response;
+                    }
                 }
                 response = getGeminiResponseWithPet(petId, prompt);
                 message.setResponse(response);
                 messageRepository.save(message);
-                return response;
+                MessageResponseDto messageResponseDto = new MessageResponseDto(response, contextPrompt);
+                return messageResponseDto;
             } else {
                 System.out.println("nutrient 있음.");
                 List<Map<String, Object>> searchResults = qdrantSearchService.searchByKeyword(food);
@@ -371,12 +374,7 @@ public class GeminiService {
                 }
                 if (texts == null || texts.isEmpty()) {
                     System.out.println("Qdrant 검색 결과 없음.");
-                    String contextPrompt = messageService.buildContextualPrompt(food, petId);
-                    System.out.println("프롬프트: " + contextPrompt);
-                    prompt = contextPrompt +
-                            """
-                             위 내용은 그대로 응답의 가장 앞에 작성하고, 아래 내용은 총 4줄 이내로 응답하세요.
-                            """ +
+                    prompt =
                             """
                             식재료명:""" + food +
                             """
@@ -397,16 +395,16 @@ public class GeminiService {
                             - 분석 결과는 사람도 쉽게 이해할 수 있게 작성하세요.
                             - 반려동물 정보를 참고해서 적절한 맞춤형 조언을 해주세요.
                             """;
-                    response = getGeminiResponseWithPet(petId, prompt);
-                    message.setResponse(response);
-                    messageRepository.save(message);
-                    NutrientDto responseDto = new NutrientDto(nutrients, response);
-                    return responseDto;
+                    if(contextPrompt.isEmpty()) {
+                        response = getGeminiResponseWithPet(petId, prompt);
+                        message.setResponse(response);
+                        messageRepository.save(message);
+                        NutrientDto responseDto = new NutrientDto(nutrients, response);
+                        return responseDto;
+                    }
                 }
                 else {
                     System.out.println("Qdrant 검색 결과 있음.");
-                    String contextPrompt = messageService.buildContextualPrompt(food, petId);
-                    System.out.println("프롬프트: " + contextPrompt);
                     if(contextPrompt.isEmpty()){
                         prompt = """
                                 식재료명:""" + food +
@@ -430,16 +428,15 @@ public class GeminiService {
                             - 분석 결과는 사람도 쉽게 이해할 수 있게 작성하세요.
                             - 반려동물 정보를 참고해서 적절한 맞춤형 조언을 해주세요.
                             """;
-                        response = getGeminiResponseWithPet(petId, prompt);
-                        message.setResponse(response);
-                        messageRepository.save(message);
-                        NutrientDto responseDto = new NutrientDto(nutrients, response);
-                        return responseDto;
+                        if(contextPrompt.isEmpty()) {
+                            response = getGeminiResponseWithPet(petId, prompt);
+                            message.setResponse(response);
+                            messageRepository.save(message);
+                            NutrientDto responseDto = new NutrientDto(nutrients, response);
+                            return responseDto;
+                        }
                     }
-                    prompt = contextPrompt +
-                            """
-                             위 내용은 그대로 응답의 가장 앞에 작성하고, 아래 내용은 총 4줄로 응답하세요.
-                            """ +
+                    prompt =
                             """
                             식재료명:""" + food +
                             """
@@ -462,12 +459,12 @@ public class GeminiService {
                             - 분석 결과는 사람도 쉽게 이해할 수 있게 작성하세요.
                             - 반려동물 정보를 참고해서 적절한 맞춤형 조언을 해주세요.
                             """;
-                    response = getGeminiResponseWithPet(petId, prompt);
-                    message.setResponse(response);
-                    messageRepository.save(message);
-                    NutrientDto responseDto = new NutrientDto(nutrients, response);
-                    return responseDto;
                 }
+                response = getGeminiResponseWithPet(petId, prompt);
+                message.setResponse(response);
+                messageRepository.save(message);
+                NutrientIncludePrompt responseDto = new NutrientIncludePrompt(nutrients, response, contextPrompt);
+                return responseDto;
             }
         }
     }
