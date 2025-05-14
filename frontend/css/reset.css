@@ -546,3 +546,16 @@
   border-width: 0 2px 2px 0;
   transform: rotate(45deg);
 }
+
+li {
+  list-style: none;
+}
+
+.mypage #name-list {
+  font-size: 2rem;
+  font-weight: 600;
+  color: #3b3b3b;
+  margin-bottom: 30px;
+  padding-bottom: 0.5rem;
+  margin-left: -30px;
+}
