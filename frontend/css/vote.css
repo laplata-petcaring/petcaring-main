@@ -390,7 +390,7 @@ option {
   border-bottom: 3px solid rgba(0, 0, 0, 0.1);
   text-align: left;
   font-size: 16px;
-  color: #0d0e3f;
+  color: #333333;
 }
 
 .pagination {
@@ -480,5 +480,14 @@ option {
 .place-link:hover {
   color: #005499;
 }
-.nearest-places-list {
+#list-place,
+#paginations {
+  border: 1px solid #858585;
+  padding: 50px;
+  border-radius: 15px;
+  margin-top: 50px;
+}
+
+#paginations {
+  margin-top: 20px;
 }
