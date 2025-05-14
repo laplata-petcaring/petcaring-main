@@ -296,17 +296,16 @@ option {
 .local-item {
   width: 100%;
   max-width: 600px;
-  margin: 20px auto;
-  padding: 20px;
-  background-color: #fff;
   border-radius: 16px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
+.local-item:hover {
+  background-color: #d7eeff;
+}
 .place-title {
   font-size: 1.5rem;
   font-weight: 600;
@@ -378,14 +377,20 @@ option {
 /* 개별 장소 카드 */
 .local-item {
   flex: 1 1 280px;
-  background-color: #fff;
-  padding: 16px;
-  border-radius: 16px;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
   transition: all 0.3s ease;
   display: flex;
   flex-direction: column;
   align-items: center;
+
+  background: white;
+  margin: 20px 0;
+  padding: 15px;
+  border-radius: 0px;
+  border-top: 0px solid rgba(0, 0, 0, 0.1);
+  border-bottom: 3px solid rgba(0, 0, 0, 0.1);
+  text-align: left;
+  font-size: 16px;
+  color: #0d0e3f;
 }
 
 .pagination {
@@ -439,4 +444,41 @@ option {
 }
 .container {
   margin-bottom: 100px;
+}
+#result h2 {
+  margin-bottom: 100px;
+}
+.placeclass {
+  margin-top: 100px;
+  margin-bottom: 50px;
+}
+
+.place-name {
+  font-size: 20px;
+  font-weight: bold;
+  color: #1b1b1b; /* 청록 계열 */
+}
+
+.place-address {
+  font-size: 16px;
+  color: #393939; /* 짙은 남색 */
+  margin: 4px 0;
+}
+
+.place-category {
+  font-size: 15px;
+  color: #7fb6ed; /* 주황 계열 */
+  font-style: italic;
+}
+
+.place-link {
+  font-size: 14px;
+  color: #0077cc;
+  text-decoration: underline;
+}
+
+.place-link:hover {
+  color: #005499;
+}
+.nearest-places-list {
 }
