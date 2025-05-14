@@ -109,7 +109,15 @@ public class GeminiService {
     public Object getGeminiResponseWithSave(Long petId, String keyword) throws IOException {
         Pet pet = petService.getPetById(petId); // petId로 Pet 정보 조회
         String petDisease = (pet != null) ? pet.getDisease() : null; // Pet 정보에서 disease 추출
-
+        int petAge = pet.getAge();
+        String petBreed = pet.getBreed();
+        String petWeight = pet.getWeight();
+        String targetPetType = supplementService.getPetTypeFromBreed(petBreed);
+        boolean isSenior = supplementService.isSeniorPet(targetPetType, petAge, petWeight);
+        String old = null;
+        if(!isSenior){
+            old = "노령";
+        }
         String petInfoPrompt = String.format("이름이 %s인 반려동물은 %s 품종의 %d살, 몸무게는 %s입니다.",
                 pet.getPetName() ,pet.getBreed(), pet.getAge(), pet.getWeight());
         String food = getGeminiResponse(
@@ -153,7 +161,7 @@ public class GeminiService {
 
         String previousResponse = messageService.extractResponse(getUserIdFromPetId(petId));
         List<String> texts2 = null;
-
+        List<String> texts3 = null;
         if ("없습니다".equals(food) && "없습니다".equals(eat) && "없습니다".equals(supplement)) {
             if(petDisease != null) {
                 List<Map<String, Object>> searchResults2 = qdrantSearchService.hybridSearchByKeyword(petDisease);
@@ -164,10 +172,21 @@ public class GeminiService {
                         .filter(Objects::nonNull)
                         .toList();
             }
+            if(old != null){
+                List<Map<String, Object>> searchResults2 = qdrantSearchService.hybridSearchByKeyword(old);
+                texts3 = searchResults2.stream()
+                        .map(result -> (Map<String, Object>) result.get("payload"))
+                        .filter(Objects::nonNull)
+                        .map(payload -> (String) payload.get("text"))
+                        .filter(Objects::nonNull)
+                        .toList();
+            }
             prompt = """ 
                     이전 질문에 대한 응답:""" +previousResponse +
                     """
                             답변을 제공할 때 꼭 참고할 질병 관련 내용:""" + texts2 +
+                    """
+                            꼭 참고할 나이가 많은 반려동물에 대한 내용""" + texts3 +
                     """
                     이번 질문은: """ + keyword + """
                     당신은 반려동물 전문가입니다. 아래는 사용자가 궁금해하는 사항입니다. 답변에 사료 이야기는 절대 하지 마세요.
@@ -208,11 +227,22 @@ public class GeminiService {
                             .filter(Objects::nonNull)
                             .toList();
                 }
+                if(old != null){
+                    List<Map<String, Object>> searchResults2 = qdrantSearchService.hybridSearchByKeyword(old);
+                    texts3 = searchResults2.stream()
+                            .map(result -> (Map<String, Object>) result.get("payload"))
+                            .filter(Objects::nonNull)
+                            .map(payload -> (String) payload.get("text"))
+                            .filter(Objects::nonNull)
+                            .toList();
+                }
                 prompt = "이번 질문은: " + """
                         당신은 반려동물 전문가입니다. 아래는 사용자의 반려동물이 먹지 못하는 식재료입니다. 답변에 사료 이야기는 절대 하지 마세요.
                         식재료명:""" + previousNutrientName +
                         """
                             답변을 제공할 때 꼭 참고할 질병 관련 내용:""" + texts2 +
+                        """
+                            꼭 참고할 나이가 많은 반려동물에 대한 내용""" + texts3 +
                         """
                         답변을 제공할 때 꼭 참고할 반려동물 정보:""" + petInfoPrompt +
                         """
@@ -241,13 +271,25 @@ public class GeminiService {
                             .filter(Objects::nonNull)
                             .toList();
                 }
+                if(old != null){
+                    List<Map<String, Object>> searchResults2 = qdrantSearchService.hybridSearchByKeyword(old);
+                    texts3 = searchResults2.stream()
+                            .map(result -> (Map<String, Object>) result.get("payload"))
+                            .filter(Objects::nonNull)
+                            .map(payload -> (String) payload.get("text"))
+                            .filter(Objects::nonNull)
+                            .toList();
+                }
                 System.out.println("Qdrant 검색 결과 있음.");
                 prompt = "이번 질문은: " + """
                         당신은 반려동물 전문가입니다. 아래는 사용자의 반려동물이 먹지 못하는 식재료입니다. 답변에 사료 이야기는 절대 하지 마세요.
                         식재료명:""" + previousNutrientName + """
                         이전 질문에 대한 응답:""" +previousResponse + """
                         답변을 제공할 때 꼭 참고할 식재료 관련 내용:""" + texts + """
-                        답변을 제공할 때 꼭 참고할 질병 관련 내용:""" + texts2 + """
+                        답변을 제공할 때 꼭 참고할 질병 관련 내용:""" + texts2 +
+                        """
+                            꼭 참고할 나이가 많은 반려동물에 대한 내용""" + texts3 +
+                        """
                         답변을 제공할 때 꼭 참고할 반려동물 정보:""" + petInfoPrompt +
                             """                            
                             분석 기준:
@@ -289,13 +331,23 @@ public class GeminiService {
                             .filter(Objects::nonNull)
                             .toList();
                 }
+                if(old != null){
+                    List<Map<String, Object>> searchResults2 = qdrantSearchService.hybridSearchByKeyword(old);
+                    texts3 = searchResults2.stream()
+                            .map(result -> (Map<String, Object>) result.get("payload"))
+                            .filter(Objects::nonNull)
+                            .map(payload -> (String) payload.get("text"))
+                            .filter(Objects::nonNull)
+                            .toList();
+                }
                 if (texts == null || texts.isEmpty()) {
                     System.out.println("Qdrant 검색 결과 없음.");
                     prompt =
                             """
                             식재료명:""" + food +
                             """
-                            답변을 제공할 때 꼭 참고할 질병 관련 내용:""" + texts2 +
+                            답변을 제공할 때 꼭 참고할 질병 관련 내용:""" + texts2 + """
+                            꼭 참고할 나이가 많은 반려동물에 대한 내용""" + texts3 +
                             """
                             이전 질문에 대한 응답:""" +previousResponse + """    
                             분석 기준:
@@ -326,7 +378,8 @@ public class GeminiService {
                             """
                             답변을 제공할 때 꼭 참고할 내용:""" + texts +
                             """
-                            답변을 제공할 때 꼭 참고할 질병 관련 내용:""" + texts2 +
+                            답변을 제공할 때 꼭 참고할 질병 관련 내용:""" + texts2 + """
+                            꼭 참고할 나이가 많은 반려동물에 대한 내용""" + texts3 +
                             """
                             이전 질문에 대한 응답:""" +previousResponse + """    
                             분석 기준:
@@ -372,6 +425,15 @@ public class GeminiService {
                             .filter(Objects::nonNull)
                             .toList();
                 }
+                if(old != null){
+                    List<Map<String, Object>> searchResults2 = qdrantSearchService.hybridSearchByKeyword(old);
+                    texts3 = searchResults2.stream()
+                            .map(result -> (Map<String, Object>) result.get("payload"))
+                            .filter(Objects::nonNull)
+                            .map(payload -> (String) payload.get("text"))
+                            .filter(Objects::nonNull)
+                            .toList();
+                }
                 if (texts == null || texts.isEmpty()) {
                     System.out.println("Qdrant 검색 결과 없음.");
                     prompt =
@@ -379,6 +441,8 @@ public class GeminiService {
                             식재료명:""" + food +
                             """
                             답변을 제공할 때 꼭 참고할 질병 관련 내용:""" + texts2 +
+                            """
+                            꼭 참고할 나이가 많은 반려동물에 대한 내용""" + texts3 +
                             """
                             영양성분표:
                             """ + nutrients + """
@@ -405,67 +469,47 @@ public class GeminiService {
                 }
                 else {
                     System.out.println("Qdrant 검색 결과 있음.");
-                    if(contextPrompt.isEmpty()){
-                        prompt = """
-                                식재료명:""" + food +
-                                """
-                                답변을 제공할 때 꼭 참고할 내용:""" + texts +
-                                """
-                                답변을 제공할 때 꼭 참고할 질병 관련 내용:""" + texts2 +
-                                """
-                                영양성분표:
-                                """ + nutrients + """
-                            이전 질문에 대한 응답:""" +previousResponse + """    
-                            분석 기준:
-                            1. 사용자의 반려동물의 품종, 나이, 질병, 몸무게를 고려하여 위험하거나 섭취하지 않는 것이 좋을 경우, 해당 식재료명을 **가장 먼저** 언급해주세요.
-                               그리고 적절한 하루 급여량과 급여 시 주의사항을 한문장 이내로 알려주세요.
-                                - 강아지는 잡식성이지만 고양이는 육식성입니다.
-                                - 고양이는 타우린 성분이 꼭 필요하며, 주된 에너지원은 반드시 육식성 단백질과 지방입니다. 탄수화물이 적은 것이 좋습니다.
-                                - 고양이는  비타민 A를 꼭 보충해주어야 합니다.
-                                - 강아지는 나트륨 함량이 낮은 것이 좋습니다.
-                            2. 수의사와 상담하세요 와 같은 문구를 사용하지 않고 꼭 참고할 내용에 들어있는 내용을 반영하여 대답해주세요.
-                            추가 조건:
-                            - 분석 결과는 사람도 쉽게 이해할 수 있게 작성하세요.
-                            - 반려동물 정보를 참고해서 적절한 맞춤형 조언을 해주세요.
-                            """;
-                        if(contextPrompt.isEmpty()) {
-                            response = getGeminiResponseWithPet(petId, prompt);
-                            message.setResponse(response);
-                            messageRepository.save(message);
-                            NutrientDto responseDto = new NutrientDto(nutrients, response);
-                            return responseDto;
-                        }
-                    }
-                    prompt =
-                            """
+
+                    prompt = """
                             식재료명:""" + food +
                             """
                             답변을 제공할 때 꼭 참고할 내용:""" + texts +
                             """
                             답변을 제공할 때 꼭 참고할 질병 관련 내용:""" + texts2 +
                             """
+                            꼭 참고할 나이가 많은 반려동물에 대한 내용""" + texts3 +
+                            """
                             영양성분표:
                             """ + nutrients + """
-                            이전 질문에 대한 응답:""" +previousResponse + """    
-                            분석 기준:
-                            1. 사용자의 반려동물의 품종, 나이, 질병, 몸무게를 고려하여 위험하거나 섭취하지 않는 것이 좋을 경우, 해당 식재료명을 **가장 먼저** 언급해주세요.
-                               그리고 적절한 하루 급여량과 급여 시 주의사항을 한문장 이내로 알려주세요.
-                                - 강아지는 잡식성이지만 고양이는 육식성입니다.
-                                - 고양이는 타우린 성분이 꼭 필요하며, 주된 에너지원은 반드시 육식성 단백질과 지방입니다. 탄수화물이 적은 것이 좋습니다.
-                                - 고양이는  비타민 A를 꼭 보충해주어야 합니다.
-                                - 강아지는 나트륨 함량이 낮은 것이 좋습니다.
-                            2. 수의사와 상담하세요 와 같은 문구를 사용하지 않고 꼭 참고할 내용에 들어있는 내용을 반영하여 대답해주세요.
-                            추가 조건:
-                            - 분석 결과는 사람도 쉽게 이해할 수 있게 작성하세요.
-                            - 반려동물 정보를 참고해서 적절한 맞춤형 조언을 해주세요.
-                            """;
+                        이전 질문에 대한 응답:""" +previousResponse + """    
+                        분석 기준:
+                        1. 사용자의 반려동물의 품종, 나이, 질병, 몸무게를 고려하여 위험하거나 섭취하지 않는 것이 좋을 경우, 해당 식재료명을 **가장 먼저** 언급해주세요.
+                           그리고 적절한 하루 급여량과 급여 시 주의사항을 한문장 이내로 알려주세요.
+                            - 강아지는 잡식성이지만 고양이는 육식성입니다.
+                            - 고양이는 타우린 성분이 꼭 필요하며, 주된 에너지원은 반드시 육식성 단백질과 지방입니다. 탄수화물이 적은 것이 좋습니다.
+                            - 고양이는  비타민 A를 꼭 보충해주어야 합니다.
+                            - 강아지는 나트륨 함량이 낮은 것이 좋습니다.
+                        2. 수의사와 상담하세요 와 같은 문구를 사용하지 않고 꼭 참고할 내용에 들어있는 내용을 반영하여 대답해주세요.
+                        추가 조건:
+                        - 분석 결과는 사람도 쉽게 이해할 수 있게 작성하세요.
+                        - 반려동물 정보를 참고해서 적절한 맞춤형 조언을 해주세요.
+                        """;
+                    if(contextPrompt.isEmpty()){
+                    response = getGeminiResponseWithPet(petId, prompt);
+                    message.setResponse(response);
+                    messageRepository.save(message);
+                    NutrientDto responseDto = new NutrientDto(nutrients, response);
+                    return responseDto;
+
+                    }
+                    response = getGeminiResponseWithPet(petId, prompt);
+                    message.setResponse(response);
+                    messageRepository.save(message);
+                    NutrientIncludePrompt responseDto = new NutrientIncludePrompt(nutrients, response, contextPrompt);
+                    return responseDto;
                 }
-                response = getGeminiResponseWithPet(petId, prompt);
-                message.setResponse(response);
-                messageRepository.save(message);
-                NutrientIncludePrompt responseDto = new NutrientIncludePrompt(nutrients, response, contextPrompt);
-                return responseDto;
             }
+        return null;
         }
     }
 }
