@@ -48,6 +48,7 @@ public class User {
         userEntity.setUserTel(userDTO.getPhone());
         userEntity.setUserId(userDTO.getUserid());
         userEntity.setUserName(userDTO.getName());
+        userEntity.setNickName(userDTO.getNickname());
         return userEntity;
     }
 
@@ -59,6 +60,7 @@ public class User {
         userEntity.setUserTel(userDTO.getPhone());
         userEntity.setUserId(userDTO.getUserid());
         userEntity.setUserName(userDTO.getName());
+        userEntity.setNickName(userDTO.getNickname());
         return userEntity;
     }
 }

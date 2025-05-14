@@ -139,7 +139,7 @@ jobs:
             echo "Building project..."
             ./gradlew clean build
             ls -l build/libs
-            echo "tcp 8080..."
-            sudo fuser -k -n tcp 8080 || echo "Port 8080 not in use"
-            echo "Running the application..."
+            echo "tcp 80..."
+            sudo fuser -k -n tcp 80 || echo "Port 80 not in use"
+            echo "Running the application on port 80..."
             nohup java -jar build/libs/*SNAPSHOT.jar > ./output.log 2>&1 &

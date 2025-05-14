@@ -40,7 +40,8 @@ public class LocalExcelService {
                 local.setUrl(getCellValueAsString(row.getCell(3)));
                 local.setLocalName(getCellValueAsString(row.getCell(4)));
                 local.setNumber(getCellValueAsInt(row.getCell(5)));
-
+                local.setLatitude(getCellValueAsFloat(row.getCell(6)));
+                local.setLongitude(getCellValueAsFloat(row.getCell(7)));
                 locals.add(local);
             }
         }
@@ -79,6 +80,19 @@ public class LocalExcelService {
             };
         } catch (NumberFormatException e) {
             return 0;
+        }
+    }
+
+    private float getCellValueAsFloat(Cell cell) {
+        if (cell == null) return 0.0f;
+        try {
+            return switch (cell.getCellType()) {
+                case NUMERIC -> (float) cell.getNumericCellValue();
+                case STRING -> Float.parseFloat(cell.getStringCellValue().trim());
+                default -> 0.0f;
+            };
+        } catch (NumberFormatException e) {
+            return 0.0f;
         }
     }
 

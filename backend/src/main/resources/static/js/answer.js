@@ -132,7 +132,7 @@ document.addEventListener("DOMContentLoaded", () => {
                             window.location.href = "/users/login"; // 로그인 페이지로 이동
                         } else {
                             const roles = data.roles || [];
-                            if (roles.includes("ADMIN")) {
+                            if (roles.includes("ADMIN") || roles.includes("USER")) {
                                 const postId = urlParams.get("id"); // 현재 페이지의 id 값 가져오기
                                 if (postId) {
                                     window.location.href = `writingAnswer.html?id=${postId}`; // 답변 작성 페이지로 이동

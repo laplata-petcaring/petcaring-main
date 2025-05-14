@@ -29,5 +29,9 @@ public class Local {
     private String localName;
     @Column(name = "number")
     private Integer number;
+    @Column(name = "latitude")
+    private float latitude;
+    @Column(name = "longitude")
+    private float longitude;
 }
 
