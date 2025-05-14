@@ -101,8 +101,14 @@ document.addEventListener("DOMContentLoaded", () => {
           );
         }
       } else if (data.response) {
+        //데이터에 리스폰스 있는 경우
         console.log(data);
         appendMessage(data.response, "bot-message", true); // ← isHTML true로 설정!
+      } else if (data.prompt) {
+        //데이터에 프롬프트 있는 경우
+        console.log(data);
+        appendMessage(data.response, "bot-message", true); // ← isHTML true로 설정!
+        appendMessage(data.prompt, "bot-message", true); // ← isHTML true로 설정!
       } else if (data.geminiResponse) {
         // geminiResponse 응답 처리
         let responseText =
@@ -137,6 +143,7 @@ document.addEventListener("DOMContentLoaded", () => {
           }
         );
       } else if (data.supplements) {
+        //데이터에 서플리먼츠 있을 경우우
         console.log(data.supplements);
 
         // 선언 먼저
@@ -159,6 +166,7 @@ document.addEventListener("DOMContentLoaded", () => {
           `;
             }
           } else {
+            //그 이외의 모든 경우우
             for (let i = 0; i < data.supplements.length; i++) {
               const supplements = data.supplements[i];
               supplementsInfo += `
@@ -177,6 +185,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         simulateTypingEffect(supplementsInfo, "bot-message", true);
       } else {
+        //오류인경우우
         console.error("잘못된 응답 데이터 형식입니다.");
         appendMessage("서버에서 잘못된 응답을 받았습니다.", "bot-message");
       }
