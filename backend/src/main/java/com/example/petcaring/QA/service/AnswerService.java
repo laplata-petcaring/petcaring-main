@@ -49,10 +49,11 @@ public class AnswerService {
         // 사용자 정보 가져오기
         CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();
         String userId = userDetails.getUsername();
-
+        String nickname = userDetails.getNickname();
         // 답변 생성 및 저장
         Answer answer = new Answer(requestDto);
         answer.setUserId(userId);  // User 객체를 할당
+        answer.setNickname(nickname);
         System.out.println("현재 로그인한 사용자: " + answer.getUserId());
         answerRepository.save(answer);
 

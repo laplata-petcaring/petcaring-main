@@ -38,6 +38,9 @@ public class Question extends TimeEntity{
     @Column(name = "name")
     private String name;
 
+    @Column(name = "nickname")
+    private String nickname;
+
     //CascadeType.REMOVE : 질문이 삭제되면 답변도 같이 삭제됨.
     //실제 db 테이블에 칼럼이 생성되지 않음. (db는 리스트나 배열을 만들 수 없음)
     @OneToMany(mappedBy = "question", cascade = CascadeType.REMOVE, fetch = FetchType.EAGER, orphanRemoval = true)

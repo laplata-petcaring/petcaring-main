@@ -17,6 +17,7 @@ public class QuestionResponseDto {
     private String content;
 
     private String name;
+    private String nickname;
     private LocalDateTime date;
     private LocalDateTime modifiedAt;
 
@@ -28,6 +29,7 @@ public class QuestionResponseDto {
         this.title = entity.getTitle();
         this.content=entity.getContent();
         this.name = entity.getName();
+        this.nickname = entity.getNickname();
         this.date=entity.getDate();
         this.modifiedAt=entity.getModifiedAt();
 

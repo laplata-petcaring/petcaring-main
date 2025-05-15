@@ -118,7 +118,12 @@ document.addEventListener("DOMContentLoaded", () => {
             } else if (data.response) {
                 console.log(data);
                 appendMessage(data.response, "bot-message", true); // ← isHTML true로 설정!
-            } else if (data.geminiResponse) {
+            } else if (data.prompt) {
+                //데이터에 프롬프트 있는 경우
+                console.log(data);
+                appendMessage(data.prompt, "bot-message", true); // ← isHTML true로 설정!
+                appendMessage(data.geminiResponse, "bot-message", true); // ← isHTML true로 설정!
+            }else if (data.geminiResponse) {
                 // geminiResponse 응답 처리
                 let responseText =
                     data.geminiResponse || "로그인을 진행한 후 반려동물 정보를 등록해주세요.";
@@ -126,9 +131,9 @@ document.addEventListener("DOMContentLoaded", () => {
             // nutrients 데이터 추가
             let nutrientsButtonsHTML = "";
             if (Array.isArray(data.nutrients) && data.nutrients.length > 0) {
-                responseText += "<br><br>🐱궁금한 영양 성분 정보를 클릭하세요.🐶";
+                responseText += "<br>🐱궁금한 영양 성분 정보를 클릭하세요.🐶";
                 data.nutrients.forEach((nutrient) => {
-                    nutrientsButtonsHTML += `<br><button class="nutrients-btn" data-name="${nutrient.name}">${nutrient.name}</button>`;
+                    nutrientsButtonsHTML += `<button class="nutrients-btn" data-name="${nutrient.name}">${nutrient.name}</button>`;
                 });
             }
 
@@ -144,32 +149,29 @@ document.addEventListener("DOMContentLoaded", () => {
                     nutrientButtons.forEach((button) => {
                         button.addEventListener("click", async () => {
                             const nutrientName = button.getAttribute("data-name");
-                            fetchNutrientInfo(nutrientName);
+                            await fetchNutrientInfo(nutrientName);
                         });
                     });
 
                     chatBox.scrollTop = chatBox.scrollHeight;
                 }
             );
-        } else if (data.response) {
-                console.log(data);
-                appendMessage(data.response, "bot-message", true); // ← isHTML true로 설정!
-            } else if (data.supplements) {
-                console.log(data.supplements);
+        } else if (data.supplements) {
+            console.log(data.supplements);
 
-                // 선언 먼저
-                let supplementsInfo = "";
+            // 선언 먼저
+            let supplementsInfo = "";
 
-                supplementsInfo += "영양제 정보를 추천해드릴게요 :) <br>";
+            supplementsInfo += "영양제 정보를 추천해드릴게요 :) <br>";
 
-                if (Array.isArray(data.supplements) && data.supplements.length > 0) {
-                    const firstDisease = data.supplements[0].disease; // 첫 번째 disease
+            if (Array.isArray(data.supplements) && data.supplements.length > 0) {
+                const firstDisease = data.supplements[0].disease; // 첫 번째 disease
 
-                    if (firstDisease === "없음") {
-                        //질병이 없음인 경우.
-                        for (let i = 0; i < data.supplements.length; i++) {
-                            const supplements = data.supplements[i];
-                            supplementsInfo += `
+                if (firstDisease === "없음") {
+                    //질병이 없음인 경우.
+                    for (let i = 0; i < data.supplements.length; i++) {
+                        const supplements = data.supplements[i];
+                        supplementsInfo += `
             <br> <a href="${supplements.url}" target="_blank">
             <button class="nutrients-btn">${supplements.name}</button></a>
             <br>이 영양제는 건강에 관심이 많은 ${supplements.pet_type}가 먹으면 좋아요!
@@ -323,7 +325,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-
     function appendMessage(text, className, isHTML = false) {
         const message = document.createElement("div");
         message.className = `message ${className}`;
@@ -375,7 +376,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 chatBox.scrollTop = chatBox.scrollHeight;
                 setTimeout(type, typingSpeed);
             } else {
-                // 타이핑이 끝난 후 버튼을 동일한 박스에 추가
                 if (nutrientsButtonsHTML) {
                     message.innerHTML += nutrientsButtonsHTML;
                 }

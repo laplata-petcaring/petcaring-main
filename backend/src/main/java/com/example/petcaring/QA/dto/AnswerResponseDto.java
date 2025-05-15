@@ -12,6 +12,7 @@ public class AnswerResponseDto {
     private Integer answerKey;
     private String content;
     private String userId;
+    private String nickname;
     private Integer question;
     private LocalDateTime date;
 
@@ -19,6 +20,7 @@ public class AnswerResponseDto {
         this.answerKey = answer.getAnswerKey();
         this.content = answer.getContent();
         this.userId = answer.getUserId();
+        this.nickname = answer.getNickname();
         this.date = answer.getDate();
         this.question = answer.getQuestion();
     }

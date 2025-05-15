@@ -68,10 +68,12 @@ public class QuestionService {
         // 사용자 정보 가져오기
         CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();
         String userId = userDetails.getUsername();
+        String nickname = userDetails.getNickname();
 
         // 질문 객체 생성 및 저장
         Question question = new Question(requestsDto);
         question.setName(userId);
+        question.setNickname(nickname);
         questionRepository.save(question);
 
         return new QuestionResponseDto(question);
