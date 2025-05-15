@@ -331,7 +331,19 @@
     <p><strong>${data.desc}</strong></p>
     <p><strong>Tip:</strong>${data.info}</p>
     
-    <label for="regionSelect">지역 선택: </label>
+    
+    
+    <div id="list-place">
+          <h2 class="placeclass">현재 위치와 가까운 장소를 추천해드릴게요</h2>
+          <div id="nearest-places-list">
+          </div> <!-- 여기에 JS로 출력 -->
+    </div>
+    
+
+
+    <div id="paginations">
+
+    <label for="regionSelect"><strong>지역 선택  </strong></label>
     <select id="regionSelect">
       <option value="0">전체</option>
       <option value="1">경기도</option>
@@ -360,6 +372,79 @@
   
     <div id="pageNumbers"></div>
   `;
+
+        if (navigator.geolocation) {
+          if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+              function (position) {
+                const latitude = position.coords.latitude;
+                const longitude = position.coords.longitude;
+
+                console.log(
+                  "📍 위치 정보 받아옴 >> 위도:",
+                  latitude,
+                  "경도:",
+                  longitude
+                );
+
+                // 백엔드 API 요청
+                fetch(
+                  "https://6519e736-f2e5-4aef-a096-c0dc2ee95436.mock.pstmn.io/api/nearest-places",
+                  {
+                    method: "POST",
+                    headers: {
+                      "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({ latitude, longitude }),
+                  }
+                )
+                  .then((response) => {
+                    if (!response.ok) {
+                      throw new Error("서버 응답 오류");
+                    }
+                    return response.json(); // ✅ JSON 파싱
+                  })
+                  .then((data) => {
+                    // ✅ 여기서 data는 장소 배열이야!
+                    console.log("✅ 백엔드에서 받은 장소 데이터:", data);
+
+                    const container = document.getElementById(
+                      "nearest-places-list"
+                    );
+                    container.innerHTML = "";
+
+                    data.forEach((place) => {
+                      const placeElement = document.createElement("div");
+                      placeElement.classList.add("place-item");
+
+                      placeElement.innerHTML = `
+                        <div class="place-item">
+                              <h3 class="place-name">${place.name}</h3>
+                              <p class="place-address">📍 ${place.address}</p>
+                              <p class="place-category">🏷️ ${place.category}</p>
+                              <a class="place-link" href="${place.url}" target="_blank">🔗 상세 보기</a>
+                              
+                        </div>
+
+                      `;
+
+                      container.appendChild(placeElement);
+                    });
+                  })
+                  .catch((error) => {
+                    console.error("❌ fetch 중 오류 발생:", error);
+                  });
+              },
+              function (error) {
+                console.error("❌ 위치 정보를 가져오지 못했습니다:", error);
+              }
+            );
+          } else {
+            console.error("❌ 이 브라우저는 Geolocation을 지원하지 않습니다.");
+          }
+        } else {
+          console.error("이 브라우저는 위치 정보를 지원하지 않습니다.");
+        }
 
         const regionSelect = document.getElementById("regionSelect");
 

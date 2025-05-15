@@ -56,6 +56,9 @@ document.addEventListener("DOMContentLoaded", function () {
   function fetchData() {
     Promise.all([
       fetch(
+        "https://23a14b5a-ec65-4d38-ba5e-63d426d1e563.mock.pstmn.io/api/mypage"
+      ).then((response) => response.json()), // 실제 API 엔드포인트 사용
+      fetch(
         "https://23a14b5a-ec65-4d38-ba5e-63d426d1e563.mock.pstmn.io/api/questions/my"
       ).then((response) => response.json()), // 실제 API 엔드포인트 사용
       fetch(
@@ -65,12 +68,25 @@ document.addEventListener("DOMContentLoaded", function () {
         "https://12bd2556-816f-4d01-b9dc-2eb337f4d255.mock.pstmn.io/api/pet"
       ).then((response) => response.json()), // 실제 API 엔드포인트 사용
     ])
-      .then(([questionsData, answersData, petData]) => {
+      .then(([nameData, questionsData, answersData, petData]) => {
+        rendernickname(nameData);
         renderQuestions(questionsData.question);
         renderAnswers(answersData);
         renderPet(petData);
       })
       .catch((error) => console.error("Error fetching data:", error));
+  }
+
+  //닉네임 목록 렌더링
+  function rendernickname(user) {
+    console.log(user);
+
+    const nameList = document.getElementById("name-list");
+    nameList.innerHTML = "";
+
+    const li = document.createElement("li");
+    li.innerHTML = `${user.nickname}`;
+    nameList.appendChild(li);
   }
 
   // 질문 목록 렌더링
@@ -192,6 +208,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 headers: {
                   "Content-Type": "application/json",
                 },
+
                 body: JSON.stringify({
                   represent: representValue,
                 }),
