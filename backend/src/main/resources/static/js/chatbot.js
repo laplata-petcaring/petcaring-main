@@ -120,9 +120,45 @@ document.addEventListener("DOMContentLoaded", () => {
                 appendMessage(data.response, "bot-message", true); // ← isHTML true로 설정!
             } else if (data.prompt) {
                 //데이터에 프롬프트 있는 경우
-                console.log(data);
-                appendMessage(data.prompt, "bot-message", true); // ← isHTML true로 설정!
-                appendMessage(data.geminiResponse, "bot-message", true); // ← isHTML true로 설정!
+                //console.log(data);
+                if(data.nutrients){
+                    appendMessage(data.prompt, "bot-message", true); // ← isHTML true로 설정!
+                    let responseText =
+                        data.geminiResponse || "로그인을 진행한 후 반려동물 정보를 등록해주세요.";
+
+                    // nutrients 데이터 추가
+                    let nutrientsButtonsHTML = "";
+                    if (Array.isArray(data.nutrients) && data.nutrients.length > 0) {
+                        responseText += "<br>🐱궁금한 영양 성분 정보를 클릭하세요.🐶";
+                        data.nutrients.forEach((nutrient) => {
+                            nutrientsButtonsHTML += `<button class="nutrients-btn" data-name="${nutrient.name}">${nutrient.name}</button>`;
+                        });
+                    }
+
+                    // 텍스트 타이핑 → 끝나면 버튼 추가
+                    simulateTypingEffect(
+                        responseText,
+                        "bot-message",
+                        true,
+                        nutrientsButtonsHTML,
+                        () => {
+                            // nutrients 버튼 클릭 이벤트 추가
+                            const nutrientButtons = document.querySelectorAll(".nutrients-btn");
+                            nutrientButtons.forEach((button) => {
+                                button.addEventListener("click", async () => {
+                                    const nutrientName = button.getAttribute("data-name");
+                                    await fetchNutrientInfo(nutrientName);
+                                });
+                            });
+
+                            chatBox.scrollTop = chatBox.scrollHeight;
+                        }
+                    );
+                }else{
+                    appendMessage(data.prompt, "bot-message", true); // ← isHTML true로 설정!
+                    appendMessage(data.geminiResponse, "bot-message", true); // ← isHTML true로 설정!
+                }
+
             }else if (data.geminiResponse) {
                 // geminiResponse 응답 처리
                 let responseText =
