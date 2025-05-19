@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>pet caring</title>
+    <!-- 파비콘 추가 -->
+    <link
+      rel="icon"
+      type="image/png"
+      href="/backend/src/main/resources/static/img/favicon.png"
+    />
+
+    <link href="/frontend/css/reset.css" rel="stylesheet" />
+    <link href="/frontend/css/header.css" rel="stylesheet" />
+    <link href="/frontend/css/main.css" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700&display=swap");
+    body {
+     font-family: "Noto Sans KR", sans-serif;
+      margin: 0;
+      color: #222;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .hidden {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .feature.hidden {
+      transition-delay: 0.1s;
+    }
+    .why-item.hidden {
+      transition-delay: 0.2s;
+    }
+    blockquote.hidden {
+      transition-delay: 0.3s;
+    }
+        .hero {
+      background: linear-gradient(90deg, #e3f0ff 0%, #f7f9fb 100%);
+      padding: 90px 0 90px 0;
+      text-align: left;
+    }
+    .hero h2 {
+      font-size: 2.6rem;
+      margin-bottom: 22px;
+      font-weight: 700;
+    }
+    .hero .highlight {
+      color: #3c7be4;
+      padding: 0;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 32px;
+    }
+    .cta-btn {
+      display: inline-block;
+      background: #0d0e3f;
+      color: #fff;
+      padding: 18px 46px;
+      border-radius: 38px;
+      font-size: 1.2rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s;
+      box-shadow: 0 2px 12px rgba(60, 123, 228, 0.08);
+    }
+
+    .about {
+      background: #fff;
+      padding: 70px 0;
+    }
+    .about-flex {
+      display: flex;
+      align-items: flex-start;
+      gap: 50px;
+    }
+    .about-text {
+      flex: 1.5;
+    }
+    .about-img {
+      flex: 1;
+      text-align: right;
+    }
+    .about-img img {
+      max-width: 440px;
+      border-radius: 5px;
+      background-color: #f7f9fb;
+    }
+    .about-list {
+      margin-top: 24px;
+      padding-left: 0;
+      list-style: none;
+    }
+    .about-list li {
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+      color: #3c7be4;
+    }
+    .features {
+      background: #f7f9fb;
+      padding: 200px 0;
+    }
+    .features h3 {
+      text-align: center;
+      font-size: 2.3rem;
+      color: #3c7be4;
+      margin-bottom: 80px;
+    }
+    .feature-list {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+    .feature {
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 2px 8px rgba(60, 123, 228, 0.07);
+      flex: 1 1 200px;
+      min-width: 210px;
+      padding: 36px 22px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .feature img {
+      width: 54px;
+      height: 54px;
+      margin-bottom: 16px;
+    }
+    .feature h4 {
+      color: #0d0e3f;
+      margin-bottom: 12px;
+      font-size: 1.15rem;
+    }
+    .why {
+      background: #ffffff;
+      padding: 250px 0;
+    }
+    .why h3 {
+      text-align: center;
+      color: #3c7be4;
+      font-size: 2.0rem;
+      margin-bottom: 36px;
+    }
+    .why-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 26px;
+      justify-content: space-between;
+    }
+    .why-item {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 1px 2px 8px rgba(60, 123, 228, 0.07);
+      flex: 1 1 220px;
+      min-width: 220px;
+      padding: 30px 20px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .why-item h4 {
+      color: #0d0e3f;
+      margin-bottom: 10px;
+      font-size: 1.08rem;
+    }
+    .demo {
+      background: #fff;
+      padding: 70px 0;
+    }
+    .demo-flex {
+      display: flex;
+      gap: 50px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+    .demo-chat {
+      flex: 2;
+      background: #F7F7F7;
+      border-radius: 18px;
+      padding: 36px 24px;
+      min-width: 250px;
+      box-shadow: 0 2px 8px rgba(60, 123, 228, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .chat-bubble {
+      max-width: 80%;
+      padding: 13px 20px;
+      border-radius: 20px;
+      font-size: 1.07rem;
+      margin-bottom: 6px;
+      line-height: 1.5;
+    }
+    .chat-bubble.user {
+      align-self: flex-end;
+      background: #0d0e3f;
+      color: #ffffff;
+      border-bottom-right-radius: 4px;
+      border: 1px solid #c7e0ff;
+    }
+    .chat-bubble.ai {
+      align-self: flex-start;
+      background: #ffffff;
+      color: #141414;
+      border-bottom-left-radius: 4px;
+    }
+    .demo-img {
+      flex: 1;
+      text-align: center;
+    }
+    .demo-img img {
+      max-width: 180px;
+      border-radius: 20px;
+      margin-top: 20px;
+    }
+    .testimonials {
+      background: #e3f0ff;
+      padding: 60px 0;
+      text-align: center;
+    }
+    .testimonials h3 {
+      color: #3c7be4;
+      margin-bottom: 32px;
+    }
+    .testimonials blockquote {
+      margin: 0 auto 28px auto;
+      padding: 26px 38px;
+      background: #fff;
+      border-left: 6px solid #3c7be4;
+      border-radius: 10px;
+      font-style: italic;
+      max-width: 650px;
+    }
+    .testimonials cite {
+      display: block;
+      margin-top: 8px;
+      color: #888;
+      font-size: 0.97rem;
+    }
+    .faq {
+      background: #fff;
+      padding: 70px 0;
+    }
+    .faq h3 {
+      color: #3c7be4;
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 1.6em;
+    }
+    .faq-list {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .faq-item {
+      background: #f7f9fb;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      padding: 20px 24px;
+      box-shadow: 0 1px 4px rgba(60, 123, 228, 0.06);
+    }
+    .faq-item h4 {
+      margin: 0 0 8px 0;
+      color: #0d0e3f;
+      font-size: 1.08rem;
+    }
+    .contact {
+      background: #e3f0ff;
+      padding: 70px 0;
+    }
+    .contact h3 {
+      color: #3c7be4;
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    form {
+      max-width: 420px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    form input,
+    form textarea {
+      padding: 14px;
+      border: 1px solid #bcd2ef;
+      border-radius: 9px;
+      font-size: 1rem;
+      resize: none;
+    }
+    form button {
+      background: #3c7be4;
+      color: #fff;
+      border: none;
+      padding: 16px;
+      border-radius: 9px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    footer {
+      background:  #f7f7f7;
+      border-top: none;
+      padding-top: 70px;
+      padding-bottom: 50px;
+      color: #222;
+    }
+
+
+    .footer-copy {
+      margin-left: 30px;
+      color: #787878;
+      font-size: 0.67rem;
+     
+    }
+
+    @media (max-width: 1000px) {
+      .about-flex,
+      .feature-list,
+      .why-list,
+      .demo-flex,
+      .footer-container {
+        flex-direction: column;
+        gap: 24px;
+        align-items: stretch;
+        text-align: left;
+      }
+      .about-img,
+      .demo-img {
+        text-align: center;
+      }
+      
+      .feature,
+      .why-item {
+        min-width: 0;
+      }
+      .footer-container {
+        align-items: flex-start;
+        text-align: left;
+      }
+      .footer-brand {
+        margin-bottom: 10px;
+      }
+      .footer-nav {
+        gap: 16px;
+      }
+      .footer-social {
+        margin-top: 8px;
+      }
+    }
+    .cta-btn img{
+        width:16px;
+        height: 16px;
+       overflow: hidden;
+        padding-right: 10px;
+        
+    }
+   .hero {
+  background: #ffffff;
+  padding: 180px 0 160px 0;
+}
+
+.hero-flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+}
+
+.hero-content {
+  flex: 1.2;
+  min-width: 280px;
+}
+
+.hero-content h2 {
+  font-size: 2.6rem;
+  margin-bottom: 32px;
+  font-weight: 700;
+}
+
+
+.hero-content .cta-btn img {
+  width: 28px;
+  height: 28px;
+  margin-right: 10px;
+  vertical-align: middle;
+}
+
+.about-img {
+  flex: 1;
+  text-align: right;
+}
+@media (max-width: 700px) {
+  .about-img img {
+    display: none;
+  }
+}
+
+.infrom h3{
+font-size: 2.3EM;
+margin-top: 30px;
+}
+.img-chat img{
+  width: 650px;
+  align-items: center;
+}
+.img-chat{
+  background-color: #ffffff;
+}
+.demo-flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.demo-img, .img-chat {
+  flex: 1;
+}
+
+
+
+.infrom p {
+  font-size: 1.1rem;
+  color: #333;
+}
+
+.mockup-img {
+  max-width: 100%;
+  border-radius: 18px;
+  box-shadow: 0 2px 8px rgba(60,123,228,0.10);
+  display: block;
+  margin: 0 auto;
+}
+
+/* 미디어 쿼리: 모바일에서는 이미지가 먼저, 글씨가 나중에 나오게 */
+@media (max-width: 800px) {
+  .demo-flex {
+    flex-direction: column;
+    gap: 24px;
+  }
+  /* 순서 바꾸기: 이미지 먼저, 텍스트 나중 */
+  .demo-img {
+    order: 2;
+    text-align: center;
+  }
+  .img-chat {
+    order: 1;
+    text-align: center;
+  }
+  .infrom h3, .infrom p {
+    text-align: center;
+  }
+}
+.dongle .feature{
+border-radius: 403px;
+box-shadow: none;
+}
+
+#vote .demo-chat , #comm .demo-chat{
+  background-color: #ffffff;
+  box-shadow: none;
+}
+
+
+  </style>
+  <div class="menu">
+  <div class="click">
+    <div class="logo">
+      <a href="/frontend/html/main/main.html">
+        <img src="/backend/src/main/resources/static/img/logo.png" />
+      </a>
+    </div>
+
+    <!-- 햄버거 아이콘 -->
+    <div class="hamburger" onclick="toggleMenu()">&#9776;</div>
+
+    <!-- 메뉴 항목 -->
+    <ul class="menus">
+      <li><a href="/frontend/html/chat/chatbot.html">AI 뭉치</a></li>
+      <li><a href="/frontend/html/vote/vote.html">펫트래블</a></li>
+      <li><a href="/frontend/html/QA/question.html">커뮤니티</a></li>
+      <li><a href="/frontend/html/mypage/mypage.html">마이페이지</a></li>
+    </ul>
+      
+    </ul>
+  </div>
+</div>
+</div>
+  <body>
+<section class="hero">
+  <div class="container hero-flex">
+    <div class="hero-content">
+      <h2 class="hidden">
+        믿고 질문하는,<br>
+        <span class="highlight">반려동물 정보 플랫폼 펫케어링</span>
+      </h2>
+      <a href="#contact" class="cta-btn hidden">
+        <img src="/backend/src/main/resources/static/img/chatbot.png" style="vertical-align:middle; width:26px; margin-right:8px;">
+        뭉치 AI 시작
+      </a>
+      
+    </div>
+    <div class="about-img">
+      <img
+        src="/backend/src/main/resources/static/img/chaboteg.png"
+        alt="AI 챗봇 일러스트"
+        class="hidden"
+      />
+    </div>
+  </div>
+</section>
+
+    <!-- 주요 기능 -->
+    <section id="features" class="features">
+      <div class="container">
+        <h3 class="hidden">불편하지는 않으셨나요?</h3>
+        <div class="feature-list">
+          <div class="feature hidden">
+            <img
+              src="/backend/src/main/resources/static/img/people1.png"
+              alt="챗봇 아이콘"
+            />
+            <h4>30대 직장인</h4>
+            <p>강아지 간식으로 감자를<br> 줘도 되는지 모르겠어요</p>
+          </div>
+          <div class="feature hidden">
+            <img
+              src="/backend/src/main/resources/static/img/people2.png"
+              alt="척도 아이콘"
+            />
+            <h4>40대 주부</h4>
+            <p>
+              chat GPT 프롬프트를 <br>매번 입력하기 번거로워요.
+            </p>
+          </div>
+          <div class="feature hidden">
+            <img
+              src="/backend/src/main/resources/static/img/people3.png"
+              alt="맞춤 추천 아이콘"
+            />
+            <h4>20대 대학생</h4>
+            <p>
+              고양이 일반식 <br>어떤 걸 줄지 어려워요
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 서비스 강점 기능 -->
+     <div class="dongle">
+      <section id="dongle" class="features">
+      <div class="container">
+        <h3 class="hidden">왜 펫케어링 AI일까요?</h3>
+        <div class="feature-list">
+          <div class="feature hidden">
+            ❶
+            <h4>논문 전처리 후 임베딩 진행 </h4>
+          </div>
+          <div class="feature hidden">
+            ❷
+            <h4>벡터 db에 저장 후 <br>저장된 벡터들을 검색</h4>
+            
+          </div>
+          <div class="feature hidden">
+            ❸
+            <h4>검색 결과를 LLM 프롬프팅에 <br>반영해 전문적인 답변 유도</h4>
+            
+          </div>
+        </div>
+      </div>
+    </section>
+     </div>
+    
+
+
+   
+    <!-- 챗봇 데모 -->
+    <section id="demo" class="demo">
+      <div class="container">
+        <div class="demo-flex">
+          <div class="demo-chat hidden">
+            <div class="chat-bubble user">감자를 먹여도 될까요?</div>
+            <div class="chat-bubble ai">
+              펠은 5세 비만으로 칼로리가 가득한 감자는 적당량을 섭취해야합니다.
+            </div>
+            <div class="chat-bubble user">
+              그럼 뭘 먹여야해요?
+            </div>
+            <div class="chat-bubble ai">
+              칼로리가 적게 들어있는 건강한 콩을 먹여보세요!
+            </div>
+          </div>
+          <div class="demo-img hidden">
+            <div class="infrom">
+              <h3>개인화 된 RAG AI</h3>
+              <p>전처리한 데이터베이스와 
+                  프롬프트엔지니어링을 바탕으로
+                  
+                  반려동물 생식 정보를 알려드려요.</p>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+    </section>
+
+         <!-- 커뮤 데모 -->
+    <section id="comm" class="demo">
+      <div class="container">
+        <div class="demo-flex">
+          <div class="demo-img hidden">
+            <div class="infrom">
+              <h3>커뮤니티</h3>
+              <p>여행갈 때 혹은 반려동물을 키우면서 드는 고민이나 어려웠던 반려동물 상식을 질문해보세요</p>
+            </div>
+            
+          </div>
+          <div class="demo-chat hidden">
+            <img src="/backend/src/main/resources/static/img/qanda-0.png" alt="챗봇대화예시 Mockup" class="mockup-img">
+            
+          </div>
+          
+        </div>
+      </div>
+    </section>
+    <!-- 커뮤 데모 -->
+    <section id="vote" class="demo">
+      <div class="container">
+        <div class="demo-flex">
+          <div class="demo-chat hidden">
+            <img src="/backend/src/main/resources/static/img/vote.png" alt="챗봇대화예시 Mockup" class="mockup-img">
+            
+          </div>
+          <div class="demo-img hidden">
+            
+            <div class="infrom">
+              <h3>장소 추천</h3>
+              <p>매크로를 통한 순위 조작과 광고 없이 사용자에 따른 장소를 추천해드려요</p>
+            </div>
+            
+          </div>
+          
+          
+        </div>
+      </div>
+    </section>
+    
+    <!-- 추천사/후기 
+    <section id="testimonials" class="testimonials">
+      <div class="container">
+        <h3 class="hidden">추천의 말</h3>
+        <blockquote class="hidden">
+          <p>
+            교육과 상담 분야에서의 인공지능 활용에 있어 매우 바람직한 방향이며,
+            다양한 분야에 확장이 가능해 보입니다.
+          </p>
+          <cite>– 토마스 프레이 | 미래학자</cite>
+        </blockquote>
+        <blockquote class="hidden">
+          <p>기존 방식의 한계를 넘어 시장에 혁신을 가져올 것으로 기대됩니다.</p>
+          <cite>– 황준철 | 차의과학대학교 임상상담심리학 교수</cite>
+        </blockquote>
+        <blockquote class="hidden">
+          <p>
+            학생들이 스스로 고민을 관리하는 힘을 기를 수 있는 멋진 서비스입니다.
+          </p>
+          <cite>– 이은지 | 현직 중학교 교사</cite>
+        </blockquote>
+      </div>
+    </section> -->
+    <!-- FAQ -->
+    <section id="faq" class="faq">
+      <div class="container">
+        <h3 class="hidden">자주 묻는 질문</h3>
+        <div class="faq-list">
+          <div class="faq-item hidden">
+            <h4>Q. 질문은 보안이 유지되나요?</h4>
+            <p>
+              네, 모든 상담 내용은 안전하게 암호화되어 저장되며, 외부에 공개되지
+              않습니다.
+            </p>
+          </div>
+          <div class="faq-item hidden">
+            <h4>Q. AI 챗봇이 실제 사람처럼 상담해주나요?</h4>
+            <p>
+              뭉치는 실제 상담 전문가의 대화 데이터를 학습하여, 공감과 조언을
+              제공합니다.
+            </p>
+          </div>
+          <div class="faq-item hidden">
+            <h4>Q. 서비스 이용에 비용이 드나요?</h4>
+            <p>
+              모든 서비스는 무료로 제공됩니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- 푸터 -->
+    <footer>
+   
+      <div class="footer-copy hidden">&copy; La plata
+서울시 동작구 상도로 369(상도동, 숭실대학교) <br>
+Copyright by La plata. All Rights Reserved.</div>
+    </footer>
+    <script>
+      // 로딩 화면 제어
+      window.addEventListener("load", () => {
+        const overlay = document.getElementById("loading-overlay");
+        overlay.style.opacity = "0";
+        setTimeout(() => (overlay.style.display = "none"), 600);
+      });
+      // Intersection Observer 애니메이션
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("show");
+            } else if (entry.intersectionRatio < 0.3) {
+              entry.target.classList.remove("show");
+            }
+          });
+        },
+        { threshold: [0.3, 0.9] }
+      );
+      document
+        .querySelectorAll(".hidden")
+        .forEach((el) => observer.observe(el));
+    </script>
+  </body>
+</html>

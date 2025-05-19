@@ -1,470 +1,468 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>반려동물 장소 추천</title>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>반려동물 장소 추천</title>
 
-    <!-- 파비콘 추가 -->
-    <link
-      rel="icon"
-      type="image/png"
-      href="/backend/src/main/resources/static/img/favicon.png"
-    />
+  <!-- 파비콘 추가 -->
+  <link
+          rel="icon"
+          type="image/png"
+          href="/backend/src/main/resources/static/img/favicon.png"
+  />
 
-    <link href="/frontend/css/vote.css" rel="stylesheet" />
-    <link href="/frontend/css/header.css" rel="stylesheet" />
-  </head>
-  <style></style>
-  <body>
-    <div class="header">
-      <div class="menu">
-        <div class="click">
-          <div class="logo">
-            <a href="/frontend/html/main/main.html">
-              <img src="/backend/src/main/resources/static/img/logo.png" />
-            </a>
-          </div>
-
-          <!-- 햄버거 아이콘 -->
-          <div class="hamburger" onclick="toggleMenu()">&#9776;</div>
-
-          <!-- 메뉴 항목 -->
-          <ul class="menus">
-            <li><a href="/frontend/html/chat/chatbot.html">AI 뭉치</a></li>
-            <li><a href="/frontend/html/vote/vote.html">펫트래블</a></li>
-            <li><a href="/frontend/html/QA/question.html">커뮤니티</a></li>
-            <li><a href="/frontend/html/mypage/mypage.html">마이페이지</a></li>
-          </ul>
-        </div>
+  <link href="/frontend/css/vote.css" rel="stylesheet" />
+  <link href="/frontend/css/header.css" rel="stylesheet" />
+</head>
+<style></style>
+<body>
+<div class="header">
+  <div class="menu">
+    <div class="click">
+      <div class="logo">
+        <a href="/frontend/html/main/main.html">
+          <img src="/backend/src/main/resources/static/img/logo.png" />
+        </a>
       </div>
+
+      <!-- 햄버거 아이콘 -->
+      <div class="hamburger" onclick="toggleMenu()">&#9776;</div>
+
+      <!-- 메뉴 항목 -->
+      <ul class="menus">
+        <li><a href="/frontend/html/chat/chatbot.html">AI 뭉치</a></li>
+        <li><a href="/frontend/html/vote/vote.html">펫트래블</a></li>
+        <li><a href="/frontend/html/QA/question.html">커뮤니티</a></li>
+        <li><a href="/frontend/html/mypage/mypage.html">마이페이지</a></li>
+      </ul>
     </div>
+  </div>
+</div>
 
-    <div class="container">
-      <h4>반려동물과 어디로 갈지 고민될 때 추천받으세요</h4>
-      <h1>오늘 어디로 놀러가지?</h1>
+<div class="container">
+  <h4>반려동물과 어디로 갈지 고민될 때 추천받으세요</h4>
+  <h1>오늘 어디로 놀러가지?</h1>
 
-      <div class="dog">
-        <img src="/backend/src/main/resources/static/img/dog.gif" />
-      </div>
+  <div class="dog">
+    <img src="/backend/src/main/resources/static/img/dog.gif" />
+  </div>
 
-      <div id="sdata-container">
-        <div class="question" id="question"></div>
-        <div class="options" id="options"></div>
+  <div id="sdata-container">
+    <div class="question" id="question"></div>
+    <div class="options" id="options"></div>
 
-        <div class="result" id="result"></div>
-      </div>
+    <div class="result" id="result"></div>
+  </div>
 
-      <!-- 추천 결과 -->
-      <div id="recommendationResult">
-        <div class="dasi">
-          <button class="dasi" onclick="window.location.reload();">
-            다시하기
-          </button>
-        </div>
-      </div>
+  <!-- 추천 결과 -->
+  <div id="recommendationResult">
+    <div class="dasi">
+      <button class="dasi" onclick="window.location.reload();">
+        다시하기
+      </button>
     </div>
-    <script>
-      const tree = {
-        "어떤 장소가 좋나요?": {
-          실외: {
-            "어떤 하루를 보내고 싶나요?": {
-              "여유있는 하루": {
-                "어떤것이 더 좋나요?": {
-                  물: {
-                    "어떤 활동이 더 좋나요?": {
-                      일광욕: "해수욕장",
-                      산책: "저수지",
-                    },
-                  },
-                  나무: {
-                    "어떤 향이 더 좋나요?": {
-                      "숲속의 우디향": "산림욕장",
-                      "푸릇푸릇한 풀향": "공원",
-                    },
-                  },
+  </div>
+</div>
+<script>
+  const tree = {
+    "어떤 장소가 좋나요?": {
+      실외: {
+        "어떤 하루를 보내고 싶나요?": {
+          "여유있는 하루": {
+            "어떤것이 더 좋나요?": {
+              물: {
+                "어떤 활동이 더 좋나요?": {
+                  일광욕: "해수욕장",
+                  산책: "저수지",
                 },
               },
-              "신나는 하루": {
-                "어디가 좋나요?": {
-                  "강아지가 많은 곳": "반려견놀이터",
-                  "사람이 많은 곳": {
-                    "어떤 감정을 느끼고 싶나요?": {
-                      "설레는 느낌": {
-                        "어떤 활동이 좋나요?": {
-                          "크고 할 것 많은 곳": "테마파크",
-                          "작지만 알찬 곳": "유원지",
-                        },
-                      },
-                      "여행가는 느낌": "관광지",
-                    },
-                  },
+              나무: {
+                "어떤 향이 더 좋나요?": {
+                  "숲속의 우디향": "산림욕장",
+                  "푸릇푸릇한 풀향": "공원",
                 },
               },
             },
           },
-          실내: {
-            "어떤 하루를 보내고 싶나요?": {
-              "여유있는 하루": {
-                "어떤것이 더 좋나요?": {
-                  일박이일: "펜션",
-                  당일치기: {
-                    "어떤 것이 더 좋나요?": {
-                      "오늘은 댕댕이를 위한 날": "애견스파",
-                      "댕댕이랑 노는 날": "찜질방",
+          "신나는 하루": {
+            "어디가 좋나요?": {
+              "강아지가 많은 곳": "반려견놀이터",
+              "사람이 많은 곳": {
+                "어떤 감정을 느끼고 싶나요?": {
+                  "설레는 느낌": {
+                    "어떤 활동이 좋나요?": {
+                      "크고 할 것 많은 곳": "테마파크",
+                      "작지만 알찬 곳": "유원지",
                     },
                   },
-                },
-              },
-              "신나는 하루": {
-                "어떤게 더 좋나요?": {
-                  "인생샷 찍기": {
-                    "어떤 게 더 좋나요?": {
-                      "피드용 사진": "애견사진관",
-                      "스토리용 사진": "애견동반파티룸",
-                    },
-                  },
-                  "브이로그 찍기": {
-                    "어떤 것이 더 좋나요?": {
-                      "지상에서 놀기": "애견카페",
-                      "물에서 놀기": "실내수영장",
-                    },
-                  },
+                  "여행가는 느낌": "관광지",
                 },
               },
             },
           },
         },
-      };
+      },
+      실내: {
+        "어떤 하루를 보내고 싶나요?": {
+          "여유있는 하루": {
+            "어떤것이 더 좋나요?": {
+              일박이일: "펜션",
+              당일치기: {
+                "어떤 것이 더 좋나요?": {
+                  "오늘은 댕댕이를 위한 날": "애견스파",
+                  "댕댕이랑 노는 날": "찜질방",
+                },
+              },
+            },
+          },
+          "신나는 하루": {
+            "어떤게 더 좋나요?": {
+              "인생샷 찍기": {
+                "어떤 게 더 좋나요?": {
+                  "피드용 사진": "애견사진관",
+                  "스토리용 사진": "애견동반파티룸",
+                },
+              },
+              "브이로그 찍기": {
+                "어떤 것이 더 좋나요?": {
+                  "지상에서 놀기": "애견카페",
+                  "물에서 놀기": "실내수영장",
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+  };
 
-      const resultData = {
-        해수욕장: {
-          img: "images/propose_1.png",
-          desc: "햇살 가득한 바닷가에서 멍멍이와 일광욕을 즐겨보세요!",
-          info: "모래사장에서는 리드줄을 꼭 챙기세요.",
-        },
-        저수지: {
-          img: "images/propose_2.png",
-          desc: "넓은 저수지 주변 산책로에서 조용한 산책을 즐겨요.",
-          info: "자전거도로가 있는 곳은 사람과 함께 이용하는 점을 주의하세요",
-        },
-        산림욕장: {
-          img: "images/propose_3.png",
-          desc: "맑은 공기 가득한 숲에서 힐링타임을 즐겨요.",
-          info: "벌레 퇴치제와 간식, 물은 필수로 챙겨주세요.",
-        },
-        공원: {
-          img: "images/propose_4.png",
-          desc: "자연을 느낄 수 있는 가까운 공원에서 가볍게 산책해요.",
-          info: "잔디밭에서 뛰놀기 좋아요! 배변봉투는 꼭 챙기세요.",
-        },
-        반려견놀이터: {
-          img: "images/propose_5.png",
-          desc: "리드줄 없이 뛰어놀 수 있는 자유로운 공간!",
-          info: "강아지가 마음껏 놀 수 있는 넓은 공간이에요.",
-        },
-        테마파크: {
-          img: "images/propose_6.png",
-          desc: "댕댕이랑 특별한 추억을 남기고 싶다면 여기!",
-          info: "테마파크에서 사진을 여러장 남겨보세요.",
-        },
-        유원지: {
-          img: "images/propose_7.png",
-          desc: "사람도 강아지도 신나는 레저 공간이에요!",
-          info: "주말엔 사람이 많으니 평일 방문을 추천해요.",
-        },
-        관광지: {
-          img: "images/propose_8.png",
-          desc: "관광지에서 새로운 경험을 하고 추억을 쌓으세요.",
-          info: "예쁜 사진을 위한 일회용 카메라 준비는 필수에요!",
-        },
-        펜션: {
-          img: "images/propose_9.png",
-          desc: "펜션에서 바베큐를 즐겨요",
-          info: "마당에서는 뛰어놀고 잠도 댕댕이와 함께 자요",
-        },
-        애견스파: {
-          img: "images/propose_10.png",
-          desc: "미용과 힐링이 함께하는 럭셔리 애견 스파에요",
-          info: "예약은 필수로 반려견의 피부 상태에 따라 상담 할 수 있어요.",
-        },
-        찜질방: {
-          img: "images/propose_11.png",
-          desc: "색다른 장소에서 반려견과 함께 쉬어가세요",
-          info: "아직은 경기도와 서울에서만 강아지와 동반입장이 가능한 찜질방이 있어요.",
-        },
-        애견사진관: {
-          img: "images/propose_12.png",
-          desc: "항상 갖고다닐 강아지 고양이 증명사진을 찍어보세요",
-          info: "특별한 반려동물 증명사진을 찍어보세요.",
-        },
-        애견동반파티룸: {
-          img: "images/propose_13.png",
-          desc: "귀엽고 감성 넘치는 테마룸에서 인생샷 찰칵!",
-          info: "촬영 소품이나 간식도 함께 준비해보세요.",
-        },
-        애견카페: {
-          img: "images/propose_14.png",
-          desc: "다양한 친구들과 어울릴 수 있는 애견카페에요!",
-          info: "카페 규칙을 잘 숙지하고 가는 것이 중요해요.",
-        },
-        실내수영장: {
-          img: "images/propose_15.png",
-          desc: "실내에서 안전하게 즐기는 멍멍이 수영타임을 가져보세요",
-          info: "겨울이여도 따듯한 실내에서 수영을 즐길 수 있어요!",
-        },
-      };
+  const resultData = {
+    해수욕장: {
+      img: "images/propose_1.png",
+      desc: "햇살 가득한 바닷가에서 멍멍이와 일광욕을 즐겨보세요!",
+      info: "모래사장에서는 리드줄을 꼭 챙기세요.",
+    },
+    저수지: {
+      img: "images/propose_2.png",
+      desc: "넓은 저수지 주변 산책로에서 조용한 산책을 즐겨요.",
+      info: "자전거도로가 있는 곳은 사람과 함께 이용하는 점을 주의하세요",
+    },
+    산림욕장: {
+      img: "images/propose_3.png",
+      desc: "맑은 공기 가득한 숲에서 힐링타임을 즐겨요.",
+      info: "벌레 퇴치제와 간식, 물은 필수로 챙겨주세요.",
+    },
+    공원: {
+      img: "images/propose_4.png",
+      desc: "자연을 느낄 수 있는 가까운 공원에서 가볍게 산책해요.",
+      info: "잔디밭에서 뛰놀기 좋아요! 배변봉투는 꼭 챙기세요.",
+    },
+    반려견놀이터: {
+      img: "images/propose_5.png",
+      desc: "리드줄 없이 뛰어놀 수 있는 자유로운 공간!",
+      info: "강아지가 마음껏 놀 수 있는 넓은 공간이에요.",
+    },
+    테마파크: {
+      img: "images/propose_6.png",
+      desc: "댕댕이랑 특별한 추억을 남기고 싶다면 여기!",
+      info: "테마파크에서 사진을 여러장 남겨보세요.",
+    },
+    유원지: {
+      img: "images/propose_7.png",
+      desc: "사람도 강아지도 신나는 레저 공간이에요!",
+      info: "주말엔 사람이 많으니 평일 방문을 추천해요.",
+    },
+    관광지: {
+      img: "images/propose_8.png",
+      desc: "관광지에서 새로운 경험을 하고 추억을 쌓으세요.",
+      info: "예쁜 사진을 위한 일회용 카메라 준비는 필수에요!",
+    },
+    펜션: {
+      img: "images/propose_9.png",
+      desc: "펜션에서 바베큐를 즐겨요",
+      info: "마당에서는 뛰어놀고 잠도 댕댕이와 함께 자요",
+    },
+    애견스파: {
+      img: "images/propose_10.png",
+      desc: "미용과 힐링이 함께하는 럭셔리 애견 스파에요",
+      info: "예약은 필수로 반려견의 피부 상태에 따라 상담 할 수 있어요.",
+    },
+    찜질방: {
+      img: "images/propose_11.png",
+      desc: "색다른 장소에서 반려견과 함께 쉬어가세요",
+      info: "아직은 경기도와 서울에서만 강아지와 동반입장이 가능한 찜질방이 있어요.",
+    },
+    애견사진관: {
+      img: "images/propose_12.png",
+      desc: "항상 갖고다닐 강아지 고양이 증명사진을 찍어보세요",
+      info: "특별한 반려동물 증명사진을 찍어보세요.",
+    },
+    애견동반파티룸: {
+      img: "images/propose_13.png",
+      desc: "귀엽고 감성 넘치는 테마룸에서 인생샷 찰칵!",
+      info: "촬영 소품이나 간식도 함께 준비해보세요.",
+    },
+    애견카페: {
+      img: "images/propose_14.png",
+      desc: "다양한 친구들과 어울릴 수 있는 애견카페에요!",
+      info: "카페 규칙을 잘 숙지하고 가는 것이 중요해요.",
+    },
+    실내수영장: {
+      img: "images/propose_15.png",
+      desc: "실내에서 안전하게 즐기는 멍멍이 수영타임을 가져보세요",
+      info: "겨울이여도 따듯한 실내에서 수영을 즐길 수 있어요!",
+    },
+  };
 
-      let currentNode = tree;
-      let question = "어떤 장소가 좋나요?";
-      let history = [];
-      let selectedRegionNumber = 0;
+  let currentNode = tree;
+  let question = "어떤 장소가 좋나요?";
+  let history = [];
+  let selectedRegionNumber = 0;
 
-      function sdataChange() {
-        const regionSelect = document.getElementById("regionSelect");
-        selectedRegionNumber = parseInt(regionSelect.value);
+  function sdataChange() {
+    const regionSelect = document.getElementById("regionSelect");
+    selectedRegionNumber = parseInt(regionSelect.value);
 
-        const resultTitle = document.querySelector("#result h2");
+    const resultTitle = document.querySelector("#result h2");
 
-        if (resultTitle) {
-          const categoryText = resultTitle.textContent.replace(
-            "추천 장소: ",
-            ""
-          );
-          const category = categoryText;
-          const number = selectedRegionNumber;
-          const currentPage = 0;
+    if (resultTitle) {
+      const categoryText = resultTitle.textContent.replace(
+              "추천 장소: ",
+              ""
+      );
+      const category = categoryText;
+      const number = selectedRegionNumber;
+      const currentPage = 0;
 
-          const url = `https://6519e736-f2e5-4aef-a096-c0dc2ee95436.mock.pstmn.io/api/localInfo?category=${encodeURIComponent(
-            category
-          )}&number=${number}&page=${currentPage}`;
+      const url = `https://6519e736-f2e5-4aef-a096-c0dc2ee95436.mock.pstmn.io/api/localInfo?category=${encodeURIComponent(
+              category
+      )}&number=${number}&page=${currentPage}`;
 
-          console.log("API 요청 URL:", url);
+      console.log("API 요청 URL:", url);
 
-          fetch(url)
-            .then((res) => res.json())
-            .then((response) => {
-              const localInfos = response.list || [];
-              const localInfoContainer =
-                document.getElementById("localInfoContainer");
-              localInfoContainer.innerHTML = ""; // 초기화
+      fetch(url)
+              .then((res) => res.json())
+              .then((response) => {
+                const localInfos = response.list || [];
+                const localInfoContainer =
+                        document.getElementById("localInfoContainer");
+                localInfoContainer.innerHTML = ""; // 초기화
 
-              const infoHTML = localInfos
-                .map((info) => {
-                  return `
+                const infoHTML = localInfos
+                        .map((info) => {
+                          return `
                     <div class="local-item">
                       <h3>${info.name}</h3>
                       <p><strong>위치:</strong> ${info.address}</p>
                       ${
-                        info.url
-                          ? `<p><a href="${info.url}" target="_blank">자세히 보기</a></p>`
-                          : ""
-                      }
+                                  info.url
+                                          ? `<p><a href="${info.url}" target="_blank">자세히 보기</a></p>`
+                                          : ""
+                          }
                     </div>
                   `;
-                })
-                .join("");
+                        })
+                        .join("");
 
-              localInfoContainer.innerHTML = `
+                localInfoContainer.innerHTML = `
                 <h3>📍 ${category} 관련 지역 정보</h3>
                 ${infoHTML || "<p>해당 위치에는 추천 장소가 없습니다.</p>"}
               `;
-            })
-            .catch((error) => {
-              console.error("API 요청 실패:", error);
-              document.getElementById(
-                "localInfoContainer"
-              ).innerHTML = `<p>해당 위치에는 추천 장소가 없습니다.🥲</p>`;
-            });
-        }
-      }
+              })
+              .catch((error) => {
+                console.error("API 요청 실패:", error);
+                document.getElementById(
+                        "localInfoContainer"
+                ).innerHTML = `<p>해당 위치에는 추천 장소가 없습니다.🥲</p>`;
+              });
+    }
+  }
 
-      function renderQuestion() {
-        const questionDiv = document.getElementById("question");
-        const optionsDiv = document.getElementById("options");
-        const resultDiv = document.getElementById("result");
+  function renderQuestion() {
+    const questionDiv = document.getElementById("question");
+    const optionsDiv = document.getElementById("options");
+    const resultDiv = document.getElementById("result");
 
-        questionDiv.textContent = question;
-        optionsDiv.innerHTML = "";
-        resultDiv.innerHTML = "";
+    questionDiv.textContent = question;
+    optionsDiv.innerHTML = "";
+    resultDiv.innerHTML = "";
 
-        const options = Object.keys(currentNode[question]);
-        options.forEach((option) => {
-          const button = document.createElement("button");
-          button.textContent = option;
-          button.onclick = () => handleAnswer(option);
-          optionsDiv.appendChild(button);
-        });
-      }
+    const options = Object.keys(currentNode[question]);
+    options.forEach((option) => {
+      const button = document.createElement("button");
+      button.textContent = option;
+      button.onclick = () => handleAnswer(option);
+      optionsDiv.appendChild(button);
+    });
+  }
 
-      function handleAnswer(answer) {
-        history.push({ question, answer });
+  function handleAnswer(answer) {
+    history.push({ question, answer });
 
-        const nextNode = currentNode[question][answer];
-        if (typeof nextNode === "string") {
-          //만약 선택지가 스트링이면 마지막 질문을 의미하므로로
-          showResult(nextNode); //결과값을 보여줘라
-          const optionsDiv = document.getElementById("options");
-          optionsDiv.style.display = "none"; //옵션 클래스값을 안보임 처리리
-        } else {
-          question = Object.keys(nextNode)[0];
-          currentNode = nextNode;
-          renderQuestion();
-        }
-      }
+    const nextNode = currentNode[question][answer];
+    if (typeof nextNode === "string") {
+      //만약 선택지가 스트링이면 마지막 질문을 의미하므로로
+      showResult(nextNode); //결과값을 보여줘라
+      const optionsDiv = document.getElementById("options");
+      optionsDiv.style.display = "none"; //옵션 클래스값을 안보임 처리리
+    } else {
+      question = Object.keys(nextNode)[0];
+      currentNode = nextNode;
+      renderQuestion();
+    }
+  }
 
-      let currentPage = 0; // 0부터 시작
+  let currentPage = 0; // 0부터 시작
 
-      function showResult(resultKey) {
-        const resultDiv = document.getElementById("result");
-        const data = resultData[resultKey];
+  function showResult(resultKey) {
+    const resultDiv = document.getElementById("result");
+    const data = resultData[resultKey];
 
-        resultDiv.innerHTML = `
+    resultDiv.innerHTML = `
     <h1>추천 장소는 ${resultKey}입니다</h1>
     <div class=dasis>
       <button class="dasi" onclick="window.location.reload();">
             다시하기
     </button>
-    </div>  
-    
+    </div>
+
     <img src="${data.img}" alt="${resultKey}">
     <p><strong>${data.desc}</strong></p>
     <p><strong>Tip:</strong>${data.info}</p>
-    
-    
-    
-    <div id="list-place">
-          <h2 class="placeclass">현재 위치와 가까운 장소를 추천해드릴게요</h2>
+
+
+
+<div class="contents">
+  <div id="paginations">
+
+        <label for="regionSelect"><strong>지역 선택  </strong></label>
+        <select id="regionSelect">
+          <option value="0">전체</option>
+          <option value="1">경기도</option>
+          <option value="2">서울특별시</option>
+          <option value="3">인천광역시</option>
+          <option value="4">강원도</option>
+          <option value="5">대전광역시</option>
+          <option value="6">세종특별자치시</option>
+          <option value="7">충청북도</option>
+          <option value="8">광주광역시</option>
+          <option value="9">전라도</option>
+          <option value="10">울산광역시</option>
+          <option value="11">충청남도</option>
+          <option value="12">부산광역시</option>
+
+          <option value="13">제주특별자치도</option>
+        </select>
+        <div id="localInfoContainer">지역 정보를 불러오는 중...</div>
+        <div id="pagination" style=" display: flex; gap: 5px; align-items: center;">
+
+        <div id="pageNumbers" style="display: flex; gap: 5px;"></div>
+        <div id="pageNumbers"></div>
+  </div>
+
+</div>
+
+  <div id="list-place">
+          <h2 class="placeclass">${resultKey} 말고도 현재 위치와 가까운 장소를 추천해드릴게요</h2>
           <div id="nearest-places-list">
           </div> <!-- 여기에 JS로 출력 -->
-    </div>
+  </div>
 
-
-    <div id="paginations">
-
-    <label for="regionSelect"><strong>지역 선택  </strong></label>
-    <select id="regionSelect">
-      <option value="0">전체</option>
-      <option value="1">경기도</option>
-      <option value="2">서울특별시</option>
-      <option value="3">인천광역시</option>
-      <option value="4">강원도</option>
-      <option value="5">대전광역시</option>
-      <option value="6">세종특별자치시</option>
-      <option value="7">충청북도</option>
-      <option value="8">광주광역시</option>
-      <option value="9">전라도</option>
-      <option value="10">울산광역시</option>
-      <option value="11">충청남도</option>
-      <option value="12">부산광역시</option>
-      <option value="13">경상도</option>
-      <option value="14">제주특별자치도</option>
-    </select>
-    <div id="localInfoContainer">지역 정보를 불러오는 중...</div>
-    <div id="pagination" style=" display: flex; gap: 5px; align-items: center;">
-    
-    <div id="pageNumbers" style="display: flex; gap: 5px;"></div>
-    
-
-    
-    </div>
-
-  
-    <div id="pageNumbers"></div>
   `;
 
-        if (navigator.geolocation) {
-          if (navigator.geolocation) {
-            navigator.geolocation.getCurrentPosition(
-              function (position) {
-                const latitude = position.coords.latitude;
-                const longitude = position.coords.longitude;
+    if (navigator.geolocation) {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+                function (position) {
+                  const latitude = position.coords.latitude;
+                  const longitude = position.coords.longitude;
 
-                console.log(
-                  "📍 위치 정보 받아옴 >> 위도:",
-                  latitude,
-                  "경도:",
-                  longitude
-                );
+                  console.log(
+                          "📍 위치 정보 받아옴 >> 위도:",
+                          latitude,
+                          "경도:",
+                          longitude
+                  );
 
-                // 백엔드 API 요청
-                fetch(
-                  "https://6519e736-f2e5-4aef-a096-c0dc2ee95436.mock.pstmn.io/api/nearest-places",
-                  {
-                    method: "POST",
-                    headers: {
-                      "Content-Type": "application/json",
-                    },
-                    body: JSON.stringify({ latitude, longitude }),
-                  }
-                )
-                  .then((response) => {
-                    if (!response.ok) {
-                      throw new Error("서버 응답 오류");
-                    }
-                    return response.json(); // ✅ JSON 파싱
-                  })
-                  .then((data) => {
-                    // ✅ 여기서 data는 장소 배열이야!
-                    console.log("✅ 백엔드에서 받은 장소 데이터:", data);
+                  // 백엔드 API 요청
+                  fetch(
+                          "https://6519e736-f2e5-4aef-a096-c0dc2ee95436.mock.pstmn.io/api/nearest-places",
+                          {
+                            method: "POST",
+                            headers: {
+                              "Content-Type": "application/json",
+                            },
+                            body: JSON.stringify({ latitude, longitude }),
+                          }
+                  )
+                          .then((response) => {
+                            if (!response.ok) {
+                              throw new Error("서버 응답 오류");
+                            }
+                            return response.json(); // ✅ JSON 파싱
+                          })
+                          .then((data) => {
+                            // ✅ 여기서 data는 장소 배열이야!
+                            console.log("✅ 백엔드에서 받은 장소 데이터:", data);
 
-                    const container = document.getElementById(
-                      "nearest-places-list"
-                    );
-                    container.innerHTML = "";
+                            const container = document.getElementById(
+                                    "nearest-places-list"
+                            );
+                            container.innerHTML = "";
 
-                    data.forEach((place) => {
-                      const placeElement = document.createElement("div");
-                      placeElement.classList.add("place-item");
+                            data.forEach((place) => {
+                              const placeElement = document.createElement("div");
+                              placeElement.classList.add("place-item");
 
-                      placeElement.innerHTML = `
+                              placeElement.innerHTML = `
                         <div class="place-item">
                               <h3 class="place-name">${place.name}</h3>
                               <p class="place-address">📍 ${place.address}</p>
                               <p class="place-category">🏷️ ${place.category}</p>
                               <a class="place-link" href="${place.url}" target="_blank">🔗 상세 보기</a>
-                              
+
                         </div>
 
                       `;
 
-                      container.appendChild(placeElement);
-                    });
-                  })
-                  .catch((error) => {
-                    console.error("❌ fetch 중 오류 발생:", error);
-                  });
-              },
-              function (error) {
-                console.error("❌ 위치 정보를 가져오지 못했습니다:", error);
-              }
-            );
-          } else {
-            console.error("❌ 이 브라우저는 Geolocation을 지원하지 않습니다.");
-          }
-        } else {
-          console.error("이 브라우저는 위치 정보를 지원하지 않습니다.");
-        }
-
-        const regionSelect = document.getElementById("regionSelect");
-
-        regionSelect.addEventListener("change", () => {
-          currentPage = 0;
-          fetchLocalInfo(resultKey, regionSelect.value);
-        });
-
-        fetchLocalInfo(resultKey, 0);
+                              container.appendChild(placeElement);
+                            });
+                          })
+                          .catch((error) => {
+                            console.error("❌ fetch 중 오류 발생:", error);
+                          });
+                },
+                function (error) {
+                  console.error("❌ 위치 정보를 가져오지 못했습니다:", error);
+                }
+        );
+      } else {
+        console.error("❌ 이 브라우저는 Geolocation을 지원하지 않습니다.");
       }
+    } else {
+      console.error("이 브라우저는 위치 정보를 지원하지 않습니다.");
+    }
 
-      function fetchLocalInfo(category, regionNumber) {
-        const container = document.getElementById("localInfoContainer");
-        const pageIndicator = document.getElementById("pageIndicator");
+    const regionSelect = document.getElementById("regionSelect");
 
-        const pageNumbersDiv = document.getElementById("pageNumbers");
+    regionSelect.addEventListener("change", () => {
+      currentPage = 0;
+      fetchLocalInfo(resultKey, regionSelect.value);
+    });
 
-        const url = `https://6519e736-f2e5-4aef-a096-c0dc2ee95436.mock.pstmn.io/api/localInfo?category=${encodeURIComponent(
-          category
-        )}&number=${regionNumber}&page=${currentPage}`;
+    fetchLocalInfo(resultKey, 0);
+  }
+
+    function fetchLocalInfo(category, regionNumber) {
+      const container = document.getElementById("localInfoContainer");
+      const pageIndicator = document.getElementById("pageIndicator");
+
+      const pageNumbersDiv = document.getElementById("pageNumbers");
+
+      const url = `https://6519e736-f2e5-4aef-a096-c0dc2ee95436.mock.pstmn.io/api/localInfo?category=${encodeURIComponent(
+              category
+      )}&number=${regionNumber}&page=${currentPage}`;
 
         fetch(url)
           .then((res) => res.json())
@@ -486,18 +484,18 @@
               .map((item) => {
                 if (item.url != "") {
                   return `
-        <div class="local-item">
+          <div class="local-item">
           <h3><a href="${item.url}" style="text-decoration: underline;">${item.name}</a></h3>
-          <p><strong>주소:</strong> ${item.address}</p>
-        </div>
-      `;
+  <p><strong>주소:</strong> ${item.address}</p>
+  </div>
+  `;
                 } else {
                   return `
-        <div class="local-item">
+  <div class="local-item">
           <h3>${item.name}</h3>
-          <p><strong>주소:</strong> ${item.address}</p>
-        </div>
-      `;
+  <p><strong>주소:</strong> ${item.address}</p>
+  </div>
+  `;
                 }
               })
               .join("");
@@ -589,6 +587,6 @@
       renderQuestion();
     </script>
 
-    <script src="/frontend/js/header.js"></script>
-  </body>
+<script src="/frontend/js/header.js"></script>
+</body>
 </html>
