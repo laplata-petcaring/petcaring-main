@@ -1,6 +1,7 @@
 package com.example.petcaring.chat.controller;
 
 import com.example.petcaring.QA.service.QuestionService;
+import com.example.petcaring.chat.domain.Message;
 import com.example.petcaring.chat.domain.Pet;
 import com.example.petcaring.chat.domain.Supplement;
 import com.example.petcaring.chat.dto.ChatRequestDto;
@@ -31,11 +32,8 @@ public class MessageController {
     @Autowired
     private final SupplementService supplementService;
     @Autowired
-    private SupplementRepository supplementRepository;
-    @Autowired
-    private PetService petService;
-    @Autowired
-    private KeywordExtractService keywordExtractService;
+    private final MessageService messageService;
+
     @PostMapping("/api/chat")
     public ResponseEntity<?> askQuestion(@RequestBody ChatRequestDto chatRequestDto) throws IOException {
         Long petId = chatRequestDto.getPetId();
@@ -86,5 +84,31 @@ public class MessageController {
         responseMap.put("supplements", geminiService.mapSupplementsToDTO(supplements));
 
         return ResponseEntity.ok(responseMap);
+    }
+
+    @GetMapping("/api/messages/today-chats")
+    public ResponseEntity<List<Message>> getTodayChats(@AuthenticationPrincipal CustomUserDetails userDetails) {
+        String userId = userDetails.getUsername();
+        List<Message> todayChats = messageService.getTodayIngredientChats(userId);
+        return ResponseEntity.ok(todayChats);
+    }
+    @GetMapping("/api/messages/context-prompt")
+    public ResponseEntity<String> getContextPrompt(
+            @RequestParam String currentKeyword,
+            @RequestParam Long petId
+    ) {
+        String prompt = messageService.buildContextualPrompt(currentKeyword, petId);
+        return ResponseEntity.ok(prompt);
+    }
+    @GetMapping("/api/messages/extract-nutrient")
+    public ResponseEntity<String> extractNutrient(@AuthenticationPrincipal CustomUserDetails userDetails) {
+        String nutrientName = messageService.extractNutrientName(userDetails.getUsername());
+        return ResponseEntity.ok(nutrientName);
+    }
+
+    @GetMapping("/api/messages/extract-response")
+    public ResponseEntity<String> extractResponse(@AuthenticationPrincipal CustomUserDetails userDetails) {
+        String response = messageService.extractResponse(userDetails.getUsername());
+        return ResponseEntity.ok(response);
     }
 }

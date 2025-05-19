@@ -8,11 +8,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Optional;
-import java.util.Set;
+import java.util.*;
 
 @Service
 public class MessageService {
@@ -25,97 +23,121 @@ public class MessageService {
     @Autowired
     private KeywordExtractService keywordExtractService;
 
-    public String extractNutrientName(String userId){
-        Optional<Message> lastIngredientChat = messageRepository
-                .findFirstByUserIdAndResponseIsNotNullOrderByCreatedAtDesc(userId);
+    public List<Message> getTodayIngredientChats(String userId) {
+        LocalDate today = LocalDate.now();
+        LocalDateTime startOfDay = today.atStartOfDay();
+        LocalDateTime endOfDay = today.plusDays(1).atStartOfDay();
+        return messageRepository.findByUserIdAndResponseIsNotNullAndCreatedAtBetweenOrderByCreatedAtDesc(
+                userId, startOfDay, endOfDay
+        );
+    }
 
-        if (lastIngredientChat.isEmpty()) return "";
-        Message lastChat = lastIngredientChat.get();
+    public String extractNutrientName(String userId){
+        List<Message> todayChats = getTodayIngredientChats(userId);
+        if (todayChats.isEmpty()) return "";
+
+        // 가장 최근 질문-답변 쌍 사용 (원래 로직 유지)
+        Message lastChat = todayChats.get(0);
         String previousKeyword = lastChat.getMessage();
         String previousResponse = lastChat.getResponse();
-        //System.out.println("이전 키워드: " +previousKeyword);
+
         String extractedKeyword = keywordExtractService.getIngredientKeywordFromText(previousKeyword);
-        //System.out.println("추출된 키워드: " +extractedKeyword);
         if (extractedKeyword.equals("없습니다.")) {
             String extractedResponseKeyword = keywordExtractService.getIngredientKeywordFromResponse(previousResponse);
-            //System.out.println("추출된 키워드 " +extractedResponseKeyword);
             return extractedResponseKeyword;
         }
         return extractedKeyword;
     }
     public String extractResponse(String userId){
-        Optional<Message> lastIngredientChat = messageRepository
-                .findFirstByUserIdAndResponseIsNotNullOrderByCreatedAtDesc(userId);
+        List<Message> todayChats = getTodayIngredientChats(userId);
+        if (todayChats.isEmpty()) return "";
 
-        if (lastIngredientChat.isEmpty()) return "";
-        Message lastChat = lastIngredientChat.get();
-        String previousResponse = lastChat.getResponse();
-        return previousResponse;
+        // 가장 최근 답변 사용 (원래 로직 유지)
+        Message lastChat = todayChats.get(0);
+        return lastChat.getResponse();
     }
 
     public String buildContextualPrompt(String currentKeyword, Long petId) {
-        String previousIngredientKeyword;
-        Optional<Message> lastIngredientChat = messageRepository
-                .findFirstByPet_PetIdAndResponseIsNotNullOrderByCreatedAtDesc(petId);
+        LocalDate today = LocalDate.now();
+        LocalDateTime startOfDay = today.atStartOfDay();
+        LocalDateTime endOfDay = today.plusDays(1).atStartOfDay();
+        List<Message> todayChats = messageRepository.findByPet_PetIdAndResponseIsNotNullAndCreatedAtBetweenOrderByCreatedAtAsc(
+                petId, startOfDay, endOfDay
+        );
 
-        if (lastIngredientChat.isEmpty()) return "";
-        Message lastChat = lastIngredientChat.get();
-        String previousKeyword = lastChat.getMessage();
-        String previousResponse = lastChat.getResponse();
-        System.out.println("이전 키워드: " +previousKeyword);
-        previousIngredientKeyword = keywordExtractService.getIngredientKeywordFromText(previousKeyword);
-        previousIngredientKeyword = previousIngredientKeyword.trim().replaceAll("[^가-힣a-zA-Z0-9]", "");
-        System.out.println("추출된 키워드: " +previousIngredientKeyword);
-        if ("없습니다".equals(previousIngredientKeyword)) {
-            previousIngredientKeyword = keywordExtractService.getIngredientKeywordFromResponse(previousResponse);
-            previousIngredientKeyword = previousIngredientKeyword.trim().replaceAll("[^가-힣a-zA-Z0-9]", "");
-            //System.out.println("추출된 키워드 " +previousIngredientKeyword);
+        if (todayChats.isEmpty()) return "";
+
+        List<String> previousIngredientKeywords = new ArrayList<>();
+        for (Message chat : todayChats) {
+            String previousKeyword = chat.getMessage();
+            String extractedKeyword = keywordExtractService.getIngredientKeywordFromText(previousKeyword);
+            extractedKeyword = extractedKeyword.trim().replaceAll("[^가-힣a-zA-Z0-9]", "");
+            if ("없습니다".equals(extractedKeyword)) {
+                extractedKeyword = keywordExtractService.getIngredientKeywordFromResponse(chat.getResponse());
+                extractedKeyword = extractedKeyword.trim().replaceAll("[^가-힣a-zA-Z0-9]", "");
+            }
+            if (!extractedKeyword.isEmpty() && !"없습니다".equals(extractedKeyword)) {
+                previousIngredientKeywords.add(extractedKeyword);
+            }
         }
-        LocalDate previousDate = lastChat.getCreatedAt().toLocalDate();
-        System.out.println("이전 날짜: " + previousDate);
-        long daysBetween = ChronoUnit.DAYS.between(previousDate, LocalDate.now());
-        System.out.println("날짜 비교: " + daysBetween);
 
-        if (daysBetween > 2) return "";
-
-        String timeContext;
-        if (daysBetween == 0) {
-            timeContext = "아까";
-        } else if (daysBetween == 1) {
-            timeContext = "어제";
-        } else {
-            timeContext = "그저께";
+        if (previousIngredientKeywords.isEmpty()) {
+            return ""; // 오늘 먹인 이력이 없음
         }
+
         List<Nutrient> currentNutrients = nutrientService.searchNutrientByName(currentKeyword);
-        List<Nutrient> previousNutrients = nutrientService.searchNutrientByName(previousIngredientKeyword);
-        System.out.println("현재: " + currentNutrients);
-        System.out.println("이전: " + previousNutrients);
-        if(!currentNutrients.isEmpty() && !previousNutrients.isEmpty()){
-            Set<String> currentMajorNutrients = extractMajorNutrients(currentNutrients);
-            Set<String> previousMajorNutrients = extractMajorNutrients(previousNutrients);
-            Set<String> common = new HashSet<>(currentMajorNutrients);
-            System.out.println("common: " + common);
-            common.retainAll(previousMajorNutrients);
-            System.out.println("common_all: " + common);
-            if (common.isEmpty()) return "";
-            System.out.println("현재: " + currentMajorNutrients);
-            System.out.println("이전: " + previousMajorNutrients);
-            //System.out.println("결과: " + common);
-            return String.format("""
-            %s '%s'을 먹였다면, 두 식재료 모두 '%s' 성분이 풍부하여, 연속 섭취 시 과다섭취에 주의가 필요합니다.
-        """,
-                    timeContext, previousIngredientKeyword, String.join(", ", common));
+        List<Set<String>> previousMajorNutrientsList = new ArrayList<>();
+
+        for (String prevKeyword : previousIngredientKeywords) {
+            List<Nutrient> previousNutrients = nutrientService.searchNutrientByName(prevKeyword);
+            if (!previousNutrients.isEmpty()) {
+                previousMajorNutrientsList.add(extractMajorNutrients(previousNutrients));
+            }
         }
-        String currentNutrientsInfo = keywordExtractService.getIngredientKeywordFromResponse(currentKeyword);
-        String previousNutrientInfo = keywordExtractService.getIngredientKeywordFromResponse(previousIngredientKeyword);
-        String compareNutrient = keywordExtractService.extractMajorNutrients(previousNutrientInfo, currentNutrientsInfo);
-        //previousNutrientInfo = previousNutrientInfo.trim().replaceAll("[^가-힣a-zA-Z0-9]", "");
-        System.out.println("현재: " + currentNutrientsInfo);
-        //System.out.println("이전: " + previousNutrientInfo);
-        System.out.println("비교: " + compareNutrient);
-        return String.format("""
-             %s '%s'을 먹였다면, '%s'
-        """, timeContext, previousIngredientKeyword, compareNutrient);
+        System.out.println("현재 영양소 리스트: " + currentNutrients);
+        System.out.println("이전 영양소 리스트: " + previousMajorNutrientsList);
+        if (!currentNutrients.isEmpty() && !previousMajorNutrientsList.isEmpty()) {
+            Set<String> currentMajorNutrients = extractMajorNutrients(currentNutrients);
+            Set<String> allCommonNutrients = new HashSet<>(currentMajorNutrients);
+            boolean first = true;
+
+            for (Set<String> prevNutrients : previousMajorNutrientsList) {
+                if (first) {
+                    allCommonNutrients.retainAll(prevNutrients);
+                    first = false;
+                } else {
+                    Set<String> tempCommon = new HashSet<>(currentMajorNutrients);
+                    tempCommon.retainAll(prevNutrients);
+                    allCommonNutrients.addAll(tempCommon); // 모든 이전 식재료와 현재 식재료의 공통 성분 누적
+                }
+            }
+
+            if (!allCommonNutrients.isEmpty()) {
+                String previousIngredientsStr = String.join(", ", previousIngredientKeywords);
+                return String.format("""
+                    오늘  '%s'을 먹였다면, '%s'을 연속 섭취 시 '%s' 성분의 과다 섭취에 주의가 필요합니다.
+                """, previousIngredientsStr, currentKeyword, String.join(", ", allCommonNutrients));
+            }
+        }
+
+        // 이전 로직 (최근 섭취와 비교) - 필요하다면 활성화
+        Optional<Message> lastChatOptional = todayChats.stream().findFirst();
+        if (lastChatOptional.isPresent()) {
+            Message lastChat = lastChatOptional.get();
+            String previousIngredientKeyword = keywordExtractService.getIngredientKeywordFromText(lastChat.getMessage());
+            if ("없습니다".equals(previousIngredientKeyword)) {
+                previousIngredientKeyword = keywordExtractService.getIngredientKeywordFromResponse(lastChat.getResponse());
+            }
+            String currentNutrientsInfo = keywordExtractService.getIngredientKeywordFromResponse(currentKeyword);
+            String previousNutrientInfo = keywordExtractService.getIngredientKeywordFromResponse(previousIngredientKeyword);
+            String compareNutrient = keywordExtractService.extractMajorNutrients(previousNutrientInfo, currentNutrientsInfo);
+
+            return String.format("""
+                 오늘 '%s'을 먹였다면, 질문을 주신 '%s'과 비교했을 때, \n '%s'
+            """, previousIngredientKeyword, currentKeyword, compareNutrient);
+        }
+
+        return ""; // 오늘 먹인 이력이 없거나 비교할 정보가 없음
     }
     public Set<String> extractMajorNutrients(List<Nutrient> nutrients) {
         Set<String> majorNutrients  = new HashSet<>();
@@ -143,10 +165,5 @@ public class MessageService {
         }
 
         return majorNutrients;
-    }
-    private Message saveQuestion(String question) {
-        Message message = new Message();
-        message.setMessage(question);
-        return messageRepository.save(message);
     }
 }
