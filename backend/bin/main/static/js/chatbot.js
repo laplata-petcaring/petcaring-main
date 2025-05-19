@@ -160,7 +160,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 // 선언 먼저
                 let supplementsInfo = "";
 
-                supplementsInfo += "영양제 정보를 추천해드릴게요 :) <br>";
+                supplementsInfo += "영양제 정보를 추천해드릴게요 :)";
 
                 if (Array.isArray(data.supplements) && data.supplements.length > 0) {
                     const firstDisease = data.supplements[0].disease; // 첫 번째 disease

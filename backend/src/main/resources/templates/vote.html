@@ -355,40 +355,42 @@
     <p><strong>${data.desc}</strong></p>
     <p><strong>Tip:</strong>${data.info}</p>
 
-    <div id="list-place">
-          <h2 class="placeclass">현재 위치와 가까운 장소를 추천해드릴게요</h2>
-          <div id="nearest-places-list">
-          </div>
-    </div>
 
-    <div id="paginations">
+    <div class="contents">
+      <div id="paginations">
 
-    <label for="regionSelect"><strong>지역 선택  </strong></label>
-    <select id="regionSelect">
-      <option value="0">전체</option>
-      <option value="1">경기도</option>
-      <option value="2">서울특별시</option>
-      <option value="3">인천광역시</option>
-      <option value="4">강원도</option>
-      <option value="5">대전광역시</option>
-      <option value="6">세종특별자치시</option>
-      <option value="7">충청북도</option>
-      <option value="8">광주광역시</option>
-      <option value="9">전라도</option>
-      <option value="10">울산광역시</option>
-      <option value="11">충청남도</option>
-      <option value="12">부산광역시</option>
-      <option value="13">경상도</option>
-      <option value="14">제주특별자치도</option>
-    </select>
-    <div id="localInfoContainer">지역 정보를 불러오는 중...</div>
-    <div id="pagination" style=" display: flex; gap: 5px; align-items: center;">
+            <label for="regionSelect"><strong>지역 선택  </strong></label>
+            <select id="regionSelect">
+              <option value="0">전체</option>
+              <option value="1">경기도</option>
+              <option value="2">서울특별시</option>
+              <option value="3">인천광역시</option>
+              <option value="4">강원도</option>
+              <option value="5">대전광역시</option>
+              <option value="6">세종특별자치시</option>
+              <option value="7">충청북도</option>
+              <option value="8">광주광역시</option>
+              <option value="9">전라도</option>
+              <option value="10">울산광역시</option>
+              <option value="11">충청남도</option>
+              <option value="12">부산광역시</option>
+              <option value="13">경상도</option>
+              <option value="14">제주특별자치도</option>
+            </select>
+            <div id="localInfoContainer">지역 정보를 불러오는 중...</div>
+            <div id="pagination" style=" display: flex; gap: 5px; align-items: center;">
 
-    <div id="pageNumbers" style="display: flex; gap: 5px;"></div>
+            <div id="pageNumbers" style="display: flex; gap: 5px;"></div>
+            <div id="pageNumbers"></div>
+      </div>
 
     </div>
 
-    <div id="pageNumbers></div>
+      <div id="list-place">
+              <h2 class="placeclass">${resultKey} 말고도 현재 위치와 가까운 장소를 추천해드릴게요</h2>
+              <div id="nearest-places-list">
+              </div> <!-- 여기에 JS로 출력 -->
+      </div>
   `;
 
         if (navigator.geolocation) {

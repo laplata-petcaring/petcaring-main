@@ -198,7 +198,7 @@ document.addEventListener("DOMContentLoaded", () => {
             // 선언 먼저
             let supplementsInfo = "";
 
-            supplementsInfo += "영양제 정보를 추천해드릴게요 :) <br>";
+            supplementsInfo += "영양제 정보를 추천해드릴게요 :)";
 
             if (Array.isArray(data.supplements) && data.supplements.length > 0) {
                 const firstDisease = data.supplements[0].disease; // 첫 번째 disease
@@ -211,7 +211,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <br> <a href="${supplements.url}" target="_blank">
             <button class="nutrients-btn">${supplements.name}</button></a>
             <br>이 영양제는 건강에 관심이 많은 ${supplements.pet_type}가 먹으면 좋아요!
-            <br> 이 영양제는 ${supplements.content}에 도움이 되요.<br>
+            <br> 이 영양제는 ${supplements.content}에 도움이 되요.
           `;
                         }
                     } else {
@@ -221,7 +221,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <br> <a href="${supplements.url}" target="_blank">
             <button class="nutrients-btn">${supplements.name}</button></a>
             <br>이 영양제는 ${supplements.disease} 질병이 있는 ${supplements.pet_type}가 먹으면 좋아요!
-            <br> 이 영양제는 ${supplements.content}에 도움이 되요.<br>
+            <br> 이 영양제는 ${supplements.content}에 도움이 되요.
           `;
                         }
                     }
@@ -291,16 +291,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 nutrientInfo += `
                   <br><br>🥣 ${nutrient.name} (${nutrient.content}당)
-                  <br>- 칼로리: ${nutrient.kcal}kcal
-                  <br>- 물: ${nutrient.water}g
-                  <br>- 단백질: ${nutrient.protein}g
-                  <br>- 지방: ${nutrient.fat}g
-                  <br>- 탄수화물: ${nutrient.carbohydrate}g
-                  <br>- 설탕: ${nutrient.sugar}g
-                  <br>- 식이섬유: ${nutrient.dietary_fiber}g
-                  <br>- 칼슘: ${nutrient.calcium}mg
-                  <br>- 나트륨: ${nutrient.sodium}mg
-                  <br>- 비타민: ${nutrient.vitamin}mg
+                  <br>- 칼로리 ${nutrient.kcal}kcal
+                  <br>- 물 ${nutrient.water}g
+                  <br>- 단백질 ${nutrient.protein}g
+                  <br>- 지방 ${nutrient.fat}g
+                  <br>- 탄수화물 ${nutrient.carbohydrate}g
+                  <br>- 설탕 ${nutrient.sugar}g
+                  <br>- 식이섬유 ${nutrient.dietary_fiber}g
+                  <br>- 칼슘 ${nutrient.calcium}mg
+                  <br>- 나트륨 ${nutrient.sodium}mg
+                  <br>- 비타민 ${nutrient.vitamin}mg
                 `;
             }
 
@@ -325,7 +325,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             let nutrientInfo = "";
 
-            nutrientInfo += "영양제 정보를 추천해드릴게요 :) <br>";
+            nutrientInfo += "영양제 정보를 추천해드릴게요 :)";
 
             if (Array.isArray(data.supplements) && data.supplements.length > 0) {
                 const firstDisease = data.supplements[0].disease; // 첫 번째 disease
@@ -338,7 +338,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <br> <a href="${supplements.url}" target="_blank">
             <button class="nutrients-btn">${supplements.name}</button></a>
             <br>이 영양제는 건강에 관심이 많은 ${supplements.pet_type}가 먹으면 좋아요!
-            <br> 이 영양제는 ${supplements.content}에 도움이 되요.<br>
+            <br> 이 영양제는 ${supplements.content}에 도움이 되요.
           `;
                     }
                 } else {
@@ -348,7 +348,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <br> <a href="${supplements.url}" target="_blank">
             <button class="nutrients-btn">${supplements.name}</button></a>
             <br>이 영양제는 ${supplements.disease} 질병이 있는 ${supplements.pet_type}가 먹으면 좋아요!
-            <br> 이 영양제는 ${supplements.content}에 도움이 되요.<br>
+            <br> 이 영양제는 ${supplements.content}에 도움이 되요.
           `;
                     }
                 }
