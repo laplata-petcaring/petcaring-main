@@ -356,7 +356,8 @@
     <p><strong>Tip:</strong>${data.info}</p>
 
 
-    <div id="paginations">
+<div class="contents">
+  <div id="paginations">
         <label for="regionSelect"><strong>지역 선택  </strong></label>
         <select id="regionSelect">
           <option value="0">전체</option>
@@ -379,14 +380,17 @@
         <div id="pagination" style=" display: flex; gap: 5px; align-items: center;">
 
         <div id="pageNumbers" style="display: flex; gap: 5px;"></div>
-    </div>
+        <div id="pageNumbers"></div>
+  </div>
 
-    <div id="pageNumbers></div>
-    <div id="list-place">
-      <h3 class="placeclass">${resultKey} 말고도 현재 위치와 가까운 반려동물 동반 장소를 추천해드릴게요</h3>
-      <div id="nearest-places-list">
-      </div> <!-- 여기에 JS로 출력 -->
+</div>
+
+ <div id="list-place">
+          <h2 class="placeclass">${resultKey} 말고도 현재 위치와 가까운 장소를 추천해드릴게요</h2>
+          <div id="nearest-places-list">
+          </div> <!-- 여기에 JS로 출력 -->
     </div>
+  </div>
   `;
 
         if (navigator.geolocation) {
