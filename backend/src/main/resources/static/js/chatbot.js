@@ -129,7 +129,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     // nutrients 데이터 추가
                     let nutrientsButtonsHTML = "";
                     if (Array.isArray(data.nutrients) && data.nutrients.length > 0) {
-                        responseText += "<br>🐱궁금한 영양 성분 정보를 클릭하세요.🐶";
+                        responseText += "<br><br>🐱궁금한 영양 성분 정보를 클릭하세요.🐶";
                         data.nutrients.forEach((nutrient) => {
                             nutrientsButtonsHTML += `<button class="nutrients-btn" data-name="${nutrient.name}">${nutrient.name}</button>`;
                         });
@@ -167,7 +167,7 @@ document.addEventListener("DOMContentLoaded", () => {
             // nutrients 데이터 추가
             let nutrientsButtonsHTML = "";
             if (Array.isArray(data.nutrients) && data.nutrients.length > 0) {
-                responseText += "<br>🐱궁금한 영양 성분 정보를 클릭하세요.🐶";
+                responseText += "<br><br>🐱궁금한 영양 성분 정보를 클릭하세요.🐶";
                 data.nutrients.forEach((nutrient) => {
                     nutrientsButtonsHTML += `<button class="nutrients-btn" data-name="${nutrient.name}">${nutrient.name}</button>`;
                 });
@@ -210,7 +210,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         supplementsInfo += `
             <br> <a href="${supplements.url}" target="_blank">
             <button class="nutrients-btn">💊 ${supplements.name}</button></a>
-            <br> 건강에 관심이 많은 ${supplements.pet_type}가 먹으면 좋아요.
+            건강에 관심이 많은 ${supplements.pet_type}가 먹으면 좋아요.
             <br> ${supplements.content}에 도움이 되요.<br>
           `;
                         }
@@ -220,7 +220,7 @@ document.addEventListener("DOMContentLoaded", () => {
                             supplementsInfo += `
             <br> <a href="${supplements.url}" target="_blank">
             <button class="nutrients-btn">💊 ${supplements.name}</button></a>
-            <br>${supplements.disease} 질병이 있는 ${supplements.pet_type}가 먹으면 좋아요.
+            ${supplements.disease} 질병이 있는 ${supplements.pet_type}가 먹으면 좋아요.
             <br>${supplements.content}에 도움이 되요.<br>
           `;
                         }
@@ -335,20 +335,20 @@ document.addEventListener("DOMContentLoaded", () => {
                     for (let i = 0; i < data.supplements.length; i++) {
                         const supplements = data.supplements[i];
                         nutrientInfo += `
-            <br> <a href="${supplements.url}" target="_blank">
-            <button class="nutrients-btn">${supplements.name}</button></a>
-            <br>이 영양제는 건강에 관심이 많은 ${supplements.pet_type}가 먹으면 좋아요!
-            <br> 이 영양제는 ${supplements.content}에 도움이 되요.
+            <br><br> <a href="${supplements.url}" target="_blank">
+            <button class="nutrients-btn">💊 ${supplements.name}</button></a>
+            건강에 관심이 많은 ${supplements.pet_type}가 먹으면 좋아요.
+            <br> ${supplements.content}에 도움이 되요.
           `;
                     }
                 } else {
                     for (let i = 0; i < data.supplements.length; i++) {
                         const supplements = data.supplements[i];
                         nutrientInfo += `
-            <br> <a href="${supplements.url}" target="_blank">
-            <button class="nutrients-btn">${supplements.name}</button></a>
-            <br>이 영양제는 ${supplements.disease} 질병이 있는 ${supplements.pet_type}가 먹으면 좋아요!
-            <br> 이 영양제는 ${supplements.content}에 도움이 되요.
+            <br><br> <a href="${supplements.url}" target="_blank">
+            <button class="nutrients-btn">💊 ${supplements.name}</button></a>
+            ${supplements.disease} 질병이 있는 ${supplements.pet_type}가 먹으면 좋아요.
+            <br>${supplements.content}에 도움이 되요.
           `;
                     }
                 }
