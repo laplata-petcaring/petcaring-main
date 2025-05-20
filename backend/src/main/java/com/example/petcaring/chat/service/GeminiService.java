@@ -173,6 +173,13 @@ public class GeminiService {
                 .map(payload -> (String) payload.get("text"))
                 .filter(Objects::nonNull)
                 .toList();
+        List<Map<String, Object>> salt = qdrantSearchService.hybridSearchByKeyword("나트륨");
+        List<String> salty = salt.stream()
+                .map(result -> (Map<String, Object>) result.get("payload"))
+                .filter(Objects::nonNull)
+                .map(payload -> (String) payload.get("text"))
+                .filter(Objects::nonNull)
+                .toList();
         if ("맞아요".equals(supplement) && "없습니다".equals(eat)) {
             if (pet.getDisease() != null && !pet.getDisease().trim().isEmpty()) {
                 // 반려동물에게 질병 정보가 있는 경우: 버튼 응답 생성
@@ -260,6 +267,8 @@ public class GeminiService {
                         """
                             단백질 정보: """ + prot +
                         """
+                            나트륨 정보: """ + salty +
+                        """
                         답변을 제공할 때 꼭 참고할 반려동물 정보:""" + petInfoPrompt +
                         """
                         이전 질문에 대한 응답:""" +previousResponse + """
@@ -314,6 +323,8 @@ public class GeminiService {
                                 지방 정보: """ + fat +
                         """
                                단백질 정보: """ + prot +
+                        """
+                               나트륨 정보: """ + salty +
                             """                            
                             분석 기준:
                             1. 참고한 내용이 결과에 잘 나타나도록 응답을 생성하고, 입력된 식재료와 유사한 식재료가 있다면, 사용자의 반려동물의 품종, 나이, 질병, 몸무게를 고려하여 1개 추천해 주세요.
@@ -380,6 +391,8 @@ public class GeminiService {
                                     지방 정보: """ + fat +
                             """
                                     단백질 정보: """ + prot +
+                            """
+                                    나트륨 정보: """ + salty +
                             """    
                             분석 기준:
                             1. 참고한 내용이 결과에 잘 나타나도록 응답을 생성하고, 사용자의 반려동물의 품종, 나이, 질병, 몸무게를 고려하여 위험하거나 섭취하지 않는 것이 좋을 경우, 해당 식재료명을 **가장 먼저** 언급해주세요.
@@ -417,6 +430,8 @@ public class GeminiService {
                                  지방 정보: """ + fat +
                             """
                                  단백질 정보: """ + prot +
+                            """
+                                나트륨 정보: """ + salty +
                             """
                             이전 질문에 대한 응답:""" +previousResponse + """    
                             분석 기준:
@@ -487,6 +502,8 @@ public class GeminiService {
                             """
                                 단백질 정보: """ + prot +
                             """
+                                나트륨 정보: """ + salty +
+                            """
                             영양성분표:
                             """ + nutrients + """
                             이전 질문에 대한 응답:""" +previousResponse + """    
@@ -527,6 +544,8 @@ public class GeminiService {
                                  지방 정보: """ + fat +
                             """
                                  단백질 정보: """ + prot +
+                            """
+                                나트륨 정보: """ + salty +
                             """
                             영양성분표:
                             """ + nutrients + """
