@@ -4,7 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const sendButton = document.getElementById("sendButton");
 
   const SERVER_URL =
-    "https://ca373687-94cf-4671-9415-a8847d6f93c1.mock.pstmn.io";
+      "https://ca373687-94cf-4671-9415-a8847d6f93c1.mock.pstmn.io";
 
   sendButton.addEventListener("click", sendMessage);
   userInput.addEventListener("keypress", (event) => {
@@ -61,43 +61,43 @@ document.addEventListener("DOMContentLoaded", () => {
 
           // 버튼 내용 한번에 이어서 출력하기
           simulateTypingEffect(
-            responseText,
-            "bot-message",
-            true,
-            nutrientsButtonsHTML,
-            () => {
-              // 영양제 버튼 클릭 이벤트 추가
-              const nutrientButtons =
-                document.querySelectorAll(".nutrients-btn");
-              nutrientButtons.forEach((button) => {
-                button.addEventListener("click", async () => {
-                  const action = button.getAttribute("data-action");
-                  console.log("선택한 action:", action);
+              responseText,
+              "bot-message",
+              true,
+              nutrientsButtonsHTML,
+              () => {
+                // 영양제 버튼 클릭 이벤트 추가
+                const nutrientButtons =
+                    document.querySelectorAll(".nutrients-btn");
+                nutrientButtons.forEach((button) => {
+                  button.addEventListener("click", async () => {
+                    const action = button.getAttribute("data-action");
+                    console.log("선택한 action:", action);
 
-                  const POST_URL =
-                    "https://12bd2556-816f-4d01-b9dc-2eb337f4d255.mock.pstmn.io/api/chat/suppliment"; // 실제 서버 주소로 바꿔야 함
-                  const requestData = { action: action }; // 서버에 보낼 데이터 예시
+                    const POST_URL =
+                        "https://12bd2556-816f-4d01-b9dc-2eb337f4d255.mock.pstmn.io/api/chat/suppliment"; // 실제 서버 주소로 바꿔야 함
+                    const requestData = { action: action }; // 서버에 보낼 데이터 예시
 
-                  try {
-                    const response = await fetch(POST_URL, {
-                      method: "POST",
-                      headers: { "Content-Type": "application/json" },
-                      body: JSON.stringify(requestData),
-                    });
+                    try {
+                      const response = await fetch(POST_URL, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(requestData),
+                      });
 
-                    const result = await response.json();
-                    console.log("서버 응답:", result);
+                      const result = await response.json();
+                      console.log("서버 응답:", result);
 
-                    // 서버 응답 처리 (예: 화면에 추가로 출력)
-                    displaySupplements(result);
-                  } catch (error) {
-                    console.error("POST 요청 중 에러:", error);
-                  }
+                      // 서버 응답 처리 (예: 화면에 추가로 출력)
+                      displaySupplements(result);
+                    } catch (error) {
+                      console.error("POST 요청 중 에러:", error);
+                    }
+                  });
                 });
-              });
 
-              chatBox.scrollTop = chatBox.scrollHeight;
-            }
+                chatBox.scrollTop = chatBox.scrollHeight;
+              }
           );
         }
       } else if (data.response) {
@@ -112,7 +112,7 @@ document.addEventListener("DOMContentLoaded", () => {
       } else if (data.geminiResponse) {
         // geminiResponse 응답 처리
         let responseText =
-          data.geminiResponse || "서버에서 응답을 받지 못했습니다.";
+            data.geminiResponse || "서버에서 응답을 받지 못했습니다.";
 
         // nutrients 버튼 HTML 준비
         let nutrientsButtonsHTML = "";
@@ -125,22 +125,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // 텍스트 타이핑 → 끝나면 버튼 추가
         simulateTypingEffect(
-          responseText,
-          "bot-message",
-          true,
-          nutrientsButtonsHTML,
-          () => {
-            // nutrients 버튼 클릭 이벤트 추가
-            const nutrientButtons = document.querySelectorAll(".nutrients-btn");
-            nutrientButtons.forEach((button) => {
-              button.addEventListener("click", async () => {
-                const nutrientName = button.getAttribute("data-name");
-                await fetchNutrientInfo(nutrientName);
+            responseText,
+            "bot-message",
+            true,
+            nutrientsButtonsHTML,
+            () => {
+              // nutrients 버튼 클릭 이벤트 추가
+              const nutrientButtons = document.querySelectorAll(".nutrients-btn");
+              nutrientButtons.forEach((button) => {
+                button.addEventListener("click", async () => {
+                  const nutrientName = button.getAttribute("data-name");
+                  await fetchNutrientInfo(nutrientName);
+                });
               });
-            });
 
-            chatBox.scrollTop = chatBox.scrollHeight;
-          }
+              chatBox.scrollTop = chatBox.scrollHeight;
+            }
         );
       } else if (data.supplements) {
         //데이터에 서플리먼츠 있을 경우우
@@ -194,8 +194,8 @@ document.addEventListener("DOMContentLoaded", () => {
     } catch (error) {
       console.error("에러 발생:", error);
       appendMessage(
-        "서버 오류가 발생했습니다. 다시 시도해 주세요.",
-        "bot-message"
+          "서버 오류가 발생했습니다. 다시 시도해 주세요.",
+          "bot-message"
       );
     }
 
@@ -205,7 +205,7 @@ document.addEventListener("DOMContentLoaded", () => {
   async function fetchNutrientInfo(nutrientName) {
     try {
       const url = `${SERVER_URL}/api/chat/search?petId={petId}&keyword=${encodeURIComponent(
-        nutrientName
+          nutrientName
       )}`;
       const response = await fetch(url);
       if (!response.ok) throw new Error(`서버 오류: ${response.status}`);
@@ -264,9 +264,9 @@ document.addEventListener("DOMContentLoaded", () => {
             const supplements = data.supplements[i];
             nutrientInfo += `
             <br> <a href="${supplements.url}" target="_blank">
-            <button class="nutrients-btn">${supplements.name}</button></a>
-            <br>이 영양제는 건강에 관심이 많은 ${supplements.pet_type}가 먹으면 좋아요!
-            <br> 이 영양제는 ${supplements.content}에 도움이 되요.<br>
+            <button class="nutrients-btn">💊 ${supplements.name}</button></a>
+            <br> 건강에 관심이 많은 ${supplements.pet_type}가 먹으면 좋아요.
+            <br> ${supplements.content}에 도움이 되요.<br>
           `;
           }
         } else {
@@ -274,9 +274,9 @@ document.addEventListener("DOMContentLoaded", () => {
             const supplements = data.supplements[i];
             nutrientInfo += `
             <br> <a href="${supplements.url}" target="_blank">
-            <button class="nutrients-btn">${supplements.name}</button></a>
-            <br>이 영양제는 ${supplements.disease} 질병이 있는 ${supplements.pet_type}가 먹으면 좋아요!
-            <br> 이 영양제는 ${supplements.content}에 도움이 되요.<br>
+            <button class="nutrients-btn">💊 ${supplements.name}</button></a>
+            <br>${supplements.disease} 질병이 있는 ${supplements.pet_type}가 먹으면 좋아요.
+            <br>${supplements.content}에 도움이 되요.<br>
           `;
           }
         }
@@ -303,11 +303,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 타이핑 효과 함수
   function simulateTypingEffect(
-    text,
-    className,
-    isHTML = false,
-    nutrientsButtonsHTML = "",
-    callback
+      text,
+      className,
+      isHTML = false,
+      nutrientsButtonsHTML = "",
+      callback
   ) {
     const message = document.createElement("div");
     message.className = `message ${className}`;

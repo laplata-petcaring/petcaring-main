@@ -33,6 +33,9 @@ public class Answer {
     @Column(name = "userId")
     private String userId;
 
+    @Column(name = "nickname")
+    private String nickname;
+
     @CreatedDate
     @Column(name = "date", updatable = false)
     private LocalDateTime date;

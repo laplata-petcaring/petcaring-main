@@ -189,7 +189,7 @@
         },
         테마파크: {
             img: "/img/propose_6.png",
-            desc: "댕댕이랑랑 특별한 추억을 남기고 싶다면 여기!",
+            desc: "댕댕이랑 특별한 추억을 남기고 싶다면 여기!",
             info: "테마파크에서 사진을 여러장 남겨보세요.",
         },
         유원지: {
@@ -199,8 +199,8 @@
         },
         관광지: {
             img: "/img/propose_8.png",
-            desc: "춘천의 강변을 따라 산책하며 힐링해요.",
-            info: "물놀이나 보트도 가능한지 확인해보세요.",
+            desc: "관광지에서 새로운 경험을 하고 추억을 쌓으세요.",
+            info: "예쁜 사진을 위한 일회용 카메라 준비는 필수에요!",
         },
         펜션: {
             img: "/img/propose_9.png",
@@ -249,6 +249,7 @@
         selectedRegionNumber = parseInt(regionSelect.value);
 
         const resultTitle = document.querySelector("#result h2");
+
         if (resultTitle) {
             const categoryText = resultTitle.textContent.replace(
                 "추천 장소: ",
@@ -290,7 +291,7 @@
 
                     localInfoContainer.innerHTML = `
                 <h3>📍 ${category} 관련 지역 정보</h3>
-                ${infoHTML || "<p>관련 지역 정보가 없습니다.</p>"}
+                ${infoHTML || "<p>해당 위치에는 추천 장소가 없습니다.</p>"}
               `;
                 })
                 .catch((error) => {
@@ -354,33 +355,138 @@
     <p><strong>${data.desc}</strong></p>
     <p><strong>Tip:</strong>${data.info}</p>
 
-    <label for="regionSelect">지역 선택: </label>
-    <select id="regionSelect">
-      <option value="0">전체</option>
-      <option value="1">경기도</option>
-      <option value="2">서울특별시</option>
-      <option value="3">인천광역시</option>
-      <option value="4">강원도</option>
-      <option value="5">대전광역시</option>
-      <option value="6">세종특별자치시</option>
-      <option value="7">충청북도</option>
-      <option value="8">광주광역시</option>
-      <option value="9">전라도</option>
-      <option value="10">울산광역시</option>
-      <option value="11">충청남도</option>
-      <option value="12">부산광역시</option>
-      <option value="13">경상도</option>
-      <option value="14">제주특별자치도</option>
-    </select>
-    <div id="localInfoContainer">지역 정보를 불러오는 중...</div>
-    <div id="pagination" style="margin-top: 10px; display: flex; gap: 5px; align-items: center;">
-    <div id="pageNumbers" style="display: flex; gap: 5px;"></div>
 
+<div class="contents">
+  <div id="paginations">
+        <label for="regionSelect"><strong>지역 선택  </strong></label>
+        <select id="regionSelect">
+          <option value="0">전체</option>
+          <option value="1">경기도</option>
+          <option value="2">서울특별시</option>
+          <option value="3">인천광역시</option>
+          <option value="4">강원도</option>
+          <option value="5">대전광역시</option>
+          <option value="6">세종특별자치시</option>
+          <option value="7">충청북도</option>
+          <option value="8">광주광역시</option>
+          <option value="9">전라도</option>
+          <option value="10">울산광역시</option>
+          <option value="11">충청남도</option>
+          <option value="12">부산광역시</option>
+          <option value="13">경상도</option>
+          <option value="14">제주특별자치도</option>
+        </select>
+        <div id="localInfoContainer">지역 정보를 불러오는 중...</div>
+        <div id="pagination" style=" display: flex; gap: 5px; align-items: center;">
+
+        <div id="pageNumbers" style="display: flex; gap: 5px;"></div>
+        <div id="pageNumbers"></div>
+  </div>
+
+</div>
+
+ <div id="list-place">
+          <h2 class="placeclass">${resultKey} 말고도 현재 위치와 가까운 장소를 추천해드릴게요</h2>
+          <div id="nearest-places-list">
+          </div> <!-- 여기에 JS로 출력 -->
     </div>
-
-
-    <div id="pageNumbers></div>
+  </div>
   `;
+
+        if (navigator.geolocation) {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    function (position) {
+                        const latitude = position.coords.latitude;
+                        const longitude = position.coords.longitude;
+
+                        console.log(
+                            "📍 위치 정보 받아옴 >> 위도:",
+                            latitude,
+                            "경도:",
+                            longitude
+                        );
+
+                        // 백엔드 API 요청
+                        fetch(
+                            "/api/nearest-places",
+                            {
+                                method: "POST",
+                                headers: {
+                                    "Content-Type": "application/json",
+                                },
+                                body: JSON.stringify({latitude, longitude}),
+                            }
+                        )
+                            .then((response) => {
+                                if (!response.ok) {
+                                    throw new Error("서버 응답 오류");
+                                }
+                                return response.json(); // ✅ JSON 파싱
+                            })
+                            .then((data) => {
+                                // ✅ 여기서 data는 장소 배열이야!
+                                console.log("✅ 백엔드에서 받은 장소 데이터:", data);
+
+                                const container = document.getElementById(
+                                    "nearest-places-list"
+                                );
+                                container.innerHTML = "";
+
+                                data.forEach((place) => {
+                                    const placeElement = document.createElement("div");
+                                    placeElement.classList.add("place-item");
+
+                                    placeElement.innerHTML = `
+                        <div class="place-item">
+                              <h3 class="place-name">${place.name}</h3>
+                              <p class="place-address">📍 ${place.address}</p>
+                              <p class="place-category">🏷️ ${place.category}</p>
+                              <a class="place-link" href="${place.url}" target="_blank">🔗 상세 보기</a>
+
+                        </div>
+
+                      `;
+
+                                    container.appendChild(placeElement);
+                                });
+                            })
+                            .catch((error) => {
+                                console.error("❌ fetch 중 오류 발생:", error);
+                                // 네트워크 오류 등 다른 오류 처리
+                                const container = document.getElementById("nearest-places-list");
+                                container.innerHTML = `<p class="error-message">❌ 주변 장소 정보를 가져오는데 실패했습니다.</p>`;
+                            });
+                    },
+                    function (error) {
+                        console.error("❌ 위치 정보를 가져오지 못했습니다:", error);
+                        const container = document.getElementById("nearest-places-list");
+                        let errorMessage = "";
+
+                        switch (error.code) {
+                            case error.PERMISSION_DENIED:
+                                errorMessage = "⚠️ 위치 정보 접근 권한이 거부되었습니다.<br>주변 장소 기능을 사용하시려면 브라우저 설정에서 위치 정보 접근을 허용해주세요.";
+                                // 추가적으로 사용자에게 권한 설정 방법을 안내하는 링크나 버튼을 제공할 수 있습니다.
+                                break;
+                            case error.POSITION_UNAVAILABLE:
+                                errorMessage = "📡 현재 위치 정보를 사용할 수 없습니다.<br>네트워크 연결 상태를 확인하거나 잠시 후 다시 시도해주세요.";
+                                break;
+                            case error.TIMEOUT:
+                                errorMessage = "⏳ 위치 정보를 가져오는 데 시간이 초과되었습니다.<br>잠시 후 다시 시도해주세요.";
+                                break;
+                            default:
+                                errorMessage = "📍 알 수 없는 오류로 인해 위치 정보를 가져올 수 없습니다.";
+                        }
+                        container.innerHTML = `<p class="error-message">${errorMessage}</p>`;
+                    }
+                );
+            }
+        }
+        else {
+            console.error("❌ 이 브라우저는 Geolocation을 지원하지 않습니다.");
+            const container = document.getElementById("nearest-places-list");
+            container.innerHTML = `<p class="error-message">❌ 이 브라우저는 위치 정보 기능을 지원하지 않습니다.</p>`;
+        }
 
         const regionSelect = document.getElementById("regionSelect");
 

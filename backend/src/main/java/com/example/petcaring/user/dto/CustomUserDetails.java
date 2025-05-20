@@ -52,6 +52,9 @@ public class CustomUserDetails implements UserDetails {
         return user.getUserId();
     }
 
+    public String getNickname() {
+        return user.getNickName();
+    }
     @Override
     public boolean isAccountNonExpired() {
         return true;
