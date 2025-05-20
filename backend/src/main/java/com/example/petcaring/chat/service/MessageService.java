@@ -76,10 +76,11 @@ public class MessageService {
             boolean isNegativeResponse = false;
             if (response != null) {
                 String lowerCaseResponse = response.toLowerCase();
-                if (lowerCaseResponse.contains("적합하지 않습니다") ||
-                        lowerCaseResponse.contains("먹이지 마세요") ||
-                        lowerCaseResponse.contains("추천하지 않습니다") ||
-                        lowerCaseResponse.equals("안됩니다")) {
+                if (lowerCaseResponse.contains("않습니다") ||
+                        lowerCaseResponse.contains("마세요") ||
+                        lowerCaseResponse.contains("좋지 않은") ||
+                        lowerCaseResponse.equals("안됩니다") ||
+                        lowerCaseResponse.equals("피해야")) {
                     isNegativeResponse = true;
                 }
             }
