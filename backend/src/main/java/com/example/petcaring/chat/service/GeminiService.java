@@ -130,18 +130,49 @@ public class GeminiService {
         );
         String supplement  = getGeminiResponse(keyword + "라는 문장에서 '영양제를 뭘 먹여야 해요?' 또는 '영양제 추천해주세요.' 라는 문장과 같은 의미나 맥락이라면 맞아요.를 출력하고," +
                 "다른 맥락이면 없습니다.를 출력해주세요.");
+        String place = getGeminiResponse(
+                keyword + "라는 문장이 '어디로 놀러가야 할까요?' 또는 '장소 추천해주세요.' 라는 문장과 같은 의미나 맥락이라면 맞아요.를 출력하고, " +
+                        "다른 맥락이라면 없습니다.를 출력해주세요."
+        );
         food = food.trim().replaceAll("[^가-힣a-zA-Z0-9]", "");
         eat = eat.trim().replaceAll("[^가-힣a-zA-Z0-9]", "");
         supplement = supplement.trim().replaceAll("[^가-힣a-zA-Z0-9]", "");
+        place = place.trim().replaceAll("[^가-힣a-zA-Z0-9]", "");
         System.out.println("푸드: " +food);
         System.out.println("잇: " +eat);
         System.out.println("영양제: " + supplement);
+        System.out.println("장소 추천: " + place);
 
         String prompt;
         String response;
 
+        if("맞아요".equals(place)){
+            return "펫트레블 서비스를 이용해보세요! 어디로 가면 좋을 지 추천해드립니다~!";
+        }
+
         String contextPrompt = messageService.buildContextualPrompt(food, petId);
 
+        List<Map<String, Object>> carbohycrate = qdrantSearchService.hybridSearchByKeyword("탄수화물");
+        List<String> carbo = carbohycrate.stream()
+                .map(result -> (Map<String, Object>) result.get("payload"))
+                .filter(Objects::nonNull)
+                .map(payload -> (String) payload.get("text"))
+                .filter(Objects::nonNull)
+                .toList();
+        List<Map<String, Object>> searchResult = qdrantSearchService.hybridSearchByKeyword("지방");
+        List<String> fat = searchResult.stream()
+                .map(result -> (Map<String, Object>) result.get("payload"))
+                .filter(Objects::nonNull)
+                .map(payload -> (String) payload.get("text"))
+                .filter(Objects::nonNull)
+                .toList();
+        List<Map<String, Object>> protein = qdrantSearchService.hybridSearchByKeyword("단백질");
+        List<String> prot = protein.stream()
+                .map(result -> (Map<String, Object>) result.get("payload"))
+                .filter(Objects::nonNull)
+                .map(payload -> (String) payload.get("text"))
+                .filter(Objects::nonNull)
+                .toList();
         if ("맞아요".equals(supplement) && "없습니다".equals(eat)) {
             if (pet.getDisease() != null && !pet.getDisease().trim().isEmpty()) {
                 // 반려동물에게 질병 정보가 있는 경우: 버튼 응답 생성
@@ -163,41 +194,20 @@ public class GeminiService {
         List<String> texts2 = null;
         List<String> texts3 = null;
         if ("없습니다".equals(food) && "없습니다".equals(eat) && "없습니다".equals(supplement)) {
-            if(petDisease != null) {
-                List<Map<String, Object>> searchResults2 = qdrantSearchService.hybridSearchByKeyword(petDisease);
-                texts2 = searchResults2.stream()
-                        .map(result -> (Map<String, Object>) result.get("payload"))
-                        .filter(Objects::nonNull)
-                        .map(payload -> (String) payload.get("text"))
-                        .filter(Objects::nonNull)
-                        .toList();
+            if (petDisease != null) {
+                prompt =
+                        """
+                                이번 질문은: """ + keyword + """
+                                당신은 반려동물 전문가입니다. 위 질문은 사용자가 궁금해하는 사항입니다. 답변에 사료 이야기는 절대 하지 마세요.
+                                전체 응답 길이는 4줄 이내로 해주세요.
+                                수의사와 상담하세요 와 같은 문구를 사용하지 않고 신뢰할 수 있는 내용으로만 대답해주세요.        
+                                    추가 조건:
+                                    - 분석 결과는 사람도 쉽게 이해할 수 있게 작성하세요.
+                                    - 각 문장은 별도의 문단으로 구분하고, 총 2줄로 요약하세요.
+                                """;
+                response = getGeminiResponseWithPet(petId, prompt);
+                return response;
             }
-            if(old != null){
-                List<Map<String, Object>> searchResults2 = qdrantSearchService.hybridSearchByKeyword(old);
-                texts3 = searchResults2.stream()
-                        .map(result -> (Map<String, Object>) result.get("payload"))
-                        .filter(Objects::nonNull)
-                        .map(payload -> (String) payload.get("text"))
-                        .filter(Objects::nonNull)
-                        .toList();
-            }
-            prompt = """ 
-                    이전 질문에 대한 응답:""" +previousResponse +
-                    """
-                            답변을 제공할 때 꼭 참고할 질병 관련 내용:""" + texts2 +
-                    """
-                            꼭 참고할 나이가 많은 반려동물에 대한 내용""" + texts3 +
-                    """
-                    이번 질문은: """ + keyword + """
-                    당신은 반려동물 전문가입니다. 위 질문은 사용자가 궁금해하는 사항입니다. 답변에 사료 이야기는 절대 하지 마세요.
-                    참고한 내용이 결과에 잘 나타나도록 응답을 생성하고, 전체 응답 길이는 4줄 이내로 해주세요.
-                    수의사와 상담하세요 와 같은 문구를 사용하지 않고 꼭 참고할 내용에 들어있는 내용을 반영하여 대답해주세요.        
-                        추가 조건:
-                        - 분석 결과는 사람도 쉽게 이해할 수 있게 작성하세요.
-                        - 각 문장은 별도의 문단으로 구분하고, 총 2줄로 요약하세요.
-                    """;
-            response = getGeminiResponseWithPet(petId, prompt);
-            return response;
         }
 
         Message message = new Message();
@@ -243,6 +253,12 @@ public class GeminiService {
                             답변을 제공할 때 꼭 참고할 질병 관련 내용:""" + texts2 +
                         """
                             꼭 참고할 나이가 많은 반려동물에 대한 내용""" + texts3 +
+                        """
+                            탄수화물 정보: """ + carbo +
+                        """
+                            지방 정보: """ + fat +
+                        """
+                            단백질 정보: """ + prot +
                         """
                         답변을 제공할 때 꼭 참고할 반려동물 정보:""" + petInfoPrompt +
                         """
@@ -292,6 +308,12 @@ public class GeminiService {
                             꼭 참고할 나이가 많은 반려동물에 대한 내용""" + texts3 +
                         """
                         답변을 제공할 때 꼭 참고할 반려동물 정보:""" + petInfoPrompt +
+                        """
+                               탄수화물 정보: """ + carbo +
+                        """
+                                지방 정보: """ + fat +
+                        """
+                               단백질 정보: """ + prot +
                             """                            
                             분석 기준:
                             1. 참고한 내용이 결과에 잘 나타나도록 응답을 생성하고, 입력된 식재료와 유사한 식재료가 있다면, 사용자의 반려동물의 품종, 나이, 질병, 몸무게를 고려하여 1개 추천해 주세요.
@@ -351,7 +373,14 @@ public class GeminiService {
                             답변을 제공할 때 꼭 참고할 질병 관련 내용:""" + texts2 + """
                             꼭 참고할 나이가 많은 반려동물에 대한 내용""" + texts3 +
                             """
-                            이전 질문에 대한 응답:""" +previousResponse + """    
+                            이전 질문에 대한 응답:""" +previousResponse +
+                            """
+                                    탄수화물 정보: """ + carbo +
+                            """
+                                    지방 정보: """ + fat +
+                            """
+                                    단백질 정보: """ + prot +
+                            """    
                             분석 기준:
                             1. 참고한 내용이 결과에 잘 나타나도록 응답을 생성하고, 사용자의 반려동물의 품종, 나이, 질병, 몸무게를 고려하여 위험하거나 섭취하지 않는 것이 좋을 경우, 해당 식재료명을 **가장 먼저** 언급해주세요.
                                그리고 적절한 하루 급여량과 급여 시 주의사항을 한문장 이내로 알려주세요. 전체 응답 길이는 8줄 이내로 해주세요. 답변에는 사료를 절대 언급하지 마세요.
@@ -382,6 +411,12 @@ public class GeminiService {
                             """
                             답변을 제공할 때 꼭 참고할 질병 관련 내용:""" + texts2 + """
                             꼭 참고할 나이가 많은 반려동물에 대한 내용""" + texts3 +
+                            """
+                                 탄수화물 정보: """ + carbo +
+                            """
+                                 지방 정보: """ + fat +
+                            """
+                                 단백질 정보: """ + prot +
                             """
                             이전 질문에 대한 응답:""" +previousResponse + """    
                             분석 기준:
@@ -446,6 +481,12 @@ public class GeminiService {
                             """
                             꼭 참고할 나이가 많은 반려동물에 대한 내용""" + texts3 +
                             """
+                                탄수화물 정보: """ + carbo +
+                            """
+                                지방 정보: """ + fat +
+                            """
+                                단백질 정보: """ + prot +
+                            """
                             영양성분표:
                             """ + nutrients + """
                             이전 질문에 대한 응답:""" +previousResponse + """    
@@ -480,6 +521,12 @@ public class GeminiService {
                             답변을 제공할 때 꼭 참고할 질병 관련 내용:""" + texts2 +
                             """
                             꼭 참고할 나이가 많은 반려동물에 대한 내용""" + texts3 +
+                            """
+                                 탄수화물 정보: """ + carbo +
+                            """
+                                 지방 정보: """ + fat +
+                            """
+                                 단백질 정보: """ + prot +
                             """
                             영양성분표:
                             """ + nutrients + """

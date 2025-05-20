@@ -70,14 +70,29 @@ public class MessageService {
         List<String> previousIngredientKeywords = new ArrayList<>();
         for (Message chat : todayChats) {
             String previousKeyword = chat.getMessage();
-            String extractedKeyword = keywordExtractService.getIngredientKeywordFromText(previousKeyword);
-            extractedKeyword = extractedKeyword.trim().replaceAll("[^가-힣a-zA-Z0-9]", "");
-            if ("없습니다".equals(extractedKeyword)) {
-                extractedKeyword = keywordExtractService.getIngredientKeywordFromResponse(chat.getResponse());
-                extractedKeyword = extractedKeyword.trim().replaceAll("[^가-힣a-zA-Z0-9]", "");
+            String response = chat.getResponse();
+
+            // 부정적인 응답이 포함되어 있는지 확인
+            boolean isNegativeResponse = false;
+            if (response != null) {
+                String lowerCaseResponse = response.toLowerCase();
+                if (lowerCaseResponse.contains("적합하지 않습니다") ||
+                        lowerCaseResponse.contains("먹이지 마세요") ||
+                        lowerCaseResponse.contains("추천하지 않습니다") ||
+                        lowerCaseResponse.equals("안됩니다")) {
+                    isNegativeResponse = true;
+                }
             }
-            if (!extractedKeyword.isEmpty() && !"없습니다".equals(extractedKeyword)) {
-                previousIngredientKeywords.add(extractedKeyword);
+            if (!isNegativeResponse) {
+                String extractedKeyword = keywordExtractService.getIngredientKeywordFromText(previousKeyword);
+                extractedKeyword = extractedKeyword.trim().replaceAll("[^가-힣a-zA-Z0-9]", "");
+                if ("없습니다".equals(extractedKeyword)) {
+                    extractedKeyword = keywordExtractService.getIngredientKeywordFromResponse(chat.getResponse());
+                    extractedKeyword = extractedKeyword.trim().replaceAll("[^가-힣a-zA-Z0-9]", "");
+                }
+                if (!extractedKeyword.isEmpty() && !"없습니다".equals(extractedKeyword)) {
+                    previousIngredientKeywords.add(extractedKeyword);
+                }
             }
         }
 
