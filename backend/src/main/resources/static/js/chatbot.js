@@ -239,9 +239,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
             chatBox.scrollTop = chatBox.scrollHeight;
         } catch (error) {
-            console.error("에러 발생:", error);
+            console.error("로그인이 필요합니다.:", error);
             appendMessage(
-                "서버 오류가 발생했습니다. 다시 시도해 주세요.",
+                "로그인을 진행한 후 사용해주세요!",
                 "bot-message"
             );
         }

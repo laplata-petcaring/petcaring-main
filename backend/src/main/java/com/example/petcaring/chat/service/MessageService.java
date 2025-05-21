@@ -131,7 +131,7 @@ public class MessageService {
             if (!allCommonNutrients.isEmpty()) {
                 String previousIngredientsStr = String.join(", ", previousIngredientKeywords);
                 return String.format("""
-                    오늘  '%s'을 먹였다면, '%s'을 연속 섭취 시 '%s' 성분의 과다 섭취에 주의가 필요합니다.
+                    아까 '%s'를 먹였다면, '%s'를 연속 섭취 시 '%s' 성분의 과다 섭취에 주의가 필요합니다.
                 """, previousIngredientsStr, currentKeyword, String.join(", ", allCommonNutrients));
             }
         }
@@ -149,7 +149,7 @@ public class MessageService {
             String compareNutrient = keywordExtractService.extractMajorNutrients(previousNutrientInfo, currentNutrientsInfo);
 
             return String.format("""
-                 오늘 '%s'을 먹였다면, 질문을 주신 '%s'과 비교했을 때, \n '%s'
+                 아까 '%s'을 먹였다면, 질문을 주신 '%s'과 비교했을 때, \n '%s'
             """, previousIngredientKeyword, currentKeyword, compareNutrient);
         }
 
