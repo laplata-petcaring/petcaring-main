@@ -51,7 +51,7 @@ document.addEventListener("DOMContentLoaded", () => {
             title.textContent = post.title;
 
             const author = document.createElement("p");
-            author.textContent = ` ${post.name}`;
+            author.textContent = ` ${post.nickname}`;
             author.classList.add("author");
 
             const createdAt = document.createElement("p");
@@ -172,7 +172,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     const commenterSpan = document.createElement("span");
                     commenterSpan.classList.add("commenter");
-                    commenterSpan.textContent = ` ${answer.userId}`;
+                    commenterSpan.textContent = ` ${answer.nickname}`;
 
                     const dateSpan = document.createElement("span");
                     dateSpan.classList.add("date");

@@ -19,7 +19,6 @@ public class EmbeddingClient {
     public List<Double> requestEmbedding(String text) throws Exception {
         try (CloseableHttpClient client = HttpClients.createDefault()) {
             HttpPost post = new HttpPost("http://localhost:5000/embed");
-            //"http://43.202.9.123:8000/embed"
             String json = objectMapper.writeValueAsString(Map.of("text", text));
             post.setEntity(new StringEntity(json, ContentType.APPLICATION_JSON));
 

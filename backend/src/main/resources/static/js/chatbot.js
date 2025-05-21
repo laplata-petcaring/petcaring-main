@@ -118,7 +118,48 @@ document.addEventListener("DOMContentLoaded", () => {
             } else if (data.response) {
                 console.log(data);
                 appendMessage(data.response, "bot-message", true); // ← isHTML true로 설정!
-            } else if (data.geminiResponse) {
+            } else if (data.prompt) {
+                //데이터에 프롬프트 있는 경우
+                //console.log(data);
+                if(data.nutrients){
+                    appendMessage(data.prompt, "bot-message", true); // ← isHTML true로 설정!
+                    let responseText =
+                        data.geminiResponse || "로그인을 진행한 후 반려동물 정보를 등록해주세요.";
+
+                    // nutrients 데이터 추가
+                    let nutrientsButtonsHTML = "";
+                    if (Array.isArray(data.nutrients) && data.nutrients.length > 0) {
+                        responseText += "<br><br>🐱궁금한 영양 성분 정보를 클릭하세요.🐶";
+                        data.nutrients.forEach((nutrient) => {
+                            nutrientsButtonsHTML += `<button class="nutrients-btn" data-name="${nutrient.name}">${nutrient.name}</button>`;
+                        });
+                    }
+
+                    // 텍스트 타이핑 → 끝나면 버튼 추가
+                    simulateTypingEffect(
+                        responseText,
+                        "bot-message",
+                        true,
+                        nutrientsButtonsHTML,
+                        () => {
+                            // nutrients 버튼 클릭 이벤트 추가
+                            const nutrientButtons = document.querySelectorAll(".nutrients-btn");
+                            nutrientButtons.forEach((button) => {
+                                button.addEventListener("click", async () => {
+                                    const nutrientName = button.getAttribute("data-name");
+                                    await fetchNutrientInfo(nutrientName);
+                                });
+                            });
+
+                            chatBox.scrollTop = chatBox.scrollHeight;
+                        }
+                    );
+                }else{
+                    appendMessage(data.prompt, "bot-message", true); // ← isHTML true로 설정!
+                    appendMessage(data.geminiResponse, "bot-message", true); // ← isHTML true로 설정!
+                }
+
+            }else if (data.geminiResponse) {
                 // geminiResponse 응답 처리
                 let responseText =
                     data.geminiResponse || "로그인을 진행한 후 반려동물 정보를 등록해주세요.";
@@ -128,7 +169,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (Array.isArray(data.nutrients) && data.nutrients.length > 0) {
                 responseText += "<br><br>🐱궁금한 영양 성분 정보를 클릭하세요.🐶";
                 data.nutrients.forEach((nutrient) => {
-                    nutrientsButtonsHTML += `<br><button class="nutrients-btn" data-name="${nutrient.name}">${nutrient.name}</button>`;
+                    nutrientsButtonsHTML += `<button class="nutrients-btn" data-name="${nutrient.name}">${nutrient.name}</button>`;
                 });
             }
 
@@ -144,36 +185,33 @@ document.addEventListener("DOMContentLoaded", () => {
                     nutrientButtons.forEach((button) => {
                         button.addEventListener("click", async () => {
                             const nutrientName = button.getAttribute("data-name");
-                            fetchNutrientInfo(nutrientName);
+                            await fetchNutrientInfo(nutrientName);
                         });
                     });
 
                     chatBox.scrollTop = chatBox.scrollHeight;
                 }
             );
-        } else if (data.response) {
-                console.log(data);
-                appendMessage(data.response, "bot-message", true); // ← isHTML true로 설정!
-            } else if (data.supplements) {
-                console.log(data.supplements);
+        } else if (data.supplements) {
+            console.log(data.supplements);
 
-                // 선언 먼저
-                let supplementsInfo = "";
+            // 선언 먼저
+            let supplementsInfo = "";
 
-                supplementsInfo += "영양제 정보를 추천해드릴게요 :) <br>";
+            supplementsInfo += "영양제 정보를 추천해드릴게요 :)";
 
-                if (Array.isArray(data.supplements) && data.supplements.length > 0) {
-                    const firstDisease = data.supplements[0].disease; // 첫 번째 disease
+            if (Array.isArray(data.supplements) && data.supplements.length > 0) {
+                const firstDisease = data.supplements[0].disease; // 첫 번째 disease
 
-                    if (firstDisease === "없음") {
-                        //질병이 없음인 경우.
-                        for (let i = 0; i < data.supplements.length; i++) {
-                            const supplements = data.supplements[i];
-                            supplementsInfo += `
+                if (firstDisease === "없음") {
+                    //질병이 없음인 경우.
+                    for (let i = 0; i < data.supplements.length; i++) {
+                        const supplements = data.supplements[i];
+                        supplementsInfo += `
             <br> <a href="${supplements.url}" target="_blank">
-            <button class="nutrients-btn">${supplements.name}</button></a>
-            <br>이 영양제는 건강에 관심이 많은 ${supplements.pet_type}가 먹으면 좋아요!
-            <br> 이 영양제는 ${supplements.content}에 도움이 되요.<br>
+            <button class="nutrients-btn">💊 ${supplements.name}</button></a>
+            건강에 관심이 많은 ${supplements.pet_type}가 먹으면 좋아요.
+            <br> ${supplements.content}에 도움이 되요.<br>
           `;
                         }
                     } else {
@@ -181,9 +219,9 @@ document.addEventListener("DOMContentLoaded", () => {
                             const supplements = data.supplements[i];
                             supplementsInfo += `
             <br> <a href="${supplements.url}" target="_blank">
-            <button class="nutrients-btn">${supplements.name}</button></a>
-            <br>이 영양제는 ${supplements.disease} 질병이 있는 ${supplements.pet_type}가 먹으면 좋아요!
-            <br> 이 영양제는 ${supplements.content}에 도움이 되요.<br>
+            <button class="nutrients-btn">💊 ${supplements.name}</button></a>
+            ${supplements.disease} 질병이 있는 ${supplements.pet_type}가 먹으면 좋아요.
+            <br>${supplements.content}에 도움이 되요.<br>
           `;
                         }
                     }
@@ -253,16 +291,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 nutrientInfo += `
                   <br><br>🥣 ${nutrient.name} (${nutrient.content}당)
-                  <br>- 칼로리: ${nutrient.kcal}kcal
-                  <br>- 물: ${nutrient.water}g
-                  <br>- 단백질: ${nutrient.protein}g
-                  <br>- 지방: ${nutrient.fat}g
-                  <br>- 탄수화물: ${nutrient.carbohydrate}g
-                  <br>- 설탕: ${nutrient.sugar}g
-                  <br>- 식이섬유: ${nutrient.dietary_fiber}g
-                  <br>- 칼슘: ${nutrient.calcium}mg
-                  <br>- 나트륨: ${nutrient.sodium}mg
-                  <br>- 비타민: ${nutrient.vitamin}mg
+                  <br>- 칼로리 ${nutrient.kcal}kcal
+                  <br>- 물 ${nutrient.water}g
+                  <br>- 단백질 ${nutrient.protein}g
+                  <br>- 지방 ${nutrient.fat}g
+                  <br>- 탄수화물 ${nutrient.carbohydrate}g
+                  <br>- 설탕 ${nutrient.sugar}g
+                  <br>- 식이섬유 ${nutrient.dietary_fiber}g
+                  <br>- 칼슘 ${nutrient.calcium}mg
+                  <br>- 나트륨 ${nutrient.sodium}mg
+                  <br>- 비타민 ${nutrient.vitamin}mg
                 `;
             }
 
@@ -287,7 +325,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             let nutrientInfo = "";
 
-            nutrientInfo += "영양제 정보를 추천해드릴게요 :) <br>";
+            nutrientInfo += "영양제 정보를 추천해드릴게요 :)";
 
             if (Array.isArray(data.supplements) && data.supplements.length > 0) {
                 const firstDisease = data.supplements[0].disease; // 첫 번째 disease
@@ -297,20 +335,20 @@ document.addEventListener("DOMContentLoaded", () => {
                     for (let i = 0; i < data.supplements.length; i++) {
                         const supplements = data.supplements[i];
                         nutrientInfo += `
-            <br> <a href="${supplements.url}" target="_blank">
-            <button class="nutrients-btn">${supplements.name}</button></a>
-            <br>이 영양제는 건강에 관심이 많은 ${supplements.pet_type}가 먹으면 좋아요!
-            <br> 이 영양제는 ${supplements.content}에 도움이 되요.<br>
+            <br><br> <a href="${supplements.url}" target="_blank">
+            <button class="nutrients-btn">💊 ${supplements.name}</button></a>
+            건강에 관심이 많은 ${supplements.pet_type}가 먹으면 좋아요.
+            <br> ${supplements.content}에 도움이 되요.
           `;
                     }
                 } else {
                     for (let i = 0; i < data.supplements.length; i++) {
                         const supplements = data.supplements[i];
                         nutrientInfo += `
-            <br> <a href="${supplements.url}" target="_blank">
-            <button class="nutrients-btn">${supplements.name}</button></a>
-            <br>이 영양제는 ${supplements.disease} 질병이 있는 ${supplements.pet_type}가 먹으면 좋아요!
-            <br> 이 영양제는 ${supplements.content}에 도움이 되요.<br>
+            <br><br> <a href="${supplements.url}" target="_blank">
+            <button class="nutrients-btn">💊 ${supplements.name}</button></a>
+            ${supplements.disease} 질병이 있는 ${supplements.pet_type}가 먹으면 좋아요.
+            <br>${supplements.content}에 도움이 되요.
           `;
                     }
                 }
@@ -322,7 +360,6 @@ document.addEventListener("DOMContentLoaded", () => {
             appendMessage("정보를 불러오는 중에 오류가 발생했습니다.", "bot-message");
         }
     }
-
 
     function appendMessage(text, className, isHTML = false) {
         const message = document.createElement("div");
@@ -375,7 +412,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 chatBox.scrollTop = chatBox.scrollHeight;
                 setTimeout(type, typingSpeed);
             } else {
-                // 타이핑이 끝난 후 버튼을 동일한 박스에 추가
                 if (nutrientsButtonsHTML) {
                     message.innerHTML += nutrientsButtonsHTML;
                 }

@@ -50,12 +50,25 @@ document.addEventListener("DOMContentLoaded", function () {
           "/api/pet"
       ).then((response) => response.json()), // 실제 API 엔드포인트 사용
     ])
-      .then(([questionsData, answersData, petData]) => {
-        renderQuestions(questionsData.question);
-        renderAnswers(answersData);
-        renderPet(petData);
+        .then(([questionsData, answersData, petData]) => {
+          rendernickname(questionsData.question[0]);
+          renderQuestions(questionsData.question);
+          renderAnswers(answersData);
+          renderPet(petData);
       })
       .catch((error) => console.error("Error fetching data:", error));
+  }
+
+  //닉네임 목록 렌더링
+  function rendernickname(user) {
+    console.log(user);
+
+    const nameList = document.getElementById("name-list");
+    nameList.innerHTML = "";
+
+    const li = document.createElement("li");
+    li.innerHTML = `${user.nickname}`;
+    nameList.appendChild(li);
   }
 
   // 질문 목록 렌더링

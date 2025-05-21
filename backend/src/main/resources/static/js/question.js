@@ -61,7 +61,7 @@ document.addEventListener("DOMContentLoaded", function () {
             const answerList = q.answerList || [];
             const hasAnswer = answerList.length > 0;
             const answerContent = hasAnswer ? answerList[0].content : "답변 대기 중";
-            const answerUser = hasAnswer ? answerList[0].userId : "없음";
+            const answerUser = hasAnswer ? answerList[0].nickname : "없음";
 
             qEl.innerHTML = `
         <h3 class="question-title">${q.title}</h3>
