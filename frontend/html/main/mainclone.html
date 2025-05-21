@@ -193,7 +193,6 @@
       flex: 2;
       background: #F7F7F7;
       border-radius: 18px;
-      padding: 36px 24px;
       min-width: 250px;
       box-shadow: 0 2px 8px rgba(60, 123, 228, 0.08);
       display: flex;
@@ -480,7 +479,9 @@ box-shadow: none;
   box-shadow: none;
 }
 
-
+#chatbot .demo-chat{
+  padding: 36px;
+}
   </style>
   <div class="menu">
   <div class="click">
@@ -513,10 +514,13 @@ box-shadow: none;
         믿고 질문하는,<br>
         <span class="highlight">반려동물 정보 플랫폼 펫케어링</span>
       </h2>
-      <a href="#contact" class="cta-btn hidden">
+      <div class="white">
+        <a href="/frontend/html/chat/chatbot.html" class="cta-btn hidden">
         <img src="/backend/src/main/resources/static/img/chatbot.png" style="vertical-align:middle; width:26px; margin-right:8px;">
         뭉치 AI 시작
       </a>
+      
+      </div>
       
     </div>
     <div class="about-img">
@@ -595,7 +599,7 @@ box-shadow: none;
 
    
     <!-- 챗봇 데모 -->
-    <section id="demo" class="demo">
+    <section id="chatbot" class="demo">
       <div class="container">
         <div class="demo-flex">
           <div class="demo-chat hidden">
@@ -720,7 +724,7 @@ box-shadow: none;
     <!-- 푸터 -->
     <footer>
    
-      <div class="footer-copy hidden">&copy; La plata
+      <div class="footer-copy ">&copy; La plata
 서울시 동작구 상도로 369(상도동, 숭실대학교) <br>
 Copyright by La plata. All Rights Reserved.</div>
     </footer>

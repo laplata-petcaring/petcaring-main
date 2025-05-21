@@ -403,8 +403,8 @@
                     return response.json(); // ✅ JSON 파싱
                   })
                   .then((data) => {
-                    // ✅ 여기서 data는 장소 배열이야!
-                    console.log("✅ 백엔드에서 받은 장소 데이터:", data);
+                    // 여기서 data는 장소 배열이야!
+                    console.log("백엔드에서 받은 장소 데이터:", data);
 
                     const container = document.getElementById(
                       "nearest-places-list"
@@ -416,7 +416,7 @@
                       placeElement.classList.add("place-item");
 
                       placeElement.innerHTML = `
-                        <div class="place-item">
+                        <div class="place-items">
                               <h3 class="place-name">${place.name}</h3>
                               <p class="place-address">📍 ${place.address}</p>
                               <p class="place-category">🏷️ ${place.category}</p>
@@ -485,15 +485,15 @@
                 if (item.url != "") {
                   return `
         <div class="local-item">
-          <h3><a href="${item.url}" style="text-decoration: underline;">${item.name}</a></h3>
-          <p><strong>주소:</strong> ${item.address}</p>
+          <h3><a href="${item.url}" style="text-decoration: underline;">${item.name}</a></h3> 
+          <p> ${item.address}</p>
         </div>
       `;
                 } else {
                   return `
         <div class="local-item">
-          <h3>${item.name}</h3>
-          <p><strong>주소:</strong> ${item.address}</p>
+          <h3>${item.name}</h3> 
+          <p>${item.address}</p>
         </div>
       `;
                 }
