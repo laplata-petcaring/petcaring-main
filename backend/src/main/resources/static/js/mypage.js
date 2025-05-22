@@ -49,9 +49,10 @@ document.addEventListener("DOMContentLoaded", function () {
       fetch(
           "/api/pet"
       ).then((response) => response.json()), // 실제 API 엔드포인트 사용
+      fetch("/api/mypage").then((response) => response.json())
     ])
-        .then(([questionsData, answersData, petData]) => {
-          rendernickname(questionsData.question[0]);
+        .then(([questionsData, answersData, petData, mypageUserData]) => {
+          rendernickname(mypageUserData);
           renderQuestions(questionsData.question);
           renderAnswers(answersData);
           renderPet(petData);
