@@ -52,7 +52,7 @@ public class ExcelService {
                 nutrient.setCalcium(getCellValueAsInt(row.getCell(9)));
                 nutrient.setSodium(getCellValueAsInt(row.getCell(10)));
                 nutrient.setVitamin(getCellValueAsInt(row.getCell(11)));
-
+                nutrient.setPotassium(getCellValueAsFloat(row.getCell(12)));
                 nutrients.add(nutrient);
             }
         }

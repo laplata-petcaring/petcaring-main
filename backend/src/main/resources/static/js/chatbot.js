@@ -299,6 +299,7 @@ document.addEventListener("DOMContentLoaded", () => {
                   <br>- 설탕 ${nutrient.sugar}g
                   <br>- 식이섬유 ${nutrient.dietary_fiber}g
                   <br>- 칼슘 ${nutrient.calcium}mg
+                  <br>- 칼륨 ${nutrient.potassium}mg
                   <br>- 나트륨 ${nutrient.sodium}mg
                   <br>- 비타민 ${nutrient.vitamin}mg
                 `;

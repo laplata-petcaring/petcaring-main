@@ -41,5 +41,6 @@ public class Nutrient {
     private Integer sodium;
     @Column(name = "vitamin")
     private Integer vitamin;
-
+    @Column(name = "potassium")
+    private Float potassium;
 }

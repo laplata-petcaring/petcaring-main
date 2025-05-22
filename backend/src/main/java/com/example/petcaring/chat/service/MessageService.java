@@ -157,7 +157,7 @@ public class MessageService {
         Set<String> majorNutrients  = new HashSet<>();
         try {
             for (Nutrient nutrient : nutrients) {
-                if (nutrient.getCarbohydrate() != null && nutrient.getCarbohydrate() > 15)
+                if (nutrient.getCarbohydrate() != null && nutrient.getCarbohydrate() > 20)
                     majorNutrients.add("탄수화물");
 
                 if (nutrient.getProtein() != null && nutrient.getProtein() > 20)
@@ -166,11 +166,15 @@ public class MessageService {
                 if (nutrient.getFat() != null && nutrient.getFat() > 10)
                     majorNutrients.add("지방");
 
-                if (nutrient.getSugar() != null && nutrient.getSugar() > 10)
+                if (nutrient.getSugar() != null && nutrient.getSugar() > 15)
                     majorNutrients.add("당");
 
                 if (nutrient.getSodium() != null && nutrient.getSodium() > 300)
                     majorNutrients.add("나트륨");
+                if(nutrient.getCalcium() != null && nutrient.getCalcium() >300)
+                    majorNutrients.add("칼슘");
+                if (nutrient.getPotassium() != null && nutrient.getPotassium() > 15)
+                    majorNutrients.add("칼륨");
             }
         }catch (Exception e) {
             System.err.println("extractMajorNutrients() 메서드에서 예외 발생: " + e.getMessage());
