@@ -52,6 +52,7 @@ server:
   tomcat:
     keep-alive-timeout: 60m
     basedir: C:/tmp/tomcat
+  forward-headers-strategy: framework
 google:
   gemini:
     api-url: https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent
