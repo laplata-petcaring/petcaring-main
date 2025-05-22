@@ -26,7 +26,7 @@ document.addEventListener("DOMContentLoaded", function () {
           } else if (response.ok) {
             // 리다이렉트가 없지만 성공적인 경우 (fallback)
             alert("로그아웃 되었습니다.");
-            window.location.href = "/main";
+            window.location.href = "https://petcaring.site/main";
           } else {
             window.location.href = "/users/login";
           }
