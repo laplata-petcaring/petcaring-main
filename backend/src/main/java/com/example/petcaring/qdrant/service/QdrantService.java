@@ -80,7 +80,7 @@ public class QdrantService {
             Map<String, Object> requestBody = new HashMap<>();
             requestBody.put("query_vector", queryVector);
             requestBody.put("keyword", keyword); // 추가된 keyword 파라미터
-            requestBody.put("limit", 8); // 유사도 top 8 결과 (keyword 포함)
+            requestBody.put("limit", 5); // 유사도 top 8 결과 (keyword 포함)
             requestBody.put("vector_name", "petcaring_vector");
             requestBody.put("payload_field", "content"); // keyword를 검색할 payload 필드명 (필요에 따라 변경)
 

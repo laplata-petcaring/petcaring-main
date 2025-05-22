@@ -9,7 +9,7 @@ import org.springframework.data.repository.query.Param;
 
 
 import java.util.List;
-
+//Haversine 공식을 활용한 위치 기반 거리 계산 쿼리
 public interface LocalRepository extends JpaRepository<Local, Integer> {
     Page<Local> findByCategory(String category, Pageable pageable);
     Page<Local> findByCategoryAndNumber(String category, Integer number, Pageable pageable);

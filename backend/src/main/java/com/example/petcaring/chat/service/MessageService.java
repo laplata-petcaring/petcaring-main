@@ -73,15 +73,13 @@ public class MessageService {
             String response = chat.getResponse();
 
             // 부정적인 응답이 포함되어 있는지 확인
-            boolean isNegativeResponse = false;
+            boolean isNegativeResponse = true;
             if (response != null) {
                 String lowerCaseResponse = response.toLowerCase();
-                if (lowerCaseResponse.contains("않습니다") ||
-                        lowerCaseResponse.contains("마세요") ||
-                        lowerCaseResponse.contains("좋지 않은") ||
-                        lowerCaseResponse.equals("안됩니다") ||
-                        lowerCaseResponse.equals("피해야")) {
-                    isNegativeResponse = true;
+                if (lowerCaseResponse.contains("됩니다") ||
+                        lowerCaseResponse.contains("좋습니다")||
+                        lowerCaseResponse.contains("적절합니다")) {
+                    isNegativeResponse = false;
                 }
             }
             if (!isNegativeResponse) {
