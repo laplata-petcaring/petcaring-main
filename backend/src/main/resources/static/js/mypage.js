@@ -28,7 +28,7 @@ document.addEventListener("DOMContentLoaded", function () {
             alert("로그아웃 되었습니다.");
             window.location.href = "https://petcaring.site/main";
           } else {
-            window.location.href = "/users/login";
+            window.location.href = "https://petcaring.site/users/login";
           }
         })
         .catch((error) => {
