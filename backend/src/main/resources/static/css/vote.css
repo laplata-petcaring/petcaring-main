@@ -270,6 +270,7 @@ button:hover {
 #result p {
   font-size: 18px;
   margin-top: 10px;
+  color: #333;
 }
 
 #localInfoContainer {
@@ -304,7 +305,7 @@ option {
 }
 
 .local-item:hover {
-  background-color: #d7eeff;
+  background-color: #f4f3f3;
 }
 .place-title {
   font-size: 1.5rem;
@@ -387,12 +388,20 @@ option {
   padding: 15px;
   border-radius: 0px;
   border-top: 0px solid rgba(0, 0, 0, 0.1);
-  border-bottom: 3px solid rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid #c7c7c7;
   text-align: left;
   font-size: 16px;
   color: #333333;
 }
-
+.place-items {
+  background: white;
+  margin: 20px 0;
+  padding: 35px;
+  border-radius: 0px;
+  border-bottom: 1px solid #c7c7c7;
+  font-size: 16px;
+  color: #333333;
+}
 .pagination {
   align-items: center;
 }
@@ -482,7 +491,7 @@ option {
 }
 #list-place,
 #paginations {
-  border: 1px solid #858585;
+  border: 1px solid #c7c7c7;
   padding: 50px;
   border-radius: 15px;
   margin-top: 50px;
