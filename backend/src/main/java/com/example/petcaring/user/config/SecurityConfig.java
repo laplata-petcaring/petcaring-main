@@ -58,7 +58,7 @@ public class SecurityConfig {
             )
             .logout(logout -> logout
                     .logoutUrl("/logout")  // 클라이언트가 호출할 로그아웃 URL
-                    .logoutSuccessUrl("/main")  // 로그아웃 후 리다이렉트할 URL
+                    .logoutSuccessUrl("https://petcaring.site/main")  // 로그아웃 후 리다이렉트할 URL
                     .invalidateHttpSession(true)       // 세션 무효화
                     .deleteCookies("JSESSIONID")       // 쿠키 삭제
             )
