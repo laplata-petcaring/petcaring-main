@@ -1,6 +1,7 @@
 package com.example.petcaring.user.controller;
 
 import com.example.petcaring.QA.dto.SuccessResponseDto;
+import com.example.petcaring.user.dto.CustomUserDetails;
 import com.example.petcaring.user.dto.SignupForm;
 import com.example.petcaring.user.service.SignUpService;
 import jakarta.servlet.http.HttpSession;
@@ -55,6 +56,10 @@ public class LoginCheckController {
                     .toList();
 
             response.put("roles", roles);
+
+            CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();
+            String userId = userDetails.getUsername();
+            response.put("username", userId);
         }
 
         return ResponseEntity.ok(response);
