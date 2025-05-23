@@ -148,10 +148,10 @@ public class GeminiService {
         );
         String eat = getGeminiResponse(
                 keyword + "라는 문장이 '그럼 뭘 먹여야 하나요?'라는 문장과 같은 의미나 맥락이라면 맞아요.만 출력하고, " +
-                        "다른 맥락이거나 영양제라는 키워드가 있으면 없습니다.만 출력해주세요. 그리고 문장에 명시되어 있는 식재료명이 있는 경우에도 없습니다。만 출력해주세요。"
+                        "다른 맥락이나 영양제라는 키워드가 있으면 없습니다.만 출력해주세요. 그리고 문장에 명시되어 있는 식재료명이 있는 경우에도 없습니다。만 출력해주세요。"
         );
         String supplement  = getGeminiResponse(keyword + "라는 문장에서 영양제라는 키워드가 있으면 맞아요.라는 한단어만 출력하고," +
-                "다른 맥락이면 없습니다.라는 한단어만 출력해주세요.");
+                "영양제라는 키워드가 없으면 없습니다.라는 한단어만 출력해주세요.");
         String place = getGeminiResponse(
                 keyword + "라는 문장이 '어디로 놀러가야 할까요?' 또는 '장소 추천해주세요.' 라는 문장과 같은 의미나 맥락이라면 맞아요.를 출력하고, " +
                         "다른 맥락이라면 없습니다.를 출력해주세요."
@@ -202,7 +202,7 @@ public class GeminiService {
                 .map(payload -> (String) payload.get("text"))
                 .filter(Objects::nonNull)
                 .toList();
-        if ("맞아요".equals(supplement) && "없습니다".equals(eat)) {
+        if ("맞아요".equals(supplement)) {
             if (pet.getDisease() != null && !pet.getDisease().trim().isEmpty()) {
                 // 반려동물에게 질병 정보가 있는 경우: 버튼 응답 생성
                 return Map.of(
