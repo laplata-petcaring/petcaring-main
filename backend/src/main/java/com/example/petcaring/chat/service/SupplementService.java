@@ -68,6 +68,7 @@ public class SupplementService {
             String petDisease = pet.getDisease();
             if (petDisease != null && !petDisease.trim().isEmpty()) {
                 String extractedKeyword = keywordExtractService.extractDisease(petDisease);
+                System.out.println("추출 키워드: " + extractedKeyword);
                 if (extractedKeyword != null && !extractedKeyword.equals("없음")) {
                     searchDiseases.add(extractedKeyword.trim().replaceAll("[^가-힣a-zA-Z0-9]", ""));
                 }
