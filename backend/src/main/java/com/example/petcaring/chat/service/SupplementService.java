@@ -152,14 +152,10 @@ public class SupplementService {
                     }
                 }
             }
-//            // 질병이 있는 경우, 질병이 '없음'인 영양제도 함께 추가
-//            List<Supplement> noDiseaseSupplements = supplementRepository.findByPetTypeAndNoDisease(targetPetType);
-//            for (Supplement supplement : noDiseaseSupplements) {
-//                if (!filteredSupplements.contains(supplement)) {
-//                    filteredSupplements.add(supplement);
-//                }
-//            }
-//            System.out.println("filteredSupplements: " + filteredSupplements);
+            if ("없음".equals(searchDiseases)) { // 질병/노령 키워드로 찾았는데 결과가 없는 경우
+                System.out.println("영양제 검색 결과 없음, 일반 영양제로 대체.");
+                filteredSupplements = supplementRepository.findByPetTypeAndNoDisease(targetPetType);
+            }
         } else {
             System.out.println("keyword 없음");
             filteredSupplements = supplementRepository.findByPet_typeContaining(targetPetType);

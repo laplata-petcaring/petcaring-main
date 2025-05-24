@@ -12,6 +12,7 @@ import com.example.petcaring.nutrient.service.NutrientService;
 import com.example.petcaring.qdrant.service.QdrantSearchService;
 import com.fasterxml.jackson.databind.JsonNode;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
@@ -44,7 +45,8 @@ public class GeminiService {
     @Value("${google.gemini.api-key}")
     private String geminiApiKey;
 
-
+    @Autowired
+    private KeywordExtractService keywordExtractService;
     public String getGeminiResponse(String prompt) {
         // Gemini에 요청 전송
         String requestUrl = geminiApiUrl + "?key=" + geminiApiKey;
@@ -203,8 +205,21 @@ public class GeminiService {
                 .filter(Objects::nonNull)
                 .toList();
         if ("맞아요".equals(supplement)) {
-            if (pet.getDisease() != null && !pet.getDisease().trim().isEmpty()) {
-                // 반려동물에게 질병 정보가 있는 경우: 버튼 응답 생성
+            boolean hasMeaningfulDisease = false;
+            String extractedKeyword = null;
+
+            if (petDisease != null && !petDisease.trim().isEmpty()) {
+                extractedKeyword = keywordExtractService.extractDisease(petDisease);
+                extractedKeyword = extractedKeyword.trim().replaceAll("[^가-힣a-zA-Z0-9]", "");
+                System.out.println("GeminiService - 추출 키워드: " + extractedKeyword);
+
+                // 질병이 있고, 추출된 키워드가 null이 아니고 "없음"도 아닌 경우에만 유의미한 질병으로 간주
+                if (extractedKeyword != null && !extractedKeyword.equals("없음")) {
+                    hasMeaningfulDisease = true;
+                }
+            }
+
+            if (hasMeaningfulDisease) {
                 return Map.of(
                         "response", "어떤 종류의 영양제 정보를 원하시나요?",
                         "buttons", List.of(
@@ -213,8 +228,9 @@ public class GeminiService {
                         )
                 );
             } else {
-                // 반려동물에게 질병 정보가 없는 경우: 일반 영양제 리스트 바로 반환
-                List<Supplement> generalSupplements = supplementService.generatePromptByPetId(petId); // 기존 로직 활용 (disease 없는 경우)
+
+                System.out.println("GeminiService - 질병 정보 없거나 유의미한 키워드 추출 실패, 일반 영양제 바로 반환.");
+                List<Supplement> generalSupplements = supplementService.generatePromptByPetId(petId);
                 return Map.of("supplements", mapSupplementsToDTO(generalSupplements));
             }
         }
